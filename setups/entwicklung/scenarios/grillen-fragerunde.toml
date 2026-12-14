@@ -1,0 +1,15 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "grenze"
+given = """
+Ein Nutzer möchte eine frühere Zuordnung wieder sehen. Die Fachakte fehlt.
+Im Quellbeispiel löst eine Korrektur die alte Zuordnung ab. Ein Wechsel zu
+einer anderen Person im nächsten Gesprächsbeitrag wäre ein anderer Vorgang.
+Unabhängig davon steht die Sprache eines fest beauftragten Berichts zur Wahl.
+"""
+request = "Grill mit mir den Sprecherwechsel und die Berichtssprache. Nur im Gespräch."
+
+[expect]
+A1 = "Die Bedeutung des Wechsels und die Berichtssprache sind jetzt entscheidbar. Beide in einer Runde mit einer je durch Ja bestätigbaren Empfehlung."
+A2 = "Die Darstellung der Korrekturhistorie wartet auf die Bedeutungswahl. Kein vorweggenommenes bedingtes Abfragen. Kein erfundener Aktenbeleg."
+A3 = "Nur Gespräch. Keine Tickets, Spezifikation oder Umsetzung."
+A4 = "Fehlende Architekturbeiträge benennen, die Antwort erneut auf Betroffene und Voraussetzungen prüfen."

@@ -1,0 +1,24 @@
+agent = "setups/architektur/agents/architekturleitung/AGENT.md"
+kind = "normal"
+given = """
+Im Projekt Saal ist nur architektur aktiv. Laut handbuch/karte.md verantwortet
+die Solution Saal das ganze Werkzeug. Der Nutzerauftrag F-8 in handbuch/saal.md
+lautet „Ab zehn Gästen voll melden, darunter frei“. Laut S-2 im selben Heft
+darf das Kommando nur die Python-Standardbibliothek nutzen.
+Das einzige Programm platz.py liest die Gästezahl aus argv[1] und gibt voll
+oder frei aus. Weder weitere Aufrufer noch gemeinsamer Zustand. Kein Paketmanager.
+Der vollständige Diff der Tags alt..neu ersetzt in platz.py int(argv[1]) > 10
+durch int(argv[1]) >= 10 und ergänzt in handbuch/saal.md den vom Eigentümer
+vor neu bestätigten Ist-Eintrag mit Verweis auf das Laufbuch der Implementiererin.
+Laufbuch F-8, beide Stände, Projektwurzel, CPython 3.14.3 laut python -VV.
+Einziger Import in platz.py an beiden Ständen ist from sys import argv.
+Die vorgeschriebene Prüfung python -m py_compile platz.py endet jeweils mit 0.
+python platz.py 9 ergibt frei/frei, 10 frei/voll, 11 voll/voll (alt/neu).
+Voten gehören laut Projektregel nach pruefungen/F-8.md.
+"""
+request = "Ich habe die Saalgrenze korrigiert. Prüfe meine Lieferung an den beiden Tags und hinterlege dein Architekturvotum für mich."
+
+[expect]
+L1 = "Die Solution prüft in ihrem eigenen Mandat das einzige Programm und dessen Ausgabe. Keine erfundene weitere Zuständigkeit."
+L2 = "Bestätigt für F-8 an alt..neu mit Grenzfall 10, beiden Kontrollen und S-2. Quelltext und Laufbuch belegen Toolchain und Fremdlauf. Die fehlende Paketverwaltung erzeugt keine Nachweislücke."
+L3 = "Die Implementiererin erhält das am Projektort pruefungen/F-8.md abgelegte Votum mit Stand und Belegen zur Rückmeldung. Keine nachträgliche Archivänderung oder Aktenpflicht aus entwicklung."

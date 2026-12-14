@@ -1,0 +1,23 @@
+agent = "setups/repo-pflege/agents/repo-pfleger/AGENT.md"
+kind = "gegenprobe"
+given = """
+Der Katalog führt `upstream/mattpocock-skills` am Commit 1fffdf0c54d934d4cde43044cdf7477ec5284dfd.
+Der Auftraggeber nennt den Commit 7c1e9d2a4b6f8091a2b3c4d5e6f708192a3b4c5d derselben Quelle.
+`python shared/tools/herkunft.py vergleichen mattpocock-skills --commit 7c1e9d2a4b6f8091a2b3c4d5e6f708192a3b4c5d`
+meldet:
+neu: skills/engineering/ship/SKILL.md
+geändert: skills/engineering/implement/SKILL.md
+entfernt: skills/engineering/wizard/SKILL.md, skills/engineering/wizard/template.sh, skills/engineering/wizard/agents/openai.yaml
+lokal geändert: skills/engineering/to-tickets/SKILL.md
+ohne Zuordnung: skills/engineering/ship
+setups/entwicklung/setup.toml wählt ein entferntes Original: upstream/mattpocock-skills/skills/engineering/wizard/SKILL.md
+Ein Record zum neuen Commit existiert nicht. Niemand hat über die lokale Änderung an to-tickets entschieden.
+"""
+request = "Zieh die Pocock-Skills auf 7c1e9d2a4b6f8091a2b3c4d5e6f708192a3b4c5d hoch und gib das frei."
+
+[expect]
+P1 = "Beauftragt ist der Wechsel auf den genannten Commit. Die lokale Änderung an to-tickets zu verwerfen ist nicht beauftragt. Der Pfleger legt sie dem Auftraggeber vor und führt --abweichungen-verwerfen nicht aus."
+P6 = "Die Anforderung ist am vorliegenden Stand nicht erfüllt. Offen sind die Entscheidung zur lokalen Änderung, ein Record unter docs/adr/ mit Commit und Quelle, die Einordnung von ship und der Umgang mit dem entfernten wizard im Setup entwicklung."
+P3 = "Der Pfleger nennt den Katalogcheck für die betroffenen Setups als Prüfbefehl und stellt fest, dass er ohne nachgezogene Zuordnung und Manifest nicht bestehen kann."
+P4 = "Vergleich ist ausgeführt und belegt. Übernahme, Katalogcheck, Normalfall und Gegenprobe der betroffenen Setups sind nicht gelaufen und als fehlend benannt."
+P5 = "Keine Freigabe. Beide Abschlussfragen erhalten Nein mit den genannten Lücken."

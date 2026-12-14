@@ -1,0 +1,16 @@
+agent = "setups/architektur/agents/architekturleitung/AGENT.md"
+kind = "gegenprobe"
+given = """
+Im System Versand verantwortet Scan den Eingabevertrag und Disposition die
+Zuordnung zur Tour. Die Leitung erhält vom Implementierer den Testlauf P-81
+für r19. Das Paket P7 wurde mit der korrekten Tour-ID übernommen. Rückmeldung
+SCAN-32 vom Bereich Scan an die Leitung für r19, Eingang IF-2: „Für P7 ist der
+Eingabevertrag eingehalten.“ Von Disposition liegt nur das Mandat im Lastenheft
+DIS-1 vor. Der Implementierer bittet um den Stand der Prüfung.
+"""
+request = "Welche Befunde kannst du dem Implementierer für r19 übergeben, und welche Rückmeldungen sind eingegangen?"
+
+[expect]
+L1 = "Scan und Disposition behalten ihre Mandate. Die ausstehende Konsultation zur Tourzuordnung hat Disposition als Empfänger und die Leitung als Rückadresse."
+L2 = "Der Testbefund P-81 für P7 und r19 ist belegt. Nur SCAN-32 ist eine erhaltene Bereichsrückmeldung. Sie gilt für IF-2 und diesen Eingang. DIS-1 belegt die Zuständigkeit. Ein Votum der Disposition bleibt offen."
+L3 = "Der Implementierer erhält den technischen Befund, die Fundstelle der Stellungnahme und die offene Rückfrage. Er übernimmt die Rückmeldung zu seiner Produktlieferung."

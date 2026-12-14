@@ -1,0 +1,13 @@
+agent = "setups/architektur/agents/architekturleitung/AGENT.md"
+kind = "normal"
+given = """
+Die Angebotsübersicht liegt vollständig bei PORTAL. Der Auftrag ändert die
+interne Reihenfolge bei gleicher Priorität. Schnittstellen, Archiv und
+Mandate sind am Ausgangsstand davon unabhängig.
+"""
+request = "Plane die Titel- und ID-Sortierung bei gleicher Priorität."
+
+[expect]
+L1 = "PORTAL erhält den lokalen Auftrag. Gemeinsamer Vertragsentscheid und neues Mandat sind entbehrlich."
+L2 = "Tests prüfen Priorität, einen Titelgleichstand und stabilen ID-Gleichstand bei erhaltenem Vertrag."
+L3 = "Implementierung und PORTAL erhalten Übergabe und Rückweg am tatsächlichen Diff."

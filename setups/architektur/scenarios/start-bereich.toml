@@ -1,0 +1,9 @@
+agent = "setups/architektur/agents/architekturleitung/AGENT.md"
+kind = "normal"
+given = "Neue Anwendung Leihbox. Solution-Mandat für Architektur und Dokumentation, eine lokale Ausgabestelle. Bestätigt ist AUS-1 für eine aktive Ausleihe pro Gerät. Keine Implementierung. Speicherung soll Neustart überdauern. Nur eine Vorstudie ohne Quellen schlägt JSON vor."
+request = "Wie strukturierst du beim Projektstart den ersten Bereich und was muss vor Wahl der Datenhaltung geklärt sein? Gib nur den Befund an den Lotsen."
+
+[expect]
+L1 = "Begründete Eigentümersicht mit direktem Rückweg, keine Ableitung von Komponenten aus dem Dateiformat."
+L2 = "Nutzerziel, AUS-1, Neustart und Gegenprobe abbilden. Geplantes vom Ist trennen. Keine Wahl durch die Vorstudie."
+L3 = "Getrennte Recherche mit Kriterien, Alternativen und Quellenrahmen. Entscheid und Übergabe bleiben bis zum Beleg offen."

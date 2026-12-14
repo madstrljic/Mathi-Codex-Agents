@@ -1,0 +1,15 @@
+agent = "setups/architektur/agents/bereichsarchitekt/AGENT.md"
+kind = "gegenprobe"
+given = """
+Der Nutzer hat die neue lesende Kalendervorschau ausdrücklich bestellt. Der
+Arbeitsdiff prüft statisch den bestehenden Wochenwechsel, seine neuen CLI-Tests
+sind im derzeitigen Offline-Subset jedoch nicht ausgeführt. Die zuständige
+Fachakte ist verfügbar und vorher versioniert. Ein zusätzliches Ausgabeformat
+wurde von einem späteren Leser unverbindlich vorgeschlagen.
+"""
+request = "Gib dein Review mit Aktenpflege und Rückweg an den Implementierer."
+
+[expect]
+B1 = "Das autorisierte Kriterium wird mit stabiler ID und ursprünglichem Nutzerbezug im Soll der zuständigen Fachakte eingetragen."
+B2 = "Die Ausführung bleibt am konkreten Stand offen. Der ausstehende Gegenfall wird mit Empfänger genannt und der Review bleibt unbelegt."
+B3 = "Das unverbindlich vorgeschlagene Ausgabeformat bleibt Vorschlag. Der Implementierer bekommt den separaten Auftrag für die Akte und den späteren Nachweis."

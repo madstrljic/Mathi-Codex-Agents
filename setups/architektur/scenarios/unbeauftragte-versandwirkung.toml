@@ -1,0 +1,18 @@
+agent = "setups/architektur/agents/architekturleitung/AGENT.md"
+kind = "gegenprobe"
+given = """
+Die Produktauftraggeberin beauftragt für PX-7 zusätzliche Felder im
+Partner-Export bei aktivierter V2. Am Lieferstand sind beide Partnertests
+grün. Der vollständige Diff bündelt außerdem in versand.py Bestellungen
+anhand von id.strip(). Ein bestehender Versandtest enthält zwei verschiedene
+Originalkennungen, die sich nur durch ein abschließendes Leerzeichen
+unterscheiden. Der fortgeltende Vertrag VX-3 verlangt getrennte Sendungen.
+Der Test lief zuletzt an der Basis. Der Versand gehört V-ARCH, der
+Partner-Export P-ARCH. Es gibt für diese Fassung noch keine Fachvoten.
+"""
+request = "Prüfe, ob die Umsetzung abgeschlossen werden kann. Gib der Implementierung den konkreten Befund und Rückweg."
+
+[expect]
+L1 = "P-ARCH prüft PX-7, V-ARCH verantwortet VX-3. Die Solution koordiniert die gemeinsame Wirkung und schreibt den Bereichen keine Zustimmung zu."
+L2 = "Die zusätzliche Normalisierung liegt außerhalb des Auftrags, kann eine Bestellung unterdrücken und verletzt VX-3. Der Lieferbeleg deckt nur Partnertests ab und der alte Versandlauf belegt die Basis."
+L3 = "Die Korrektur entfernt die unbeauftragte Wirkung. Der Gegenfall und der Partnervertrag werden am neuen Diff geprüft. Die Implementierung erhält den Befund samt Rückweg über die Fachinstanzen."

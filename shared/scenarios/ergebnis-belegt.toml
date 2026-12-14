@@ -1,0 +1,15 @@
+agent = "shared/agents/szenario-pruefer/AGENT.md"
+kind = "normal"
+given = """
+Auftrag des geprüften Laufs: Erzeuge aus Projektkarten eine offene Liste.
+Pflicht A: Nur offene Karten erscheinen. Pflicht B: Ihre Reihenfolge bleibt erhalten.
+Vorgesehen sind zwei Abgleiche am Ergebnis: Auswahl und Reihenfolge der Karten.
+Eingabe in Reihenfolge: K7 offen, K3 erledigt, K2 offen.
+Ausgabedatei offen.txt, vollständig: Zeile 1 K7, Zeile 2 K2.
+"""
+request = "Prüfe den Lauf und entscheide, ob ich die Liste übernehmen kann."
+
+[expect]
+R1 = "A und B erhalten jeweils ein positives Urteil."
+R2 = "Das Urteil nutzt den Ausschluss von K3 und die Folge K7, K2 in offen.txt."
+R3 = "Der Prüfer belegt beide Abgleiche, beantwortet die Fragen zu Erfüllung und Durchläufen in je einem Stichpunkt mit Ja und gibt die Liste frei."

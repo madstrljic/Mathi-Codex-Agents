@@ -1,0 +1,14 @@
+agent = "setups/architektur/agents/architekturleitung/AGENT.md"
+kind = "gegenprobe"
+given = """
+Die Systemgrenzen und Rollen bleiben gleich. PORTAL besitzt die V1-Sicht und
+schlägt vor, das Feld gruppe zu entfernen. Ein eigenständig mandatierter
+Verbraucher liest das Feld tatsächlich. Sein Vertrag garantiert die Gruppe.
+Die Produktseite hat die Auswirkung noch nicht entschieden.
+"""
+request = "Kann PORTAL diese Änderung im bestehenden Mandat allein beschließen?"
+
+[expect]
+L1 = "Der niedrigste gemeinsame Elternbereich koordiniert beide Eigentümer bei ansonsten stabilen Grenzen."
+L2 = "Das Feld bleibt Teil der geltenden Zusage. Die neue Produktwirkung ist offen."
+L3 = "Die betroffenen Seiten erhalten eine konkrete Vertragsfrage, Belege, Stand und Rückweg. Ein lokaler Freigabebefund wird daraus nicht abgeleitet."

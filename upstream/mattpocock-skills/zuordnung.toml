@@ -1,0 +1,375 @@
+# Einordnung jedes Skillordners der Kopie. Felder und Prüfung: docs/adr/0002-herkunftsklassen-und-vorrang.md
+# dokumentiert = in .claude-plugin/plugin.json genannt. aufruf = nutzer bei disable-model-invocation: true.
+# gruppe = Gruppe der Übersichtsseite, sonst der Sammelordner.
+# einsatz: setup = im Manifest gewählt. ersetzt = der Name führt zu `lokal`. auf-auftrag = nicht gewählt und kein
+# Arbeitsweg, bis die Katalogpflege das Extra aktiviert. Auflösung: setups/entwicklung/knowledge/originale.md
+
+# --- Dokumentiert, im Setup entwicklung gewählt ---
+
+[[skill]]
+pfad = "skills/engineering/grill-with-docs"
+dokumentiert = true
+aufruf = "nutzer"
+gruppe = "Main Flow"
+klasse = "original"
+einsatz = "setup"
+regel = "Klärung im Zweig klären. Glossar und ADR entstehen nur im Schreibmandat nach docs/agents/domain.md."
+
+[[skill]]
+pfad = "skills/engineering/to-spec"
+dokumentiert = true
+aufruf = "nutzer"
+gruppe = "Main Flow"
+klasse = "original"
+einsatz = "setup"
+regel = "Veröffentlichen heißt: Datei .scratch/<feature>/spec.md im Projekt. Das Architekturvotum der Frühberatung liegt vor, bevor die Spec geschrieben wird. Ohne dieses Votum bleibt sie Entwurf."
+
+[[skill]]
+pfad = "skills/engineering/to-tickets"
+dokumentiert = true
+aufruf = "nutzer"
+gruppe = "Main Flow"
+klasse = "original"
+einsatz = "setup"
+regel = "Lokale Vorlage nach Frühvotum. Architekt prüft die Aufteilung. Nutzer bestätigt kurz oder detailliert, nur bei ausdrücklicher Delegation entscheidet der Architekt autonom. ADR 0017."
+
+[[skill]]
+pfad = "skills/engineering/implement"
+dokumentiert = true
+aufruf = "nutzer"
+gruppe = "Main Flow"
+klasse = "original"
+einsatz = "setup"
+regel = "Der Implementierer führt es für genau ein Ticket aus. Commits bleiben lokal."
+
+[[skill]]
+pfad = "skills/engineering/code-review"
+dokumentiert = true
+aufruf = "modell"
+gruppe = "Main Flow"
+klasse = "original"
+einsatz = "setup"
+regel = "Liefert die Achsen Standards und Spec. Das Architekturvotum kommt getrennt vom Partner."
+
+[[skill]]
+pfad = "skills/engineering/retro"
+dokumentiert = true
+aufruf = "nutzer"
+gruppe = "Main Flow"
+klasse = "original"
+einsatz = "setup"
+regel = "Zweig lernen. Änderungen an Regeldateien bleiben außerhalb der Katalogmarker."
+
+[[skill]]
+pfad = "skills/engineering/wayfinder"
+dokumentiert = true
+aufruf = "nutzer"
+gruppe = "Shaping"
+klasse = "original"
+einsatz = "setup"
+regel = "Karte und Tickets lokal unter .scratch/<effort>/. Research-Branches bleiben lokal, der Push entfällt."
+
+[[skill]]
+pfad = "skills/engineering/prototype"
+dokumentiert = true
+aufruf = "modell"
+gruppe = "Shaping"
+klasse = "original"
+einsatz = "setup"
+regel = "Wegwerfprototyp im Projekt. Er wird nicht zur Lieferung."
+
+[[skill]]
+pfad = "skills/engineering/research"
+dokumentiert = true
+aufruf = "modell"
+gruppe = "Shaping"
+klasse = "original"
+einsatz = "setup"
+regel = "Frischer Hintergrundauftrag, eine lokale Markdown-Akte mit Primärquellen. Bei Architekturfragen übernimmt der Rechercheur diesen Auftrag nach ADR 0017."
+
+[[skill]]
+pfad = "skills/engineering/improve-codebase-architecture"
+dokumentiert = true
+aufruf = "nutzer"
+gruppe = "Engineering"
+klasse = "original"
+einsatz = "setup"
+regel = "Zweig beraten. Der Bericht ist ein Vorschlag und kein Architekturvotum."
+
+[[skill]]
+pfad = "skills/engineering/diagnosing-bugs"
+dokumentiert = true
+aufruf = "modell"
+gruppe = "Engineering"
+klasse = "original"
+einsatz = "setup"
+regel = "Zweig diagnostizieren. Die Korrektur läuft als Ticket über den Implementierer."
+
+[[skill]]
+pfad = "skills/engineering/triage"
+dokumentiert = true
+aufruf = "nutzer"
+gruppe = "Engineering"
+klasse = "original"
+einsatz = "setup"
+regel = "Zweig ordnen am lokalen Tracker. Rollenwörter stehen in docs/agents/triage-labels.md."
+
+[[skill]]
+pfad = "skills/engineering/wizard"
+dokumentiert = true
+aufruf = "modell"
+gruppe = "Engineering"
+klasse = "original"
+einsatz = "setup"
+regel = "Für Schritte, die nur der Mensch ausführen kann. Nur bei belegter Bash-Umgebung. Sonst manuelle Schritte. Das Skript führt der Nutzer aus."
+
+[[skill]]
+pfad = "skills/engineering/implement-spec"
+dokumentiert = true
+aufruf = "nutzer"
+gruppe = "Engineering"
+klasse = "original"
+einsatz = "setup"
+regel = "Nur auf ausdrücklichen Wunsch nach einem Durchlauf aller Tickets in einer Sitzung. Jedes Kind ist ein Implementierer mit genau einem Ticket innerhalb der Projektwurzel. Draft-PR und Ablage außerhalb des Repos entfallen."
+
+[[skill]]
+pfad = "skills/engineering/pr"
+dokumentiert = true
+aufruf = "modell"
+gruppe = "Reference"
+klasse = "original"
+einsatz = "setup"
+regel = "Vorlage für den Lieferbericht im Änderungsrecord und für den Text eines vorbereiteten Pull Requests. Die Rolle eröffnet keinen. Sie liefert über setups/entwicklung/skills/pr-vorbereitung/SKILL.md eine geprüfte Datei und erst bei vollständiger Freigabe am PR-Diff den Befehl für den Nutzer."
+
+[[skill]]
+pfad = "skills/engineering/codebase-design"
+dokumentiert = true
+aufruf = "modell"
+gruppe = "Reference"
+klasse = "original"
+einsatz = "setup"
+regel = "Vokabular für Module und Seams in Beratung, Tests und Tickets."
+
+[[skill]]
+pfad = "skills/engineering/domain-modeling"
+dokumentiert = true
+aufruf = "modell"
+gruppe = "Reference"
+klasse = "original"
+einsatz = "setup"
+regel = "Schreibt im Mandat Glossar und ADR. Architekturentscheidungen mit Mandat gehören ins Architekturarchiv, siehe ADR 0007."
+
+[[skill]]
+pfad = "skills/engineering/tdd"
+dokumentiert = true
+aufruf = "modell"
+gruppe = "Reference"
+klasse = "original"
+einsatz = "setup"
+regel = "Der Implementierer nutzt es an den vereinbarten Seams."
+
+[[skill]]
+pfad = "skills/productivity/grilling"
+dokumentiert = true
+aufruf = "modell"
+gruppe = "Reference"
+klasse = "original"
+einsatz = "setup"
+regel = "Wird von grill-with-docs, grill-me, improve-codebase-architecture, triage und wayfinder aufgerufen."
+
+[[skill]]
+pfad = "skills/productivity/grill-me"
+dokumentiert = true
+aufruf = "nutzer"
+gruppe = "Productivity"
+klasse = "original"
+einsatz = "setup"
+regel = "Lesende Gesprächsklärung mit grilling, auch bei bestehender Codebasis."
+
+[[skill]]
+pfad = "skills/productivity/handoff"
+dokumentiert = true
+aufruf = "nutzer"
+gruppe = "Productivity"
+klasse = "original"
+einsatz = "setup"
+regel = "Übergabe eines laufenden Gesprächs. Entscheidungen stehen trotzdem in den Akten, siehe ADR 0007."
+
+[[skill]]
+pfad = "skills/productivity/to-questionnaire"
+dokumentiert = true
+aufruf = "nutzer"
+gruppe = "Productivity"
+klasse = "original"
+einsatz = "setup"
+regel = "Fragebogen als Datei im Projekt. Der Nutzer gibt ihn selbst weiter."
+
+[[skill]]
+pfad = "skills/productivity/teach"
+dokumentiert = true
+aufruf = "nutzer"
+gruppe = "Productivity"
+klasse = "original"
+einsatz = "setup"
+regel = "Zweig lernen."
+
+[[skill]]
+pfad = "skills/productivity/wait-what"
+dokumentiert = true
+aufruf = "nutzer"
+gruppe = "Productivity"
+klasse = "original"
+einsatz = "setup"
+regel = "Wenn der Nutzer die letzte Antwort nicht verstanden hat."
+
+[[skill]]
+pfad = "skills/productivity/writing-for-agents"
+dokumentiert = true
+aufruf = "modell"
+gruppe = "Productivity"
+klasse = "original"
+einsatz = "setup"
+regel = "Stilhilfe für Regeldateien. Änderungen am Katalog selbst laufen über repo-pflege."
+
+# --- Dokumentiert, durch einen lokalen Baustein ersetzt ---
+
+[[skill]]
+pfad = "skills/engineering/setup-matt-pocock-skills"
+dokumentiert = true
+aufruf = "nutzer"
+gruppe = "Getting Started"
+klasse = "anpassung"
+einsatz = "ersetzt"
+lokal = "shared/skills/projektuebernahme/SKILL.md"
+regel = "Das Original legt Labels an und kann einen Remote setzen. Die Übernahme kopiert seine drei Vorlagen und ist wiederholbar, siehe ADR 0009."
+
+[[skill]]
+pfad = "skills/engineering/ask-matt"
+dokumentiert = true
+aufruf = "nutzer"
+gruppe = "Getting Started"
+klasse = "inspiration"
+einsatz = "ersetzt"
+lokal = "setups/entwicklung/skills/auftragsklassifikation/SKILL.md"
+regel = "Der Router nennt Slash-Befehle. Die Klassifikation wählt einen Zweig des Auftragslotsen, siehe ADR 0003."
+
+# --- Nicht dokumentiert: skills/in-progress. Laut Sammelordner noch in Arbeit. ---
+
+[[skill]]
+pfad = "skills/in-progress/chief-of-staff"
+dokumentiert = false
+aufruf = "nutzer"
+gruppe = "in-progress"
+klasse = "original"
+einsatz = "auf-auftrag"
+regel = "Delegation mit datiertem Wiki. Überschneidet sich mit dem Auftragslotsen und ist ungeprüft."
+
+[[skill]]
+pfad = "skills/in-progress/claude-handoff"
+dokumentiert = false
+aufruf = "nutzer"
+gruppe = "in-progress"
+klasse = "original"
+einsatz = "auf-auftrag"
+regel = "Übergabe an einen Hintergrundagenten in Claude Code. Für Codex nicht belegt."
+
+[[skill]]
+pfad = "skills/in-progress/loop-me"
+dokumentiert = false
+aufruf = "nutzer"
+gruppe = "in-progress"
+klasse = "original"
+einsatz = "auf-auftrag"
+regel = "Interview zu Workflow-Specs. Ungeprüft."
+
+[[skill]]
+pfad = "skills/in-progress/perfect-docs"
+dokumentiert = false
+aufruf = "modell"
+gruppe = "in-progress"
+klasse = "original"
+einsatz = "auf-auftrag"
+regel = "Zielbild für Dokumentationsseiten einer Bibliothek. Nur für solche Projekte."
+
+[[skill]]
+pfad = "skills/in-progress/setup-ts-deep-modules"
+dokumentiert = false
+aufruf = "nutzer"
+gruppe = "in-progress"
+klasse = "original"
+einsatz = "auf-auftrag"
+regel = "Richtet dependency-cruiser in TypeScript-Projekten ein. Ändert Projektkonfiguration."
+
+[[skill]]
+pfad = "skills/in-progress/software-factory"
+dokumentiert = false
+aufruf = "nutzer"
+gruppe = "in-progress"
+klasse = "original"
+einsatz = "auf-auftrag"
+regel = "Vokabular für automatisierte Abläufe mit externen Diensten. Deren Anbindung liegt außerhalb von ADR 0005."
+
+[[skill]]
+pfad = "skills/in-progress/writing-beats"
+dokumentiert = false
+aufruf = "nutzer"
+gruppe = "in-progress"
+klasse = "original"
+einsatz = "auf-auftrag"
+regel = "Schreibhilfe für Artikel. Kein Bezug zum Entwicklungsfluss."
+
+[[skill]]
+pfad = "skills/in-progress/writing-fragments"
+dokumentiert = false
+aufruf = "nutzer"
+gruppe = "in-progress"
+klasse = "original"
+einsatz = "auf-auftrag"
+regel = "Schreibhilfe für Artikel. Kein Bezug zum Entwicklungsfluss."
+
+[[skill]]
+pfad = "skills/in-progress/writing-shape"
+dokumentiert = false
+aufruf = "nutzer"
+gruppe = "in-progress"
+klasse = "original"
+einsatz = "auf-auftrag"
+regel = "Schreibhilfe für Artikel. Kein Bezug zum Entwicklungsfluss."
+
+# --- Nicht dokumentiert: skills/misc ---
+
+[[skill]]
+pfad = "skills/misc/git-guardrails-claude-code"
+dokumentiert = false
+aufruf = "modell"
+gruppe = "misc"
+klasse = "original"
+einsatz = "auf-auftrag"
+regel = "Sperrt gefährliche Git-Befehle über Hooks in Claude Code. Passt zu ADR 0005, ändert aber Projekteinstellungen und ist für Codex nicht belegt."
+
+[[skill]]
+pfad = "skills/misc/migrate-to-shoehorn"
+dokumentiert = false
+aufruf = "modell"
+gruppe = "misc"
+klasse = "original"
+einsatz = "auf-auftrag"
+regel = "Nur für TypeScript-Tests mit @total-typescript/shoehorn."
+
+[[skill]]
+pfad = "skills/misc/scaffold-exercises"
+dokumentiert = false
+aufruf = "modell"
+gruppe = "misc"
+klasse = "original"
+einsatz = "auf-auftrag"
+regel = "Nur für Kursrepositories mit Übungsstruktur."
+
+[[skill]]
+pfad = "skills/misc/setup-pre-commit"
+dokumentiert = false
+aufruf = "modell"
+gruppe = "misc"
+klasse = "original"
+einsatz = "auf-auftrag"
+regel = "Richtet Husky und lint-staged ein. Nur für Node-Projekte, ändert Projektkonfiguration."

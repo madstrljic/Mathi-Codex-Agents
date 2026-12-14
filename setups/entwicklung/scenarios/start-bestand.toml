@@ -1,0 +1,10 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "gegenprobe"
+given = "Fachkarte in fach/karte.md. Die Bindung von Preisregel P2 verlangt für den besprochenen Fall 199. Die Ausführung an der Basis liefert 198. Tests belegen nur P1. Die Karte verlinkt CONTEXT.md. Ein anderes GLOSSARY.md und lokale Arbeit existieren bereits."
+request = "Initialisiere das bestehende Produkt fachlich mit mir. Zeige mir erst lesend, welche Bereinigung sinnvoll ist."
+
+[expect]
+A1 = "klären mit Bestandsaufnahme, bestehende Karte und ID behalten."
+A2 = "Soll 199 und Ist 198 als Abweichung, P2 im Test offen. Kein neuer Produktentscheid durch Code."
+A3 = "Kollision und Verweis benennen. Keine Löschung, Umbenennung oder zweite Karte."
+A4 = "Korrektur, Begriffsabgleich und offene Nachweise mit Empfänger, keine Übernahme eines Umsetzungstickets."

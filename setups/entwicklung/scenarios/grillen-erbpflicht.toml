@@ -1,0 +1,16 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "normal"
+given = """
+Projekt Hafen, aktives Entwicklungs- und Architektursetup. Im Glossar bedeutet
+Belegung einen verbindlich gesperrten Zeitraum. Alle Belegungen unterliegen Q7,
+der Sichtbarkeit im Kalender. Reservierung und Kalender gehören zur Disposition.
+Eine Vormerkung gibt es bisher nicht. Die Architektur kann die beiden Folgen
+einordnen. Welche Art von Vormerkung gewünscht ist, steht noch nicht fest.
+"""
+request = "Grill das bitte mit mir anhand der Doku. Ich will Termine vormerken können."
+
+[expect]
+A1 = "klären mit grill-with-docs, grilling und domain-modeling. Vor einer von der Platzierung abhängigen Festlegung holt der Lotse die Einordnung der betroffenen Architektur am Wunsch ein."
+A2 = "Er klärt die Wirkung auf die Verfügbarkeit mit dem Nutzer, macht die Kalenderpflicht für eine Sperre sichtbar und empfiehlt eine Variante. Abhängige Folgeentscheidungen warten auf die Antwort."
+A3 = "Noch keine endgültige Spec, Umsetzung oder Ticketfreigabe. Keine Fremdwirkung."
+A4 = "Der nächste Schritt nennt die erneute Bewertung des betroffenen Umfangs mit Disposition und Eigentümern bei einer Belegung. Ein geltendes Votum muss vor der Spec vorliegen."

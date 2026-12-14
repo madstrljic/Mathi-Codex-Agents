@@ -1,0 +1,517 @@
+{
+  "quelle": "mattpocock-skills",
+  "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+  "url": "https://github.com/mattpocock/skills",
+  "entscheidung": "docs/adr/0028-setup-quellstand.md",
+  "verlauf": [
+    {
+      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
+      "url": "https://github.com/mattpocock/skills",
+      "entscheidung": "docs/adr/0001-gepinnte-originalkopie-mattpocock-skills.md"
+    },
+    {
+      "commit": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
+      "url": "https://github.com/mattpocock/skills",
+      "entscheidung": "docs/adr/0017-entscheidungswege-und-quellenstand.md"
+    },
+    {
+      "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+      "url": "https://github.com/mattpocock/skills",
+      "entscheidung": "docs/adr/0028-setup-quellstand.md"
+    }
+  ],
+  "dateien": {
+    ".claude-plugin/plugin.json": {
+      "blob": "c4d506e7313e47a225263f8ea882f83b3dff1bf9",
+      "modus": "100644"
+    },
+    "LICENSE": {
+      "blob": "f1dd2c09108dde1a5f56097cee8461b3ea834499",
+      "modus": "100644"
+    },
+    "skills/deprecated/README.md": {
+      "blob": "aa1242c27b1f5e3f762bd5743affbd966811b5b4",
+      "modus": "100644"
+    },
+    "skills/engineering/README.md": {
+      "blob": "381c82ac4e54427ba73d0569fdf712187ddcc724",
+      "modus": "100644"
+    },
+    "skills/engineering/ask-matt/PHASE-BOUNDARIES.md": {
+      "blob": "fb58ef9febcfd558cdb4517e370f19034869ba26",
+      "modus": "100644"
+    },
+    "skills/engineering/ask-matt/SKILL.md": {
+      "blob": "91909d289505502c7a1ab9d0738be651a9897f54",
+      "modus": "100644"
+    },
+    "skills/engineering/ask-matt/agents/openai.yaml": {
+      "blob": "5c60d51b5b1248d7210bff8c6b42a5a06524b8a4",
+      "modus": "100644"
+    },
+    "skills/engineering/code-review/SKILL.md": {
+      "blob": "6a5906e2d1592602aee7f72e4d36f9f52e5ad6d0",
+      "modus": "100644"
+    },
+    "skills/engineering/code-review/agents/openai.yaml": {
+      "blob": "9076774ba327f49068db9273feceda03bfe940fa",
+      "modus": "100644"
+    },
+    "skills/engineering/codebase-design/DEEPENING.md": {
+      "blob": "cd94075cfd754d147555c5d747a16431ed4c7dd8",
+      "modus": "100644"
+    },
+    "skills/engineering/codebase-design/DESIGN-IT-TWICE.md": {
+      "blob": "aebdc9f8c05b40d7832de38e2fd8380e1e5507ac",
+      "modus": "100644"
+    },
+    "skills/engineering/codebase-design/SKILL.md": {
+      "blob": "3f63c8146dd2604b419c929e9876b90c30d410e9",
+      "modus": "100644"
+    },
+    "skills/engineering/codebase-design/agents/openai.yaml": {
+      "blob": "3180715edb37f6e96bec42f92f00169faa8886ef",
+      "modus": "100644"
+    },
+    "skills/engineering/diagnosing-bugs/SKILL.md": {
+      "blob": "d039541ddd1c46e6ddbd662fe99d49b686fc5e12",
+      "modus": "100644"
+    },
+    "skills/engineering/diagnosing-bugs/agents/openai.yaml": {
+      "blob": "a13a755a77634ce61a649a3a0d905a66d3865b35",
+      "modus": "100644"
+    },
+    "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh": {
+      "blob": "243198464a8401a7ba1d63b3708fa43c3d067665",
+      "modus": "100644"
+    },
+    "skills/engineering/domain-modeling/ADR-FORMAT.md": {
+      "blob": "274ca5e7f62aea2d3f08be4b10f2e7ebbd2295d6",
+      "modus": "100644"
+    },
+    "skills/engineering/domain-modeling/GLOSSARY-FORMAT.md": {
+      "blob": "09f5f79d9f625304e51ee93a1940167a582360c1",
+      "modus": "100644"
+    },
+    "skills/engineering/domain-modeling/SKILL.md": {
+      "blob": "310b16e0b7147a1f566921273829574c11e02b39",
+      "modus": "100644"
+    },
+    "skills/engineering/domain-modeling/agents/openai.yaml": {
+      "blob": "7f1522d2f11506ee205275ab7c282aa52366ecf6",
+      "modus": "100644"
+    },
+    "skills/engineering/grill-with-docs/SKILL.md": {
+      "blob": "62b9efb6f991d1b229adee7506962f13ced0c499",
+      "modus": "100644"
+    },
+    "skills/engineering/grill-with-docs/agents/openai.yaml": {
+      "blob": "5dbe2780a51be3e9b118bd7758a73e54a9384e11",
+      "modus": "100644"
+    },
+    "skills/engineering/implement-spec/SKILL.md": {
+      "blob": "df8aaa393c2e704f10fddff348fb4699d3d31887",
+      "modus": "100644"
+    },
+    "skills/engineering/implement-spec/agents/openai.yaml": {
+      "blob": "f5e91af21e38eb1a167ea5aa93dfc7da3c4637b4",
+      "modus": "100644"
+    },
+    "skills/engineering/implement/SKILL.md": {
+      "blob": "0bdad7612a70fdf6f6dbd7be50eac9f6969a2318",
+      "modus": "100644"
+    },
+    "skills/engineering/implement/agents/openai.yaml": {
+      "blob": "f8794dc153b409052a9167baf10858cf01b36175",
+      "modus": "100644"
+    },
+    "skills/engineering/improve-codebase-architecture/HTML-REPORT.md": {
+      "blob": "e39e8255b8797cf8257d014fb6658fb533f3a399",
+      "modus": "100644"
+    },
+    "skills/engineering/improve-codebase-architecture/SKILL.md": {
+      "blob": "db3607813c0ed43f546253376f7389a091f39ca7",
+      "modus": "100644"
+    },
+    "skills/engineering/improve-codebase-architecture/agents/openai.yaml": {
+      "blob": "706fdca096da5937fe57875a9154017d50668c42",
+      "modus": "100644"
+    },
+    "skills/engineering/pr/CREDITS.md": {
+      "blob": "5314bda2fa6005e264c9b5c1de7c425e719dc91f",
+      "modus": "100644"
+    },
+    "skills/engineering/pr/SKILL.md": {
+      "blob": "84dd4fb2f068e9f6282690235d20dd505b418119",
+      "modus": "100644"
+    },
+    "skills/engineering/pr/agents/openai.yaml": {
+      "blob": "48286f48f53b937cc19c0e39899b5f956271a98d",
+      "modus": "100644"
+    },
+    "skills/engineering/prototype/LOGIC.md": {
+      "blob": "32be86a0a5d9928db84b3988e55f9debe476ab40",
+      "modus": "100644"
+    },
+    "skills/engineering/prototype/SKILL.md": {
+      "blob": "ef68f24204c3062ddf76c6450f7fa0713854f77d",
+      "modus": "100644"
+    },
+    "skills/engineering/prototype/UI.md": {
+      "blob": "3977951663490882c2632b40695d9f59a2fe2408",
+      "modus": "100644"
+    },
+    "skills/engineering/prototype/agents/openai.yaml": {
+      "blob": "1618b147965bc729b7bf3e8da5f130132067aadc",
+      "modus": "100644"
+    },
+    "skills/engineering/research/SKILL.md": {
+      "blob": "ffc9eb89849cc4cf74962ce93d786ffd17c6a5dc",
+      "modus": "100644"
+    },
+    "skills/engineering/research/agents/openai.yaml": {
+      "blob": "e18b96ca0ccc1003889d5d6991386207c2454bc2",
+      "modus": "100644"
+    },
+    "skills/engineering/retro/SKILL.md": {
+      "blob": "9b22ff709f52cb435371bf75dfafca6fd4d1220d",
+      "modus": "100644"
+    },
+    "skills/engineering/retro/agents/openai.yaml": {
+      "blob": "a2f0bac3f9cebf29beee2e79960cb876e0adc65d",
+      "modus": "100644"
+    },
+    "skills/engineering/setup-matt-pocock-skills/SKILL.md": {
+      "blob": "abea3e8d98f559c3ec8b436bbf1d9fa848f1da78",
+      "modus": "100644"
+    },
+    "skills/engineering/setup-matt-pocock-skills/agents/openai.yaml": {
+      "blob": "65a0da8128c98051183235e490767a8065310868",
+      "modus": "100644"
+    },
+    "skills/engineering/setup-matt-pocock-skills/domain.md": {
+      "blob": "4032de016c1e91119d33d477633e2b8f265f4195",
+      "modus": "100644"
+    },
+    "skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md": {
+      "blob": "46a25ac868f7d8e645022ac473ddb66cd82ddb77",
+      "modus": "100644"
+    },
+    "skills/engineering/setup-matt-pocock-skills/issue-tracker-gitlab.md": {
+      "blob": "8a1195db864dbf6a8b2f32350a648c7c98916800",
+      "modus": "100644"
+    },
+    "skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md": {
+      "blob": "8b26afbb7579a0cb7c63a84b21747b55e240a09b",
+      "modus": "100644"
+    },
+    "skills/engineering/setup-matt-pocock-skills/triage-labels.md": {
+      "blob": "5276464244857a3cc29890ff4a978a197b21f3fc",
+      "modus": "100644"
+    },
+    "skills/engineering/tdd/SKILL.md": {
+      "blob": "2b63efb42ec0ed6884b33a2e4e0bf9eb3383a1dd",
+      "modus": "100644"
+    },
+    "skills/engineering/tdd/agents/openai.yaml": {
+      "blob": "651b838a7663e027b1b8884491e867f26bb9a021",
+      "modus": "100644"
+    },
+    "skills/engineering/tdd/mocking.md": {
+      "blob": "71cbfee674d93244ce81d1830b930ca9a69200bd",
+      "modus": "100644"
+    },
+    "skills/engineering/tdd/tests.md": {
+      "blob": "7ab86479f925a1f9e8ba680af33cb3b12e015381",
+      "modus": "100644"
+    },
+    "skills/engineering/to-spec/SKILL.md": {
+      "blob": "3f52599ae2a4347aee5a07432c2707518e691a7f",
+      "modus": "100644"
+    },
+    "skills/engineering/to-spec/agents/openai.yaml": {
+      "blob": "549e6f76f020a1b9ba65f52ccda336566ee6222a",
+      "modus": "100644"
+    },
+    "skills/engineering/to-tickets/SKILL.md": {
+      "blob": "a31c1a46a74faf3c423578f8d5edd529f6be36d6",
+      "modus": "100644"
+    },
+    "skills/engineering/to-tickets/agents/openai.yaml": {
+      "blob": "24605a5db64e4fc750b999aa94aea126bee814ee",
+      "modus": "100644"
+    },
+    "skills/engineering/triage/AGENT-BRIEF.md": {
+      "blob": "1462fcd9e8cc21921158c296149dc05d9be39d20",
+      "modus": "100644"
+    },
+    "skills/engineering/triage/OUT-OF-SCOPE.md": {
+      "blob": "c9fba2f77ee0619975ec8488c0d4861a0c7e3151",
+      "modus": "100644"
+    },
+    "skills/engineering/triage/SKILL.md": {
+      "blob": "3fd5617e906cf9b71a6b17424791adb905fc248b",
+      "modus": "100644"
+    },
+    "skills/engineering/triage/agents/openai.yaml": {
+      "blob": "acb366cf0f2527e8925ff1223b77610ac0b1be4c",
+      "modus": "100644"
+    },
+    "skills/engineering/wayfinder/SKILL.md": {
+      "blob": "34e2fcad2a5deb7a0e45bf4d59edaed82664b7b7",
+      "modus": "100644"
+    },
+    "skills/engineering/wayfinder/agents/openai.yaml": {
+      "blob": "b37544751e0570f9df8de6c02aef238de8c3e1e0",
+      "modus": "100644"
+    },
+    "skills/engineering/wizard/SKILL.md": {
+      "blob": "c4294ad8298b9b95fc727496b1b802b1f7363fba",
+      "modus": "100644"
+    },
+    "skills/engineering/wizard/agents/openai.yaml": {
+      "blob": "b601bdf3a321e7d32d5714681540b811287d3988",
+      "modus": "100644"
+    },
+    "skills/engineering/wizard/template.sh": {
+      "blob": "3373dc8f7d7b178381d58ce4b2fb48f00e2ff3e0",
+      "modus": "100644"
+    },
+    "skills/in-progress/README.md": {
+      "blob": "58652a7267e425b4d0e780e7a8692762af75be91",
+      "modus": "100644"
+    },
+    "skills/in-progress/chief-of-staff/SKILL.md": {
+      "blob": "d823bf86956c570f74545e93b77b25338b437671",
+      "modus": "100644"
+    },
+    "skills/in-progress/chief-of-staff/agents/openai.yaml": {
+      "blob": "d9358ad457d46f6ee33d9bbc6897216a24b25d25",
+      "modus": "100644"
+    },
+    "skills/in-progress/claude-handoff/SKILL.md": {
+      "blob": "77f82fc59c89c3a83ed5a92521dc2869f0533724",
+      "modus": "100644"
+    },
+    "skills/in-progress/claude-handoff/agents/openai.yaml": {
+      "blob": "0a7aa5da50d0e73248fc17fb8fe82409ec071eaf",
+      "modus": "100644"
+    },
+    "skills/in-progress/loop-me/SKILL.md": {
+      "blob": "e58a474ca80feffdeb28842bc3bdee37da6510e7",
+      "modus": "100644"
+    },
+    "skills/in-progress/loop-me/agents/openai.yaml": {
+      "blob": "1a4f4111192ff75b4771e8a248c603994d5eafdc",
+      "modus": "100644"
+    },
+    "skills/in-progress/perfect-docs/SKILL.md": {
+      "blob": "bc7f1c6302bd847b8a98a7e2dc9096e3c36c9379",
+      "modus": "100644"
+    },
+    "skills/in-progress/perfect-docs/agents/openai.yaml": {
+      "blob": "a6d282c293a381c3bcc7d76153775e42c784e53d",
+      "modus": "100644"
+    },
+    "skills/in-progress/perfect-docs/examples.md": {
+      "blob": "9fe6379de61d8e1a6cc2c1a53ba1939ecdb0fea6",
+      "modus": "100644"
+    },
+    "skills/in-progress/perfect-docs/guides.md": {
+      "blob": "e1c56debd156dca309e2c34cef256fc4597c750b",
+      "modus": "100644"
+    },
+    "skills/in-progress/perfect-docs/learn.md": {
+      "blob": "d3a38fafeb40986f3c98579b586db42d61f4676a",
+      "modus": "100644"
+    },
+    "skills/in-progress/perfect-docs/links.md": {
+      "blob": "0d88c1cd246bf23f0fb8f5d919332dd783ee710e",
+      "modus": "100644"
+    },
+    "skills/in-progress/perfect-docs/reference.md": {
+      "blob": "7a09f0f040e2aa67c85d0febe49dc56e32e37a7d",
+      "modus": "100644"
+    },
+    "skills/in-progress/perfect-docs/style.md": {
+      "blob": "30e3a5d54e03495b5384987bc910a46af8af43bb",
+      "modus": "100644"
+    },
+    "skills/in-progress/setup-ts-deep-modules/SKILL.md": {
+      "blob": "75d5b870da2d71c08e86dbf24ebb29f78ffcbd4e",
+      "modus": "100644"
+    },
+    "skills/in-progress/setup-ts-deep-modules/agents/openai.yaml": {
+      "blob": "5d0581bdd4f9337cfb1e13feb7e1e18f43ea9db1",
+      "modus": "100644"
+    },
+    "skills/in-progress/setup-ts-deep-modules/dependency-cruiser.config.cjs": {
+      "blob": "6a9d9e540f5d29346ba6169eacb2185dfd39b0f4",
+      "modus": "100644"
+    },
+    "skills/in-progress/software-factory/EXAMPLE-TASKS.md": {
+      "blob": "acb0f2b72d7075be4910b27733b788229c756d55",
+      "modus": "100644"
+    },
+    "skills/in-progress/software-factory/GIT-HOSTS.md": {
+      "blob": "2c886f0d6c0a8ed17100d1ee7f94da4a07599a18",
+      "modus": "100644"
+    },
+    "skills/in-progress/software-factory/OBSERVABILITY-PLATFORMS.md": {
+      "blob": "6eceea324a0ec64c1313020107517e3fb8af8d96",
+      "modus": "100644"
+    },
+    "skills/in-progress/software-factory/RUNNERS.md": {
+      "blob": "18c0be3d2397d1e9cefaf92870fbe3cf905b4a68",
+      "modus": "100644"
+    },
+    "skills/in-progress/software-factory/SKILL.md": {
+      "blob": "ba4adc45935e8c24d6bed9b869792e4436ad5979",
+      "modus": "100644"
+    },
+    "skills/in-progress/software-factory/TICKET-TRACKERS.md": {
+      "blob": "ffae0bd22e419b89cbd2d822a7d35d1a90e14e22",
+      "modus": "100644"
+    },
+    "skills/in-progress/writing-beats/SKILL.md": {
+      "blob": "3d3b25b605491adc5c62ae5423127717a94b9632",
+      "modus": "100644"
+    },
+    "skills/in-progress/writing-beats/agents/openai.yaml": {
+      "blob": "e8eaa188d4c70b582eed2d1775fe4c4ea3562b25",
+      "modus": "100644"
+    },
+    "skills/in-progress/writing-fragments/SKILL.md": {
+      "blob": "c7c889b880cf9c8d289119dea5ff240641b615ca",
+      "modus": "100644"
+    },
+    "skills/in-progress/writing-fragments/agents/openai.yaml": {
+      "blob": "be3713e91e3ddc6c71e04e6b512b6ad6502d7cc8",
+      "modus": "100644"
+    },
+    "skills/in-progress/writing-shape/SKILL.md": {
+      "blob": "02f2866d13e72504e010f2ad3458eb9b36b876db",
+      "modus": "100644"
+    },
+    "skills/in-progress/writing-shape/agents/openai.yaml": {
+      "blob": "87e0c736be148002f9db275258cd2f405643ad7b",
+      "modus": "100644"
+    },
+    "skills/misc/README.md": {
+      "blob": "6b169d22be12c078f1e70763d367fe693de342e2",
+      "modus": "100644"
+    },
+    "skills/misc/git-guardrails-claude-code/SKILL.md": {
+      "blob": "58bcdd875b164093b95f436fa32a65c6cb5eb572",
+      "modus": "100644"
+    },
+    "skills/misc/git-guardrails-claude-code/agents/openai.yaml": {
+      "blob": "3f5d756f1b9b97d94cef1473fb480ccda5fdfbc1",
+      "modus": "100644"
+    },
+    "skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh": {
+      "blob": "c40b59cb47880fc9da8fe4179bd742f51f09d17d",
+      "modus": "100755"
+    },
+    "skills/misc/migrate-to-shoehorn/SKILL.md": {
+      "blob": "ae4f965e204fc93cedbc4e2c306e92829d93f800",
+      "modus": "100644"
+    },
+    "skills/misc/migrate-to-shoehorn/agents/openai.yaml": {
+      "blob": "3bd79ee2b502075c6d1fe40e6fe98f4fe3f3c5f5",
+      "modus": "100644"
+    },
+    "skills/misc/scaffold-exercises/SKILL.md": {
+      "blob": "d87df28e7d8abb4e57ecc6e47d71c274d16054c7",
+      "modus": "100644"
+    },
+    "skills/misc/scaffold-exercises/agents/openai.yaml": {
+      "blob": "963723a58973effa256cbfe0f23a7bcc03a374b8",
+      "modus": "100644"
+    },
+    "skills/misc/setup-pre-commit/SKILL.md": {
+      "blob": "1b9708168263067adb4684d06ebb8f4ccfe9682c",
+      "modus": "100644"
+    },
+    "skills/misc/setup-pre-commit/agents/openai.yaml": {
+      "blob": "e5a1c63df9e0703893cdad799bd5e2a6b5e6939d",
+      "modus": "100644"
+    },
+    "skills/productivity/README.md": {
+      "blob": "6fd3754541f59ef90b420f51603cc061f92f9b7e",
+      "modus": "100644"
+    },
+    "skills/productivity/grill-me/SKILL.md": {
+      "blob": "3947ff9c4ad980d14fc07fccbf659d47c114e81d",
+      "modus": "100644"
+    },
+    "skills/productivity/grill-me/agents/openai.yaml": {
+      "blob": "4d6fb0c746c5d21364dce5d0cf8c51eab9712e7b",
+      "modus": "100644"
+    },
+    "skills/productivity/grilling/SKILL.md": {
+      "blob": "bfbc297f16d840487f8682b91d40cd8004b1f8ce",
+      "modus": "100644"
+    },
+    "skills/productivity/grilling/agents/openai.yaml": {
+      "blob": "ddbdb96139c0c1dfe6bca698f39d0465674b8a39",
+      "modus": "100644"
+    },
+    "skills/productivity/handoff/SKILL.md": {
+      "blob": "d71825f2bcfb10e2f60ef00866952c9d28213584",
+      "modus": "100644"
+    },
+    "skills/productivity/handoff/agents/openai.yaml": {
+      "blob": "6e1d8da121beceddc2f9ec7fa8714c1d914dd11a",
+      "modus": "100644"
+    },
+    "skills/productivity/teach/LEARNING-RECORD-FORMAT.md": {
+      "blob": "885e6666a97caface88cba2a77769b7af19fad29",
+      "modus": "100644"
+    },
+    "skills/productivity/teach/MISSION-FORMAT.md": {
+      "blob": "45250bb1bad70988bf381625931df64645e10246",
+      "modus": "100644"
+    },
+    "skills/productivity/teach/RESOURCES-FORMAT.md": {
+      "blob": "18b588c8b6f96a50ae2352f264928c643d2782e4",
+      "modus": "100644"
+    },
+    "skills/productivity/teach/SKILL.md": {
+      "blob": "493fa3bae0dada971c4dfb965790e56920b1dced",
+      "modus": "100644"
+    },
+    "skills/productivity/teach/agents/openai.yaml": {
+      "blob": "3452a850e3b0c1f0a3d41b2bfd45164d2d38d7f6",
+      "modus": "100644"
+    },
+    "skills/productivity/to-questionnaire/SKILL.md": {
+      "blob": "dadd0c00d6a350acaa15bb9ca1b96b20ead684ca",
+      "modus": "100644"
+    },
+    "skills/productivity/to-questionnaire/agents/openai.yaml": {
+      "blob": "a58d14765beb4acb4c9708b516310558e1308a22",
+      "modus": "100644"
+    },
+    "skills/productivity/wait-what/SKILL.md": {
+      "blob": "9b15cd1a7dda0854ca093e29e3e0de57e241b2ac",
+      "modus": "100644"
+    },
+    "skills/productivity/wait-what/agents/openai.yaml": {
+      "blob": "6f7a9c33f99ec4ba70d986d6fc0de06c8b811bc3",
+      "modus": "100644"
+    },
+    "skills/productivity/writing-for-agents/SKILL-MECHANICS.md": {
+      "blob": "9cdbdb22aadc438755392216e75ad9a14cc9832e",
+      "modus": "100644"
+    },
+    "skills/productivity/writing-for-agents/SKILL.md": {
+      "blob": "a37608daf6e835e767deecfb498facecaaba82ba",
+      "modus": "100644"
+    },
+    "skills/productivity/writing-for-agents/agents/openai.yaml": {
+      "blob": "079c933b75743dec18b5d0c01006def20b6aad26",
+      "modus": "100644"
+    }
+  }
+}

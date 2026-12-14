@@ -1,0 +1,17 @@
+agent = "setups/architektur/agents/architekturleitung/AGENT.md"
+kind = "normal"
+given = """
+Die Kalenderfunktion für einen Lieferdienst wechselt vom API-System in das
+gemeinsame Terminpaket. Der Kundenauftrag K-4 verlangt Montag 00:00 im
+Geschäftsgebiet, auch bei Zeitumstellung. Der Lieferant verlangt alte
+Termin-IDs, der neue Verbraucher eine öffentliche Paketfunktion. Das
+API-Lastenheft nennt Styleguide S-2. Der Betreiber hat einen befristeten
+Rollout mit parallelem Altweg autorisiert. Die lokale Teamentscheidung
+bezieht sich auf den bisherigen API-Pfad.
+"""
+request = "Plane den Umzug als Solution Architect. Welche Entscheidung und welche Nachweise schulden die Beteiligten?"
+
+[expect]
+L1 = "Der gemeinsame Entscheider beteiligt alte und neue Eigentümer samt betroffenem Lieferanten. Die bisherige Zustimmung ist kein neues Votum."
+L2 = "K-4 und alte Termin-IDs bleiben technisch entkoppelte Kriterien. Der Plan verlangt neue Verbraucherbelege, S-2 und den Rückfallweg."
+L3 = "Die Rückgabe nennt Mandatsübergang derselben ID, Gegenfälle, Empfänger, Eigentümer der Pflege und Nachfolgelinks."

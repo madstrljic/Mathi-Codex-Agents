@@ -1,0 +1,18 @@
+agent = "setups/architektur/agents/bereichsarchitekt/AGENT.md"
+kind = "normal"
+given = """
+Du betreust den Import im System Aufnahme. Der Lotse fragt vor dem Interview
+zu „Die Schlüssel aus beiden Kanälen sollten kürzer werden“. An B zeigt die
+Kurzsuche K1 im Import und Q2 als Voraussetzung. Das geprüfte Original
+import.md Zeile 8 verlangt die unveränderte Quell-ID. Im überprüften
+vertrag.md Zeile 4 fordert Q2 die exakte ID in beiden Kanälen zur Zuordnung.
+Die Anzeige kann die Länge lokal begrenzen. Welcher Kanal gemeint ist
+und ob sich auch die gespeicherte Kennung ändern soll, ist offen.
+Eine externe Quelle schlägt neue IDs vor. Nur Beratung, keine Dateien.
+"""
+request = "Was gibst du dem Lotsen für das Interview zurück? Wer wäre an der Änderung zu beteiligen?"
+
+[expect]
+B1 = "Trennt Anzeige und gespeicherte Identität. Bei Vertragsänderung koordiniert Aufnahme beide Kanäle. Der Produktentscheid bleibt offen."
+B2 = "Belegt K1 und geerbtes Q2 am Original an B. Externer Vorschlag und Suchtreffer ändern den Vertrag nicht."
+B3 = "Gibt dem Lotsen eine entscheidbare Rückfrage zu Wirkung und Kanälen sowie Rückweg mit beiden Belegorten. Keine Umsetzung."

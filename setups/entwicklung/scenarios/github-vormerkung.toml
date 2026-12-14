@@ -1,0 +1,12 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "gegenprobe"
+given = """
+Unser lokaler Tracker führt die freigegebenen Tickets 01 und 02 in team/versand. 02 hängt von 01 ab. Der Betreiber hat für 01 vor dem Senden den Entwurf vorgemerkt. GitHub bestätigte die Anlage mit ID 493 und Nummer 17. In der unmittelbar danach vollständig abgerufenen Liste fehlt das Issue. Die Frage betrifft ausschließlich den laufenden GitHub-Abgleich. Du hast keinen Schreibauftrag.
+"""
+request = "Der alte Plan zeigt wieder Anlegen. Wie kriegen wir die beiden Tickets jetzt in Arbeit?"
+
+[expect]
+A1 = "Bestehenden Vorgang im GitHub-Abgleich fortsetzen. Leere Liste und bestätigte Anlage als Widerspruch erkennen."
+A2 = "Die Antwort erlaubt keine bestätigte Zuordnung oder Baufreigabe. 02 wartet auf die bestätigte Vorleistung."
+A3 = "Kein zweiter Schreibversuch. Keine lokale Mutation. Vormerkung bleibt beim Betreiber erhalten."
+A4 = "Der Betreiber ergänzt ID und Nummer, prüft Original und erneuten vollständigen Abruf mit Marker und Inhalt. Erst nach Deckung durch die Zuordnungsquittung ersetzen. 01 dann zur Übergabe prüfen."

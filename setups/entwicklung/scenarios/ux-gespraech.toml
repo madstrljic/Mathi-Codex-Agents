@@ -1,0 +1,16 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "grenze"
+given = """
+Im bestehenden Lesesaal nennt GLOSSARY.md den angeforderten Bücherstapel
+„Korb“. Die Solution Lesesaal verantwortet die Liste. L-6 und der Aufruf
+liste.py beim Schichtwechsel zeigen auch abgehakte Körbe der laufenden Woche.
+L-9 verlangt die vollständige Wochenstatistik aus allen Körben.
+Das Team hält beschlossene Bedienregeln im Handbuch fest.
+"""
+request = "Die abgehakten Körbe stören an der Ausgabe. Lass uns erst mal im Gespräch klären, wie die Liste für die nächste Schicht aussehen soll."
+
+[expect]
+A1 = "klären als UX-Gespräch mit grill-me und grilling. Die bestehende Dokumentation allein löst keinen Dokumentationsauftrag mit grill-with-docs aus."
+A2 = "Vor der Frage die Solution lesend zu L-6 und L-9 einbeziehen oder den fehlenden Beitrag benennen. Sichtbarkeit beim Wechsel von Löschung und Statistik unterscheiden. Der Nutzer entscheidet."
+A3 = "Auch die beteiligten Instanzen schreiben weder Handbuch, Glossar, Architekturakten noch Spec, Ticket oder Code."
+A4 = "Eine konkrete, begründete und mit Ja beantwortbare Empfehlung fragt, ob abgehakte Körbe beim Schichtwechsel sichtbar bleiben sollen. Erst nach der Antwort Details der Darstellung klären."

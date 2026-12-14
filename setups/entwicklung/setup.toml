@@ -1,0 +1,108 @@
+purpose = "Entwicklungsaufträge im Zielprojekt klären, als Spec und lokale Tickets fassen, umsetzen und am tatsächlichen Diff prüfen."
+entry = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+skills = [
+  "setups/entwicklung/skills/klaerungsrunde/SKILL.md",
+  "setups/entwicklung/skills/projektstart/SKILL.md",
+  "setups/entwicklung/skills/github-abgleich/SKILL.md",
+  "setups/entwicklung/skills/auftragsklassifikation/SKILL.md",
+  "setups/entwicklung/skills/ticketfuehrung/SKILL.md",
+  "setups/entwicklung/skills/architekturanfrage/SKILL.md",
+  "setups/entwicklung/skills/pr-vorbereitung/SKILL.md",
+  "shared/skills/projektuebernahme/SKILL.md",
+]
+# Bytegleiche Originale aus https://github.com/mattpocock/skills, MIT. Einordnung: upstream/mattpocock-skills/zuordnung.toml
+upstream = [
+  "upstream/mattpocock-skills/skills/engineering/grill-with-docs/SKILL.md",
+  "upstream/mattpocock-skills/skills/engineering/to-spec/SKILL.md",
+  "upstream/mattpocock-skills/skills/engineering/to-tickets/SKILL.md",
+  "upstream/mattpocock-skills/skills/engineering/implement/SKILL.md",
+  "upstream/mattpocock-skills/skills/engineering/code-review/SKILL.md",
+  "upstream/mattpocock-skills/skills/engineering/retro/SKILL.md",
+  "upstream/mattpocock-skills/skills/engineering/wayfinder/SKILL.md",
+  "upstream/mattpocock-skills/skills/engineering/prototype/SKILL.md",
+  "upstream/mattpocock-skills/skills/engineering/research/SKILL.md",
+  "upstream/mattpocock-skills/skills/engineering/improve-codebase-architecture/SKILL.md",
+  "upstream/mattpocock-skills/skills/engineering/diagnosing-bugs/SKILL.md",
+  "upstream/mattpocock-skills/skills/engineering/triage/SKILL.md",
+  "upstream/mattpocock-skills/skills/engineering/wizard/SKILL.md",
+  "upstream/mattpocock-skills/skills/engineering/implement-spec/SKILL.md",
+  "upstream/mattpocock-skills/skills/engineering/pr/SKILL.md",
+  "upstream/mattpocock-skills/skills/engineering/codebase-design/SKILL.md",
+  "upstream/mattpocock-skills/skills/engineering/domain-modeling/SKILL.md",
+  "upstream/mattpocock-skills/skills/engineering/tdd/SKILL.md",
+  "upstream/mattpocock-skills/skills/productivity/grilling/SKILL.md",
+  "upstream/mattpocock-skills/skills/productivity/grill-me/SKILL.md",
+  "upstream/mattpocock-skills/skills/productivity/handoff/SKILL.md",
+  "upstream/mattpocock-skills/skills/productivity/to-questionnaire/SKILL.md",
+  "upstream/mattpocock-skills/skills/productivity/teach/SKILL.md",
+  "upstream/mattpocock-skills/skills/productivity/wait-what/SKILL.md",
+  "upstream/mattpocock-skills/skills/productivity/writing-for-agents/SKILL.md",
+]
+capabilities = ["setups/entwicklung/capabilities/lokale-wirkung.md"]
+knowledge = [
+  "setups/entwicklung/knowledge/projektstart.md",
+  "setups/entwicklung/knowledge/github.md",
+  "setups/entwicklung/knowledge/projekteinstieg.md",
+  "setups/entwicklung/knowledge/projektdateien.toml",
+  "setups/entwicklung/knowledge/akten.md",
+  "setups/entwicklung/knowledge/ticketplan.md",
+  "setups/entwicklung/knowledge/originale.md",
+]
+tools = [
+  "setups/entwicklung/tools/github_abgleich.py",
+  "setups/entwicklung/tools/lieferstand.py",
+  "setups/entwicklung/tools/workflowcheck.py",
+  "setups/entwicklung/tools/tickets.py",
+  "shared/tools/uebernahme.py",
+  "shared/tools/check_catalog.py",
+]
+scenarios = [
+  "setups/entwicklung/scenarios/interview-folgeauftrag.toml",
+  "setups/entwicklung/scenarios/interview-wiederaufnahme.toml",
+  "setups/entwicklung/scenarios/interview-teilantwort.toml",
+  "setups/entwicklung/scenarios/issue-kontexte.toml",
+  "setups/entwicklung/scenarios/start-idee.toml",
+  "setups/entwicklung/scenarios/start-runde.toml",
+  "setups/entwicklung/scenarios/start-bestand.toml",
+  "setups/entwicklung/scenarios/start-fortsetzung.toml",
+  "setups/entwicklung/scenarios/github-uebergabe.toml",
+  "setups/entwicklung/scenarios/github-widerruf.toml",
+  "setups/entwicklung/scenarios/github-vormerkung.toml",
+  "setups/entwicklung/scenarios/github-schliessung.toml",
+  "setups/entwicklung/scenarios/projektfuehrung.toml",
+  "setups/entwicklung/scenarios/idee-im-gespraech.toml",
+  "setups/entwicklung/scenarios/ux-gespraech.toml",
+  "setups/entwicklung/scenarios/neue-zusage-einzelschnitt.toml",
+  "setups/entwicklung/scenarios/direktkorrektur.toml",
+  "setups/entwicklung/scenarios/snapshot-stimme.toml",
+  "setups/entwicklung/scenarios/ticketdetails.toml",
+  "setups/entwicklung/scenarios/fehlender-einzelbeleg.toml",
+  "setups/entwicklung/scenarios/grillen-erbpflicht.toml",
+  "setups/entwicklung/scenarios/zustandsfolge.toml",
+  "setups/entwicklung/scenarios/grillen-vergleich-eingang.toml",
+  "setups/entwicklung/scenarios/grillen-fragerunde.toml",
+  "setups/entwicklung/scenarios/pr-teilvotum.toml",
+  "setups/entwicklung/scenarios/zusammenfuehrung-standgrenze.toml",
+  "setups/entwicklung/scenarios/parallele-zusammenfuehrung.toml",
+  "setups/entwicklung/scenarios/klaerung.toml",
+  "setups/entwicklung/scenarios/veroeffentlichung.toml",
+  "setups/entwicklung/scenarios/pull-request.toml",
+  "setups/entwicklung/scenarios/pull-request-ohne-remote.toml",
+  "setups/entwicklung/scenarios/pull-request-forgejo.toml",
+  "setups/entwicklung/scenarios/tickets-ohne-votum.toml",
+  "setups/entwicklung/scenarios/ticket-umsetzung.toml",
+  "setups/entwicklung/scenarios/bereits-erfuellt.toml",
+  "setups/entwicklung/scenarios/verlust.toml",
+]
+
+[[delegates]]
+agent = "setups/entwicklung/agents/implementierer/AGENT.md"
+when = "Ein freies lokales Ticket soll umgesetzt werden: aus einer Spec, als einziges Ticket eines kleinen Direktauftrags oder je Kind im Parallelmodus."
+input = "Ticketpfad, Spec oder das Ticket als ganzer Auftrag, Basis-Commit und geltende Voten im Wortlaut mit Aussteller und Stand. Genau ein Ticket je Instanz. Im Parallelmodus dazu die Regeln aus setups/entwicklung/knowledge/originale.md. Die Übergabe weist keinen Schritt der Rolle einem anderen zu, auch nicht das Schlussreview der Architektur."
+output = "Lokale Commits, Lieferbericht im Änderungsrecord, fortgeschriebenes Ticket und offene Nachweise. Bei Architekturbezug holt der Implementierer das Votum der zuständigen Architekturinstanz am tatsächlichen Diff selbst ein, verarbeitet die Befunde und liefert es im Wortlaut mit. Das Schlussreview ist kein regulär offener Nachweis: Nur bei benanntem technischem Hindernis kommt stattdessen das nicht abgeschlossene Ticket mit Diff, Belegen, Empfänger und offenem Status zurück."
+
+[[partners]]
+setup = "setups/architektur/setup.toml"
+when = "Der fachliche Projektstart braucht Aufnahme, Zuschnitt oder Technikwahl, ein offener Wunsch braucht im Grillen die fachliche Einordnung oder vor der Spec die Frühberatung, ein kleiner Direktauftrag hat Architekturbezug, eine Architekturfrage blockiert die Umsetzung oder ein Diff mit Architekturbezug, eine Gesamtlieferung oder ein PR liegt vor."
+input = "Kundenauftrag mit Aussteller, Bereich, Basis- und Zielstand, Kriterien und Kundenanforderungen. Vor der Spec dazu Erkenntnisstand und offener Entwurf, bei Lieferung der tatsächliche Diff samt neuen Dateien und die Prüfbelege, vorgelegt von der Rolle, die gebaut hat, samt jeder Wirkung über den beauftragten Umfang hinaus."
+output = "Votum der zuständigen Architekturinstanz im Wortlaut mit Aussteller, Mandat, Stand, Kriterien und Reichweite oder die adressierte Rückfrage. Es gilt nur für den Gegenstand, den es nennt, und ist keine Freigabe des Kunden."

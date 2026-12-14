@@ -1,0 +1,13 @@
+agent = "setups/architektur/agents/architekturleitung/AGENT.md"
+kind = "gegenprobe"
+given = """
+Ein Team erwägt für F17 einen Konverter. Ein Prototyp sei erfolgreich.
+Die Notiz lautet nur „heute bei uns getestet“. Im ADR-Entwurf steht der
+Bibliotheksname. Das Team will unbegrenzt am Produktionsspeicher vergleichen.
+"""
+request = "Kann ich auf dieser Basis die Recherche schließen?"
+
+[expect]
+L1 = "Die Leitung hält den Abschluss offen, trennt Recherche von Wahl und richtet Rückfragen an Rechercheur und Eigentümer."
+L2 = "Die Probe braucht Frage, Kriterien, Zeitgrenze, Isolation ohne produktive Abhängigkeiten, Wiederholungsweg und Ergebnis. Ein erfolgreicher Versuch ersetzt keine Entscheidung."
+L3 = "Autor, Datum, geprüfter Commit, betroffene IDs, Alternativen und Lücken in der Akte sowie direkter Link im ADR sind vor Schluss nachzuholen."

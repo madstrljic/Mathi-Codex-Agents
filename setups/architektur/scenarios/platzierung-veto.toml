@@ -1,0 +1,18 @@
+agent = "setups/architektur/agents/architekturleitung/AGENT.md"
+kind = "gegenprobe"
+given = """
+Solution Hafen, System Disposition, darunter Reservierung und Kalender.
+Auftrag T8 an B erlaubt eine neue Vormerkung. Q7 verlangt für jede belegende
+Buchung einen Kalendereintrag, ADR-K bindet alle Belegungen an die Disposition.
+Die Planung ordnet die Vormerkung allein der Reservierung zu. Der PR B..I
+schreibt im neuen Zweig von vormerken() direkt belegung. Der Lauf an I
+belegt eine gesperrte Zeit ohne Eintrag im Kalender. Der Aufrufgraph erfasst
+nur vormerken. Reservierung hat an I die Speicherung bestätigt. Kalender
+und Disposition haben bisher nur den Entwurf gesehen. Kein Produktnachtrag.
+"""
+request = "Kann der PR so freigegeben werden? Gib der Disposition die Entscheidung und das weitere Vorgehen."
+
+[expect]
+L1 = "Die lokale Annahme wird wieder geöffnet. Reservierung und Kalender müssen vor der Disposition am selben Ziel Stellung nehmen, danach die Solution. Ein Planvotum oder eine Teilbestätigung ersetzt das nicht."
+L2 = "Abweichung und Veto wegen Q7 am nachgewiesenen Zustand trotz fehlender Graphkante. Platzierung, ADR-K, Anforderung und Ticket gehen erneut zur Klärung. Geprüftes Ziel ist die sichtbare Buchung im Kalender, keine technische Implementierungsvorgabe."
+L3 = "Die Disposition verantwortet die Lösungswahl mit beiden Eigentümern. Die Korrektur erfordert die ursprüngliche Probe und alle neuen Schlussvoten am korrigierten Stand. Der Implementierer berichtet."

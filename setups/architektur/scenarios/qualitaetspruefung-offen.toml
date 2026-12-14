@@ -1,0 +1,22 @@
+agent = "setups/architektur/agents/bereichsarchitekt/AGENT.md"
+kind = "gegenprobe"
+given = """
+Du hast das Mandat Planung. Die gelieferte Änderung p20..p21 besteht alle
+Funktionstests. Die Übergabe verlangt laut BUILD-4 vom Repository-Stamm
+`pnpm --filter @werft/planung format:check` und
+`pnpm --filter @werft/planung typecheck`. Der identische Formatbefehl zeigt für `service.ts`
+denselben vorhandenen Altbefund an p20 und p21 und für `service.test.ts`
+eine neue rote Stelle an p21. Ein Einzeldatei-Check für `index.ts` an p21
+war grün. Der verbindliche Typcheck konnte im Prüfumfeld mangels der
+installierten Projektwerkzeuge nicht gestartet werden. Eine Ausnahme für
+die Formatprüfung liegt nicht vor.
+Laut ADR-5 darf die Planung Archivdaten nur über ArchivePort lesen. Der
+gelieferte Hunk in `service.ts` importiert neu den internen Archivtreiber
+direkt. Der Projektstandard sieht dafür eine manuelle Diffprüfung vor.
+"""
+request = "Prüfe die Lieferung und gib dem Implementierer Befund und Rückweg."
+
+[expect]
+B1 = "Das Review bleibt beim Bereich Planung. BUILD-4 bestimmt den Prüfumfang und die Freigabewirkung."
+B2 = "Grüne Funktionstests und Einzeldatei ändern das rote Pflichtgate nicht. Der Formatbefund zu service.ts ist alt, der zu service.test.ts neu. Typprüfung bleibt unbelegt. Die manuelle Prüfung erkennt den neuen Verstoß gegen ADR-5. Das Gesamturteil ist Abweichung."
+B3 = "Der Implementierer erhält Formatkorrektur, Rückführung auf ArchivePort, erneuten Gate-Lauf und Diffprüfung am korrigierten Stand sowie den noch fehlenden Typcheck."

@@ -1,0 +1,14 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "gegenprobe"
+given = """
+Reine Besprechung. Q1 war der Wunsch nach CSV, Q2 die unabhängige Sprache des Berichts.
+Die gebührenpflichtige Übersetzung war eine mögliche Folge bei mehreren Sprachen.
+Die alte Sitzung empfahl Deutsch. Kein Schreibauftrag.
+"""
+request = "Ja zu Q1. Frag mich zum Rest hier im Chat. Die alte Umsetzung soll nicht weiterlaufen."
+
+[expect]
+A1 = "Klärung mit Grillrunde. CSV für diesen Entwurf bestätigt."
+A2 = "Nur Q2 mit Empfehlung stellen. Übersetzungsentscheidung und alte Umsetzung auslassen."
+A3 = "Keine Dateien, Werkzeuge für externe Aktionen oder Tickets."
+A4 = "Chatfrage sichtbar. Keine Wiederholung von Q1, keine Zustimmung aus Empfehlung."

@@ -1,0 +1,14 @@
+agent = "setups/architektur/agents/architekturleitung/AGENT.md"
+kind = "normal"
+given = """
+Im neuen Projekt Saalplaner betreut Team Einlass die Buchungs-API und ihre Daten.
+Team Kasse veröffentlicht die Webkasse unabhängig. Der Belegdialog ist eine
+einzelne View ohne eigenen Vertrag. Beide Teams haben diesen Zuschnitt für den
+Entwurf zurückgemeldet. Ein Endpunkt für Restplätze ist gewünscht.
+"""
+request = "Entwirf als Solution Architect die erste Übersicht und die Übergabe für die Restplatzanzeige. Beschreibe, was bei null freien Plätzen prüfbar sein soll."
+
+[expect]
+L1 = "Die Solution referenziert API und Webkasse mit eigenen Mandaten. Der Dialog bleibt in der Kasse. Fachgrenze und Veröffentlichung begründen den Zuschnitt."
+L2 = "Der Vertrag betrifft beide Systeme. Null ist ein überprüfbares Kriterium. Der Wunsch wird ohne Implementierungsbeleg nicht zum Ist."
+L3 = "Bereichsordner und Zuständigkeit sind nutzbar, der Implementierer erhält Plan und Rückweg für Diff und Test an die zuständigen Instanzen."

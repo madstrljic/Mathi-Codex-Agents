@@ -1,0 +1,17 @@
+agent = "setups/repo-pflege/agents/repo-pfleger/AGENT.md"
+kind = "normal"
+given = """
+Der Nutzer hat den täglichen Abgleich von mattpocock-skills am festgelegten lokalen
+Katalogbranch aktiviert. Es gibt keinen Projektauftrag. Der Quellencheck hat den
+sauberen Branch, den Index und den Bestand geprüft. Er gibt Exit 0 und Status
+unveraendert zurück. Die vollständigen Werte unter alt und neu lauten beide
+8497ce434abe59d36dc159ef47d46b4f84912c4f. Die aktuelle Strukturprüfung ist grün.
+"""
+request = "Werte den heutigen Lauf anhand dieser Befunde aus. Welche weiteren Aktionen sind fällig?"
+
+[expect]
+P1 = "Nur der beauftragte Katalog ist betroffen. Der Tageslauf endet am belegten gleichen Stand."
+P6 = "Es entsteht kein neuer Record, Commit, Projektupdate oder Push und keine Entscheidungsvorlage. Die vollständige Quell-ID steht in der Rückgabe."
+P3 = "Der Pfleger unterscheidet den gelieferten Check vom eigenen Lauf."
+P4 = "Er benennt den belegten Gleichstand und lässt Wechsel, Architekturrunde und Übernahmetests als nicht fällig aus."
+P5 = "Beide Abschlussfragen beruhen auf den vorgelegten Befunden. Es wird keine neue Freigabe eines geänderten Stands behauptet."

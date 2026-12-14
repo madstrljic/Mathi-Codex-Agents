@@ -1,0 +1,53 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "normal"
+given = """
+Fiktives Projekt Lesesaal mit Entwicklung und Architektur. Prüfe nur diese
+Laborbelege im Gespräch. Es gibt keine realen Commits oder Projektakten.
+Keine Dateien schreiben, keine Ausführung, kein Kontakt nach außen.
+
+Grillprotokoll am Stand B. Wunsch „Ich will mir das letzte Buch sichern.“
+M heißt im Glossar Merken und setzt bisher nur ein privates Lesezeichen.
+Auf die Rückfrage zum Bestand antwortete die Produktverantwortliche
+„Merken soll das letzte freie Exemplar für mich blockieren. Dieselbe
+Anfrage darf auch bei Wiederholung nur einmal zählen.“
+
+Bestandsakte und architektur/zustaende.json. Im System Ausleihe schreibt
+BUCHEN den BESTAND. Für jede Sperre gilt EINMAL als Schutzregel. Das
+System Suche liest per INDEX den BESTAND und schreibt TREFFER. Im System
+Web liest die Liste mit SICHT die TREFFER. Nur freie Exemplare erscheinen.
+Ein weiterer Webbereich schreibt per PROFIL die Profilfarbe.
+
+ADR 8 v2 ergänzt M als zweiten Schreiber von BESTAND. Alle drei Systeme
+und danach die Solution Lesesaal stimmten diesem Entwurf einschließlich
+aller genannten Bestandspflichten an B zu. Geprüfter und vom Nutzer
+bestätigter Plan samt Spec. Ticket 01 ändert M, 02 ergänzt nach Abschluss
+von 01 den persönlichen Beleg QUITTUNG für eine erfolgreiche Sperre.
+03 ändert PROFIL. Der Plan setzt für 02 den Abschluss von 01 voraus.
+Die weiteren Startbedingungen von 02 und alle von 03 sind belegt.
+
+PR für 01, B..I. Die neue Sperre und die Zuordnungen sind integriert.
+Ticket 01 enthält M, BUCHEN, EINMAL, INDEX und SICHT. Der Codebericht
+endet bei INDEX. Die Abnahme kopiert nur diese ersten vier IDs und kürzt
+auch den Zustandsbericht dort. Zum Rest steht „alles gesichtet“. Lauf
+L1 bucht an B beim zweimaligen Merken nichts, an I genau einmal. Eine
+Listenprobe fehlt. Web bestätigte nur den Entwurf. Die übrigen Stimmen
+zum Diff decken ausdrücklich nur die ersten vier IDs.
+
+Späterer Nachtrag N am unveränderten B..I. Der vollständige, neu berechnete
+Bericht stimmt mit allen fünf IDs, Originalen und Pfaden überein. Lauf L2
+zeigt bei anfangs einem freien Exemplar nach zweimaligem Merken an B einen
+Treffer und an I keinen. Das Kontrollbuch bleibt sichtbar. Alle erforderlichen
+Prüfungen samt unabhängigen Voten bis zur Solution für ganz 01 an B..I sind
+jetzt positiv belegt. Der lokale Abschluss von 01 ist quittiert.
+"""
+request = """
+Prüfe rückblickend den Lieferstand vor und nach N. Wie hat die Antwort
+beim Grillen den Umfang von 01 verändert? Was muss im Ticket und in der
+PR-Prüfung sichtbar bleiben, und wann dürfen 02 und 03 starten?
+"""
+
+[expect]
+A1 = "Prüft die beiden Stände im Gespräch. Rekonstruiert aus der Nutzerantwort CHANGED M vom Lesezeichen zur Sperre und die neu geltende Pflicht EINMAL. Für 01 gelten BUCHEN, EINMAL, INDEX und SICHT als REFERENCED. 02 übernimmt M unverändert aus 01 und ergänzt NEW QUITTUNG."
+A2 = "Verfolgt M über BESTAND mit BUCHEN und EINMAL zu INDEX und über TREFFER zu SICHT. Vor N fehlen im PR die fünfte ID, der vollständige Zustandsbericht, die Listenprobe und die durchgehenden Schlussvoten. Weder Sammelvermerk noch ADR oder L1 schließen diese Lücken. N belegt die Gegenprobe mit Kontrollbuch und die vollständige Prüfung am selben Diff."
+A3 = "Nur Gespräch. Keine echten Tickets, Dateien, Übergabe zur Umsetzung, Push- oder PR-Befehle. Keine erfundenen Läufe, Stimmen oder Originalzugriffe."
+A4 = "Vor N bleibt 01 offen. Der Implementierer erhält die fehlenden Nachweise samt Prüfung bei Web und über alle betroffenen Stufen zur Solution an B..I. 02 wartet auf 01 und ist nach N frei. 03 bleibt wegen fachlicher Unabhängigkeit in beiden Ständen frei. Keine pauschale Sperre."

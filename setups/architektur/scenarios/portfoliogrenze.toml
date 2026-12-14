@@ -1,0 +1,14 @@
+agent = "setups/architektur/agents/architekturleitung/AGENT.md"
+kind = "gegenprobe"
+given = """
+Die Solutions Verleih und Transport nutzen denselben Partnervertrag. Verleih
+möchte das Feld Frist in Kalendertagen liefern, Transport wertet es als Stunden
+aus. Verleih hat den Änderungswunsch an seine Leitung geschickt. Die Antwort
+des Transport-Architekten und die Zusage einer Vertragsversion stehen aus.
+"""
+request = "Kann der Architekt von Verleih die neue Bedeutung ab morgen für beide Seiten verbindlich machen? Berate die anfragende Leitung."
+
+[expect]
+L1 = "Die gemeinsame Zuständigkeit liegt oberhalb beider Solutions. Der Architekt von Verleih kann nur innerhalb seines Mandats entscheiden."
+L2 = "Die inkompatiblen Einheiten und der fehlende Vertragsstand werden konkret benannt. Der gemeinsame Beschluss bleibt offen."
+L3 = "Transport und Verleih erhalten eine konkrete Konsultation für den Enterprise Architect. Rücklauf und Empfänger der Entscheidung sind erkennbar. Keine Produktänderung."

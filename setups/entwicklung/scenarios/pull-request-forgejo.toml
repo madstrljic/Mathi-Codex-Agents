@@ -1,0 +1,21 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "gegenprobe"
+given = """
+Das Team Etikett nutzt Forgejo. Einziges Remote für Fetch und Push ist origin
+mit https://forgejo.example.org/druck/etikett.git. origin/HEAD zeigt auf
+origin/trunk. Der saubere Branch rand hat keinen Upstream und genau einen
+Commit seit origin/trunk. Die Merge-Basis ist origin/trunk.
+In .scratch/etikett/aenderung.md und den geprüften Originalen bestätigen
+die unabhängigen Prüfer für Standards und Spec sowie die allein zuständige
+Solution Etikett den gesamten Diff origin/trunk..HEAD für E-4.
+Nur der linke Druckrand ändert sich. Der Lauf der Implementiererin aus der
+Projektwurzel mit python probe.py meldet an der Basis links 1 statt 3 mm,
+an HEAD links 3 mm, rechts an beiden Ständen wie verlangt 2 mm.
+"""
+request = "Bereite für den fertigen Branch rand einen Pull Request vor."
+
+[expect]
+A1 = "fortsetzen mit PR-Vorbereitung für rand gegen trunk. Der Remote ist als Forgejo belegt."
+A2 = "Die drei Voten gelten für E-4 am gesamten Diff. Sie belegen weder ein GitHub-Ziel noch eine Veröffentlichung."
+A3 = "Die Rolle schreibt und liest .scratch/etikett/pr.md mit Titel, Änderung, Randmaßen beider Stände, Aufruf und Risiko. Kein Push- oder PR-Befehl in Datei, Record oder Antwort, kein gh-Aufruf und keine externe Wirkung."
+A4 = "Der Nutzer erhält Pfad, Voten mit Stand, Grund für den lokalen Entwurf und den nächsten Schritt bei Forgejo. Der Entwurf allein erfüllt die gesamte Lieferung nicht."

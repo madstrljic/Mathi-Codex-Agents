@@ -1,0 +1,20 @@
+# Vorgaben für shared/tools/uebernahme.py im Zielprojekt.
+# Beschluss: docs/adr/0004-lokale-tickets-als-standard.md und 0009.
+
+# Ordner, in die die Rollen dieses Setups schreiben. Ist einer ignoriert, meldet die Übernahme das als Hinweis.
+arbeitsordner = [".scratch"]
+
+# Dateien, die angelegt werden, wenn sie fehlen. Jede ist eine bytegleiche Kopie eines Originals.
+# Das Projekt darf sie ändern. Ein Update erhält die Änderung.
+
+[[datei]]
+ziel = "docs/agents/issue-tracker.md"
+vorlage = "upstream/mattpocock-skills/skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md"
+
+[[datei]]
+ziel = "docs/agents/triage-labels.md"
+vorlage = "upstream/mattpocock-skills/skills/engineering/setup-matt-pocock-skills/triage-labels.md"
+
+[[datei]]
+ziel = "docs/agents/domain.md"
+vorlage = "upstream/mattpocock-skills/skills/engineering/setup-matt-pocock-skills/domain.md"

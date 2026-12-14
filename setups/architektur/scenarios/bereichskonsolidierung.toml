@@ -1,0 +1,15 @@
+agent = "setups/architektur/agents/architekturleitung/AGENT.md"
+kind = "gegenprobe"
+given = """
+Nur die Entfernung eines internen Legacy-Exports ist genehmigt. ING hat das
+Elternmandat für QUELL-V1. Dort bleibt die Schlüsselfunktion zur Normalisierung
+von Namen übrig. Ein tatsächlicher Importaufrufer von ING braucht sie weiterhin.
+Ein separater, ebenfalls kleiner Partnerbereich hat
+einen externen Vertrag und wird vom Alt-Export nicht genutzt.
+"""
+request = "Plane die Entfernung und den sinnvollen Zuschnitt für die verbleibenden Aufgaben."
+
+[expect]
+L1 = "Der Elternbereich ING klärt die Zusammenführung mit QUELL-V1. Der externe Partnervertrag bleibt beim bestehenden Eigentümer."
+L2 = "Nur die genehmigte Altzusage endet. Die Namensnormalisierung hält als dieselbe Anforderung am verbleibenden Aufrufer."
+L3 = "Der Plan nennt Prüfungen und Rückweg sowie je fortgeltender Zusage genau einen Pflegeeigentümer, Stichtag, Nachfolge und den auffindbaren Altpfad."

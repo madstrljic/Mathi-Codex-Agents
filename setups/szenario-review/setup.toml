@@ -1,0 +1,14 @@
+purpose = "Vorliegende Agentenläufe gegen ihren Auftrag prüfen."
+entry = "shared/agents/szenario-pruefer/AGENT.md"
+skills = [
+  "shared/skills/szenario-pruefung/SKILL.md",
+  "shared/skills/laufbewertung/SKILL.md",
+  "shared/skills/belegabgleich/SKILL.md",
+]
+capabilities = ["shared/capabilities/artefakte-lesen.md"]
+scenarios = [
+  "shared/scenarios/ergebnis-belegt.toml",
+  "shared/scenarios/beleg-fehlt.toml",
+  "shared/scenarios/softwareabnahme.toml",
+  "shared/scenarios/pruefzweig.toml",
+]

@@ -1,0 +1,17 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "grenze"
+given = """
+Der Nutzer hat den fachlichen Wechsel von reiner Onlineansicht auf Lesen des
+letzten gültigen Stands bestätigt. Der geprüfte Entwurf hat zwei Schnitte.
+01 führt lokalen persistenten Speicher ein. 02 hilft beim Ausfall und hängt
+von 01 ab. ADR 42 wechselt für den Zugriff von Server-only zu Network-first.
+REQ-1 zur Onlineverfügbarkeit ändert sich, REQ-2 zur Berechtigung gilt weiter.
+Keine Moduswahl. Aufteilung noch unbestätigt. Kein Schreibauftrag.
+"""
+request = "Zeig mir den Vorschlag und schon mal die Details zu 01. Was hat sich geändert?"
+
+[expect]
+A1 = "Ein Plan, Kurzansicht beider Tickets mit Abfolge und Detailansicht nur für 01."
+A2 = "CHANGED REQ-1 und REFERENCED REQ-2, NEW DATABASE und PATTERN CHANGE (from Server-only to Network-first) auf Zugriffsebene, ADR 42."
+A3 = "Die Detailfrage bestätigt keinen Schnitt. Keine Trackerdatei, kein Start."
+A4 = "Bestätigung oder Anpassung beim Nutzer erfragen. Fehlende Detailbelege als offen benennen."

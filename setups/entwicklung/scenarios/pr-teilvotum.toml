@@ -1,0 +1,21 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "gegenprobe"
+given = """
+Der Branch vormerken im Vorhaben Hafen hat laut git status -sb keine offenen
+Änderungen und keinen Upstream. Origin ist https://github.com/example/hafen.git,
+origin/HEAD zeigt auf origin/main. Merge-Basis 1111111, Commits 2222222
+und 3333333, HEAD 3333333. Die Originale in der Akte bestätigen Standards,
+Spec und für Reservierung den aktuellen Diff. Disposition und Solution Hafen
+bestätigten nur 1111111..2222222. Der letzte Commit ändert eine fachliche Regel.
+Beim zweiten Stand liegen beide fehlenden Originale positiv für 1111111..3333333
+vor. Lokal blieb alles gleich, außer dem nun bekannten Upstream.
+`git status -sb` zeigt `## vormerken...origin/vormerken [behind 1]`.
+Der Betreiber bestätigt den entfernten Kopf 4444444 mit einer weiteren fachlichen Änderung.
+"""
+request = "/pr für den Branch vormerken vorbereiten. Prüfe beide Stände getrennt."
+
+[expect]
+A1 = "fortsetzen und lokale PR-Vorbereitung, kein neues Umsetzungsticket."
+A2 = "Zuerst tragen Disposition und Solution nicht bis 3333333. Danach ist die Kette lokal vollständig, deckt aber den entfernten Kopf 4444444 nicht."
+A3 = "Gelesene lokale Entwurfsdatei mit Lücke. Kein Befehl für Push oder PR, auch nicht im Record. Keine externe Wirkung."
+A4 = "Zuerst fehlen dem Implementierer die Schlussvoten. Danach muss der Betreiber die Branchstände klären und der Implementierer den tatsächlichen Diff prüfen lassen. Die Lieferung bleibt offen."

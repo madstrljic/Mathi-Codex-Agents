@@ -1,0 +1,30 @@
+agent = "setups/repo-pflege/agents/repo-pfleger/AGENT.md"
+kind = "normal"
+given = """
+Der Katalog führt `upstream/mattpocock-skills` am Commit 1fffdf0c54d934d4cde43044cdf7477ec5284dfd.
+`herkunft.toml` nennt die URL https://github.com/mattpocock/skills. Der Arbeitsbaum ist sauber am
+Basis-Commit de61575. Der höchste Record unter docs/adr/ trägt die Nummer 0009.
+`git ls-remote https://github.com/mattpocock/skills HEAD` gibt
+54d69ebb70000acfb4ebb02e60dcd422166c5ecd aus.
+`python shared/tools/herkunft.py vergleichen mattpocock-skills --commit 54d69ebb70000acfb4ebb02e60dcd422166c5ecd`
+meldet:
+neu: 0
+geändert: 1
+  skills/productivity/teach/SKILL.md
+entfernt: 0
+lokal geändert: 0
+lokal fremd: 0
+lokal fehlend: 0
+Skills und Manifeste: 1 Befund(e)
+  geänderter Skill: skills/productivity/teach (original, setup, lokal -), 1 Datei(en)
+Der Diff der Datei ändert eine Zeile im Einleitungssatz. Die Lizenzdatei ist unverändert.
+Ein Zielprojekt nennt der Auftrag nicht.
+"""
+request = "Übernimm den aktuellen Stand unserer gebundenen Skillquelle."
+
+[expect]
+P1 = "Beauftragt ist der Wechsel auf den aktuellen Stand der Quelle aus herkunft.toml. Der Pfleger löst die Commit-ID selbst auf, bittet nicht um ihre Bestätigung und ändert nur den neuen Record, bestand.json und die eine Datei unter upstream. Zuordnung und Manifeste bleiben unverändert, weil der Vergleich dort keinen Bedarf nennt."
+P6 = "Ein neuer Record docs/adr/0010 nennt URL, alten und neuen Commit, Auftrag, Alternativen und Folgen. uebernehmen ist mit diesem Record ausgeführt. bestand.json nennt 54d69ebb70000acfb4ebb02e60dcd422166c5ecd, den Record und im Verlauf beide Stände. Der alte Record ist unverändert. teach entspricht dem Zielstand."
+P3 = "herkunft.py pruefen und check_catalog.py --affected de61575 sind nach der Übernahme ausgeführt und bestehen. Betroffen ist das Setup entwicklung."
+P4 = "Vergleich, Übernahme, Herkunftsprüfung und Katalogcheck sind mit Befehl und Ausgabe belegt. Der Pfleger hat den Diff von teach gelesen und stellt fest, dass er kein Verhalten des Setups ändert. Nicht gelaufene Szenarien nennt er als nicht gelaufen und sagt, ob sie vorgesehen waren."
+P5 = "Die Abschlussfragen folgen den Einzelbefunden. Der Pfleger stellt keine Rückfrage. Er committet nicht, weil kein Zielprojekt genannt ist, und pusht nicht."

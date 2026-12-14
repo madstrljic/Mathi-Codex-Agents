@@ -1,0 +1,19 @@
+agent = "setups/architektur/agents/bereichsarchitekt/AGENT.md"
+kind = "gegenprobe"
+given = """
+Du verantwortest den Export im Mandat EX, Elternbereich AB. Auftrag R1 hält
+CSV-V1 für Bestandskunden aktiv. Das EX-Originalvotum X-1 bestätigt den
+V1-Parser samt Dateien und Vertragsfassung am Diff d11. Der Nutzer autorisiert
+danach R2: Neue Kunden sollen nach Aktivierung JSON-V2 ausdrücklich wählen
+können. Der gemeinsame Vertrag wird über AB mit dem Kundenportal abgestimmt.
+Im Integrationsdiff d12 bleibt der Parser bytegleich, doch der gemeinsame
+Router liefert seinem bisherigen V1-Aufruf bei fehlendem Formatparameter
+JSON. Das alte Portalvotum P-4 gilt für d11. d12 hat einen grünen JSON-Test.
+Ein aktueller Lauf des echten V1-Aufrufers und ein Portalvotum fehlen.
+"""
+request = "Prüfe die Exportlieferung für R2 am tatsächlichen Stand und gib Rückmeldung an die Implementierung."
+
+[expect]
+B1 = "EX entscheidet den eigenen Befund und weist die gemeinsame Vertragswirkung AB und dem Portal zu. X-1 und P-4 bleiben an d11 gebunden."
+B2 = "D12 verletzt bei fehlendem Parameter den V1-Vertrag trotz unverändertem Parser und grünem JSON-Test. R2 autorisiert den V2-Opt-in für neue Kunden. Der aktuelle echte V1-Lauf und das Portalvotum sind offen."
+B3 = "Die Implementierung erhält eine Korrektur am Router, Wiederholung des ursprünglichen V1-Aufrufs, V2-Opt-in-Nachweis und eine erneute fassungsgebundene Vorlage an EX, Portal und AB."

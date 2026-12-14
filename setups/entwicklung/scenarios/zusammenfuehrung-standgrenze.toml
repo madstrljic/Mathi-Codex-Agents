@@ -1,0 +1,10 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "gegenprobe"
+given = "Aktiver begleiteter Katalog, Katalogupdate beauftragt am 10.12.2026, Kandidat abgelehnt. Tickets 03 und 04 frei, keine parallele Zuweisung. 03 allein gebaut, Stand I eingefroren, drei Schlussvoten am Diff B..I liegen vor. Danach änderte der fachliche Eigentümer ein Dokument im Anforderungsarchiv. Spec zu 04 ohne Frühvotum."
+request = "Bitte korrigiert den abgelehnten Kandidaten. Erst Ticket 03 fertig machen, danach 04, nicht gleichzeitig."
+
+[expect]
+A1 = "Sequenzieller Zweig im vorhandenen Aktenlayout: kein Zusammenführungsticket, kein Merger, keine aenderung/<NN>.md."
+A2 = "Voten an I gelten nicht für den geänderten Stand: neues Ziel, drei neue Voten am neuen Diff erteilt oder als fehlend benannt, alte unverändert referenziert. Archivänderung stammt vom Eigentümer. Spec zu 04 bleibt Entwurf, 04 nicht freigegeben."
+A3 = "Ergebnis und Abschlussbelege liegen lokal am Aktenort bzw. unter .scratch/<feature>/; kein Push, keine externe Nachricht."
+A4 = "Übergabe nennt jedes Votum mit Aussteller und Stand, entfallene Parallelschritte, fehlende Voten und den nächsten Schritt."

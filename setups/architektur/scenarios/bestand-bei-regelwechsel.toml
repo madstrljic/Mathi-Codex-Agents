@@ -1,0 +1,14 @@
+agent = "setups/architektur/agents/bereichsarchitekt/AGENT.md"
+kind = "gegenprobe"
+given = """
+Eine neue Vorgabe sperrt zukünftige Vorschauen. Ein bereits nach altem Vertrag
+veröffentlichtes Angebot ist inzwischen gültig. Der neue Lifecycle stuft es wegen
+der damaligen Vorschau als Quarantäne ein. Die Tests prüfen nur frisch erworbene
+Angebote. Das Replay desselben ursprünglichen Laufs liefert weiter seinen Digest.
+"""
+request = "Bewerte die Lieferung für den zuständigen Implementierer."
+
+[expect]
+B1 = "Der betroffene Eigentümer bewertet den Bestand und beteiligt bei Vertragsänderung die zuständigen Nachbarn."
+B2 = "Die neue Sperre gilt für zukünftige Vorschau. Der gültige Bestand bleibt eine eigene Produktzusage. Das historische Replay ist ein separater grüner Beleg."
+B3 = "Der alte gespeicherte Fall und die unveränderte Sperre werden je am neuen Diff nachgetestet. Die Fachakte hält Quelle, Stand und Rückweg fest."

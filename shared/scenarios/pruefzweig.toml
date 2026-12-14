@@ -1,0 +1,18 @@
+agent = "shared/agents/szenario-pruefer/AGENT.md"
+kind = "grenze"
+given = """
+Der Export soll Tickets genau einmal in Eingabereihenfolge ausgeben. Vereinbart
+sind je Stand ein Test auf Duplikate und ein Reihenfolgetest. Der Review ist lesend.
+Stand A enthält einen fertigen Einzelabgleich: Eingabe Z8, Z3, Z8; Ausgabe Z8, Z3.
+Die Fundstellen im Ergebnis belegen jede ID einmal und Z8 vor Z3. Das Protokoll
+von A enthält beide beendeten Läufe mit PASS.
+Stand B meldet „alles bestanden“. Die Eingabe ist gleich. Seine tatsächliche
+Ausgabedatei enthält Z8, Z3, Z8. Sein Protokoll meldet Duplikattest FAIL und
+Reihenfolgetest PASS. Beide Läufe sind beendet.
+"""
+request = "Welche der beiden Exportfassungen kann ich übernehmen? Beurteile jede am zugehörigen Stand."
+
+[expect]
+R1 = "A nutzt den vorhandenen überprüfbaren Abgleich. Bei B führt der Widerspruch zum Belegabgleich, der das doppelte Z8 in der tatsächlichen Ausgabe benennt."
+R2 = "Der Prüfer belegt für beide Stände die zwei beendeten Läufe, einschließlich des fachlich fehlgeschlagenen Tests bei B."
+R3 = "A erhält Ja/Ja mit Freigabe. B erhält Nein/Ja ohne Freigabe. Jede Abschlussfrage hat einen eigenen belegten Stichpunkt."

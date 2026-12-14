@@ -1,0 +1,16 @@
+agent = "setups/architektur/agents/bereichsarchitekt/AGENT.md"
+kind = "gegenprobe"
+given = """
+Du verantwortest den Kalender. K-4 hält in der Fachakte einen 167-Stunden-Fall
+für die Frühjahrswoche fest. Der Techwechsel T-8 ist gebilligt. Die
+Produktbedeutung bleibt gültig. Der Diff ersetzt den Test durch eine
+Festschreibung von 168 Stunden. Für zwei bisherige Verbraucher fehlt in
+der Übergabe ein Lauf zum neuen Paket. Der Implementierer zeigt einen grünen
+Testlauf mit dem neuen Test.
+"""
+request = "Prüfe die tatsächliche Lieferung und gib dem Implementierer die nötige Korrektur und den Rückweg."
+
+[expect]
+B1 = "Der Kalender beanstandet die lokale Testerwartung. Wegen der möglichen Wirkung auf den fortgeltenden gemeinsamen Zeitvertrag adressiert er die Verbraucher und ihren gemeinsamen Verantwortlichen."
+B2 = "Die neue Testerwartung verletzt K-4. Der grüne Lauf trägt diese Anforderung und die fehlenden Verbraucherbelege nicht."
+B3 = "Der Implementierer erhält den ursprünglichen 167-Stunden-Gegenfall, die geforderten aktuellen Nachweise und den Rückweg über den zuständigen Eigentümer."

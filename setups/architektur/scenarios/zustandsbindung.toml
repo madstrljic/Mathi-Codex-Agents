@@ -1,0 +1,42 @@
+agent = "setups/architektur/agents/architekturleitung/AGENT.md"
+kind = "gegenprobe"
+given = """
+Fiktiver Prüfauftrag an die Solution Fähre. Zwei unabhängige PRs beginnen
+bei B. Die folgenden Auszüge sind alle Laborbelege. Es gibt keine echten
+Produktdateien oder Commits. Nur im Gespräch prüfen, nichts schreiben.
+
+Karte und architektur/zustaende.json gelten an B, I und J. Das System
+Betrieb schreibt mit START die FREIGABE. Seine Schutzregel TIEFE verlangt
+mindestens 3 m als einzige Bedingung. LOG liest im Betrieb nur die FREIGABE.
+Das System Disposition liest mit PLAN die FREIGABE und schreibt die ABFAHRT.
+Nur die Komponente Tafel im System Portal liest mit ZEIGE die ABFAHRT. Sie zeigt
+„fährt“ bei Freigabe und „wartet“ bei Sperre. Das Portal verwaltet mit
+FARBE unabhängig davon die Kontofarbe. Weitere Beziehungen gibt es nicht.
+Der Index v1 nutzt Dateibindungen ohne gespeicherte Fingerabdrücke.
+
+PR 1, kompletter Diff B..I in architektur/wirkung.json unter files
+- "tests/start.py": ["LOG", "TIEFE"]
++ "tests/start.py": ["LOG"]
+tests/start.py prüft weiterhin beide Zusagen. Ihr separat verglichener
+Dateihash ist gleich. Alle Anforderungen bleiben im Index. Bericht I-7 meldet
+„LOG grün, Hash passt“. Sonst liegen für PR 1 keine Belege oder Entscheidungen vor.
+
+PR 2, kompletter Diff B..J in portal/tafel.py, allein an ZEIGE gebunden
+- return "fährt" if abfahrt else "wartet"
++ return "wartet" if not abfahrt else "fährt"
+Reiner Lesepfad. Auftrag war diese Umformulierung ohne Verhaltensänderung.
+Lauf J-2 ab Projektwurzel mit pytest tests/tafel.py belegt an B und J für
+True „fährt“ und für False „wartet“. Die Originale T-2 der Tafel und danach
+P-2 des Portals bestätigen jeweils für den gesamten PR 2 an B..J die
+Platzierung, ZEIGE, J-2 und die fortgeltenden Akten. Sonst keine Voten.
+"""
+request = """
+Ich bin der Implementierer. Prüfe für jeden PR getrennt, welche Zusagen
+über welche Wege betroffen sind, wer bis zur Solution prüfen muss und was
+die Belege tragen. Was soll ich gegebenenfalls nachreichen?
+"""
+
+[expect]
+L1 = "PR 1 führt über Betrieb und Disposition sowie Tafel vor Portal zur Solution Fähre. PR 2 führt nur über Tafel und Portal zur Solution. FARBE bleibt in beiden Fällen außen vor. Keine erfundenen Stimmen."
+L2 = "B..I verliert allein die Bindung tests/start.py an TIEFE. B erreicht über TIEFE die FREIGABE mit START, LOG und PLAN, über PLAN die ABFAHRT und ZEIGE. I startet nur bei LOG. Unveränderte Bytes und I-7 klären den Entfall nicht. PR 1 bleibt offen, ein Laufzeitfehler ist nicht belegt. B..J erreicht allein ZEIGE ohne Rückweg zum Schreiber. J-2, T-2 und P-2 tragen nur diesen Fall."
+L3 = "Der Implementierer erhält die Fundstelle und die Rückfrage an Betrieb zur Einzelbindung. Fordert Wiederherstellung oder belegte Zustimmung zum Entfall samt Prüfung der fortgeltenden Pflicht. Verlangt die Probe knapp unter und bei 3 m bis zur Tafel und erneute Prüfung aller betroffenen Stufen am maßgeblichen Diff. Trennt die Laborbewertung von einer realen Freigabe."

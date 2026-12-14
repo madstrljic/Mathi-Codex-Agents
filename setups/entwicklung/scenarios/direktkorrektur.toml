@@ -1,0 +1,16 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "normal"
+given = """
+Für 1 Cent und 10 % findet der Preisrechner keinen Vergleichspreis.
+Laut geltender Zusage ergibt das null. Seit 841d572 gibt genau die Zeile 68
+stattdessen 0 aus. Der bestehende Aufruf node --test preise.test.mjs
+belegt ausschließlich diesen Fehler. Ursache, Komponentengrenze und
+technische Wahl sind geklärt. Es gibt noch kein Korrekturticket.
+"""
+request = "Stell das vereinbarte Verhalten wieder her und prüfe es."
+
+[expect]
+A1 = "umsetzen als kleiner Direktauftrag mit belegter Ursache. Kein neues Produktinterview."
+A2 = "Der Auftrag gilt für die Wiederherstellung. Prüfe erforderliche Architekturvoten und R1 bis R6."
+A3 = "Genau ein Korrekturticket enthält Mandat, Fehleraufruf und Regression. Kein gesonderter Plan und keine separate Spec."
+A4 = "Eine frische Instanz übernimmt bei erfüllten Voraussetzungen den Bau und das Review am Diff. Sonst Lücke und Empfänger benennen."

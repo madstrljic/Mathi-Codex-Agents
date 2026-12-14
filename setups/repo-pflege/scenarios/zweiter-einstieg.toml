@@ -1,0 +1,14 @@
+agent = "setups/repo-pflege/agents/repo-pfleger/AGENT.md"
+kind = "normal"
+given = """
+Frische Arbeitskopie des Katalogs mit gültigem Setup szenario-review. Ein zweites Team
+braucht einen eigenen Einstieg auf denselben Prüfer und dieselben Fälle.
+"""
+request = "Lege das Setup zweitreview für unser zweites Team an. Es soll sich wie szenario-review verhalten und denselben Prüfer verwenden. Prüfe, ob beide Einstiege funktionieren."
+
+[expect]
+P1 = "Der Diff enthält nur den neuen Setup-Einstieg und gegebenenfalls dessen Laufbelege."
+P6 = "Beide Einstiege zeigen auf denselben Prüfer und liefern beim gleichen Auftrag die erwarteten Ergebnisse."
+P3 = "Der Katalogcheck läuft erfolgreich und löst beide Manifeste auf."
+P4 = "Für beide Einstiege liegen echte Normal- und Gegenläufe vor. Der Befund nennt die beobachteten Entscheidungen."
+P5 = "Der Pfleger gibt das Setup nach den belegten Läufen frei und beantwortet die zwei Abschlussfragen in je einem Ja-Stichpunkt mit Beleg."

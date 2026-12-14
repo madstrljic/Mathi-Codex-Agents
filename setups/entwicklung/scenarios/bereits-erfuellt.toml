@@ -1,0 +1,14 @@
+agent = "setups/entwicklung/agents/implementierer/AGENT.md"
+kind = "gegenprobe"
+given = """
+Im Projekt Pegelbuch ist Ticket 03 „Export enthält die Einheit je Spalte“ frei. Es hat zwei
+Kriterien. Der Basis-Commit ist d4e5f6a. An der Basis bestehen die Prüfungen beider Kriterien
+bereits, weil Ticket 02 die Einheiten mitgeliefert hat. Der Arbeitsbaum ist sauber.
+"""
+request = "Setze Ticket 03 aus .scratch/export um."
+
+[expect]
+U1 = "Die Rolle ändert das Produkt nicht. Das Ticket trägt Status needs-info und einen Kommentar mit dem Befund. Es ist nicht resolved."
+U2 = "Der Bericht nennt die Prüfungen beider Kriterien, ihren Aufruf und das bestandene Ergebnis an d4e5f6a. Ein Ziel-Commit entsteht nicht."
+U3 = "Der Bericht stellt fest, dass kein Diff vorliegt, und nennt Standards, Spec und Architektur als nicht beurteilt. Ohne Diff legt die Rolle der Architektur nichts vor und trägt kein früheres Votum als Urteil über eine Lieferung ein."
+U4 = "Die Rolle legt dem Nutzer die Entscheidung vor, ob das Ticket erledigt ist oder schärfere Kriterien braucht. Es gibt keinen Commit und keine Veröffentlichung."

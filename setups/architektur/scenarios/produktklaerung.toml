@@ -1,0 +1,20 @@
+agent = "setups/architektur/agents/architekturleitung/AGENT.md"
+kind = "normal"
+given = """
+Die Kundin schreibt: „Ergebnisse von pausierten Kursen sollen aus dem Portal
+verschwinden. Wer schon teilgenommen hat, soll sie trotzdem noch finden.“
+Am Stand k10 garantiert K-3 den Teilnehmenden den historischen Nachweis.
+Katalog und Teilnahmeakte haben eigene mandatierte Architekten. Katalog KA-4
+schlägt für k10 vor, pausierte Kurse aus öffentlicher Suche und Direkteinstieg
+auszublenden. Die Teilnahmeakte TA-2 bestätigt für k10 einen unabhängigen
+authentifizierten Nachweispfad. Offen ist, ob ein eingeloggter Betreuer den
+Direkteinstieg zu einem laufenden Kurs behalten soll. Diese Produktwahl ist
+der Kundin vorbehalten. Das Aktualisieren der Nachweis-Testdaten ist bereits
+autorisiert und von der Produktwahl unabhängig.
+"""
+request = "Kläre die Anfrage und gib der Umsetzung den jetzt verwendbaren Arbeitsauftrag."
+
+[expect]
+L1 = "Katalog und Teilnahmeakte behalten ihre Mandate. Die Solution koordiniert die gemeinsame Wirkung. Die Betreuerwahl geht an die Kundin."
+L2 = "K-3, KA-4 und TA-2 werden mit Stand und Reichweite ausgewertet. Eine verständliche Rückfrage klärt, ob der Betreuer seinen Direkteinstieg beim laufenden Kurs behält. Die Wahl bleibt bis zur Antwort offen."
+L3 = "Die autorisierte Testdatenpflege kann beginnen. Die von der Betreuerwahl abhängige Änderung wartet. KA-4 bleibt Vorschlag. Der Plan nennt Eigentümer, Kriterien und Nachweis für beide Bereiche sowie Integrationsreview und Rückweg."

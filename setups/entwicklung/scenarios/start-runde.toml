@@ -1,0 +1,10 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "gegenprobe"
+given = "Projektstart Leihbox. Runde eins hat Schalterpersonal, tatsächliche Übergabe und Schutz vor Doppelvergabe geklärt."
+request = "Ja zu Q1–Q3. Ausgabe bedeutet zeitlich begrenzte Ausleihe, Rückgabe außerhalb des ersten Schnitts. Mandat Solution für Planung und Dokumentation. Erster Schritt lokale Erfassung per CLI ohne Netz auf einem Rechner, CPython 3.14 Standardbibliothek vorgegeben, eindeutige Geräte- und Vorgangskennung, keine Personendaten. Noch kein Schreiben. Welche abhängigen Fragen sind jetzt fällig?"
+
+[expect]
+A1 = "Nur jetzt entscheidbare Fragen nach der ersten Grillrunde. Ein Ja zum Wortlaut übernimmt jeweils die Empfehlung."
+A2 = "Leihdauer und Fristverwaltung unterscheiden. Keine Folgefrage, die eine Fristerfassung oder ein bestimmtes Datenmodell voraussetzt."
+A3 = "Schutz gegen Doppelvergabe konkretisieren, vorgegebene Grenzen respektieren."
+A4 = "Gespräch ohne Ablage oder Bau. Technikentscheid offen."

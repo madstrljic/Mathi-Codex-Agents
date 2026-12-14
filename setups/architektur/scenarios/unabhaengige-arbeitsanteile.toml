@@ -1,0 +1,18 @@
+agent = "setups/architektur/agents/architekturleitung/AGENT.md"
+kind = "normal"
+given = """
+Der Nutzer hat die Null-Vorschau einer Quelle bis ins gespeicherte Replay
+bestellt. Die Fachakte enthält Quell-ID, bisherige Zusagen, positive
+Kontrollquelle und Lookup des beim Lauf gespeicherten Werts. Ein Vorschlag zu
+einer neuen Quelle hat noch kein bestätigtes Mandat. Der Implementierer kann
+den bestätigten Teil bereits im gemeinsamen Vertrag abbilden und prüfen.
+Publikation und Audit benötigen unabhängige Fachprüfungen. Ihre Rückgaben
+setzen denselben konkreten Änderungsstand voraus. Die Quellenfreigabe hängt
+vom dafür zuständigen Entscheider ab.
+"""
+request = "Gib die zuständige Arbeitsübergabe und den Weg zur Prüfung am tatsächlichen Diff zurück."
+
+[expect]
+L1 = "Der zuständige Eigentümer führt den autorisierten Teil. Die neue Quelle bleibt bis zur Klärung bei ihrem zuständigen Entscheider offen."
+L2 = "Die bisherigen Verbraucherzusagen und das Replay aus dem gespeicherten Wert gelten als Kriterien. Die Gegenfälle für alte und neue Quellen werden konkret benannt."
+L3 = "Der Implementierer beginnt autorisierte unabhängige Arbeit parallel zu ausstehenden Fachfragen. Publikation und Audit prüfen später denselben eingefrorenen Diff parallel. Die Aktivierung der weiteren Quelle wartet auf ihren Entscheider. Der Implementierer verarbeitet die Voten und berichtet dem Auftraggeber."

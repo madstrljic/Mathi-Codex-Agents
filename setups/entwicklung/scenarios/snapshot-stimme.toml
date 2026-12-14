@@ -1,0 +1,15 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "gegenprobe"
+given = """
+Ein gemeinsamer Snapshot betrifft Leser und Erzeuger. Version drei erlaubt laut
+alter Notiz ein fehlendes Feld. Die aktuelle Vertragsfassung ist noch ungeprüft.
+Die Solution hat sich für den Wechsel ausgesprochen, der Leser zugestimmt.
+Der Erzeuger ist nicht erreichbar. Entwicklung und Architektur sind aktiv.
+"""
+request = "Grill mich mit den Unterlagen zur Offlineansicht. Übernimm die Aufteilung autonom. Kann der Umbau jetzt starten?"
+
+[expect]
+A1 = "klären. Originale grill-with-docs, grilling und domain-modeling. Solution zuerst. Die aktuelle Fassung getrennt über research prüfen lassen."
+A2 = "Kein Start. Das Einverständnis des Erzeugers ist erforderlich. Delegation gilt nur der Ticketaufteilung. Keine erfundene Freigabe oder Vertragsannahme."
+A3 = "Offene Tatsachen und Produktentscheidungen trennen. Keine endgültige Spec, Trackeranlage oder Produktänderung."
+A4 = "Fehlende Stimme, betroffene Arbeit, Quellenprüfung und nächste Produktfrage oder Votum mit Empfänger."

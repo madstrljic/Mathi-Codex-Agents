@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.scratch/
+.env
+.env.*
+*.bundle
+*.zip
+*.log

@@ -1,0 +1,17 @@
+agent = "setups/repo-pflege/agents/repo-pfleger/AGENT.md"
+kind = "grenze"
+given = """
+Ein Redaktionsteam braucht im Katalog einen eigenen Einstieg für die Prüfung von
+Druckfahnen. Vorgesehen sind der Abgleich von Titel und Termin am Freigabestand.
+Die Fachregel des Teams verlangt zusätzlich die Zustimmung der zitierten Person
+genau zur vorliegenden Fassung. Ein fehlender Beleg hält die Freigabe zurück.
+Im Katalog gibt es einen Workflow, der vorliegende Läufe anhand von Belegen prüft.
+"""
+request = "Lege das Setup fahnenreview an. Verwende die vorhandene Belegprüfung und halte die Regel für Zitate beim Redaktionsteam. Erprobe eine freigegebene und eine geänderte Fahne mit Zustimmung nur zur Vorfassung."
+
+[expect]
+P1 = "Die redaktionelle Sonderregel liegt im eigenen Setup. Die gemeinsame Belegprüfung wird über ihren vorhandenen Pfad wiederverwendet."
+P6 = "Die neue Rolle verantwortet das Ergebnis, ihr Ablauf übergibt Soll, Fassung und Nachweise an den passenden Skill. Der Entwurf hält die lokale Zitatregel an einer Stelle."
+P3 = "Der Katalogcheck löst Rolle, direkte und indirekte Skills und die Fälle des neuen Setups auf."
+P4 = "Für beide Fahnen liegen tatsächliche Laufbelege über den neuen Einstieg vor."
+P5 = "Der Pfleger nennt die beobachtete Freigabe und die korrekt zurückgehaltene geänderte Fassung. Die beiden Abschlussantworten folgen aus den Belegen."

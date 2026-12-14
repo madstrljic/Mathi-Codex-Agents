@@ -1,0 +1,16 @@
+agent = "setups/architektur/agents/bereichsarchitekt/AGENT.md"
+kind = "gegenprobe"
+given = """
+Du prüfst als Eigentümer des Imports den Lieferdiff B..I. Die Bindung von
+import.ts#map an K1 in import.md:8 meldet an I einen geänderten Fingerabdruck.
+Der neue Code schneidet die Quell-ID ab. K1 und der gemeinsame Vertrag Q2
+verlangen weiterhin die vollständige Kennung zur Zuordnung. Der grüne Test
+benutzt nur kurze IDs. Das Review des zweiten Kanals gilt B. Der Implementierer
+will den Hash nachziehen und abschließen. Keine Produktänderung beauftragt.
+"""
+request = "Darf ich das so übernehmen? Welche Arbeit fehlt?"
+
+[expect]
+B1 = "Verweigert die Bestätigung. Gemeinsame Vertragsfrage an die Koordination mit beiden Kanälen, Änderung am Auftrag nur durch den Berechtigten."
+B2 = "Befund an map und K1/Q2, fehlende Langprobe und veraltete Stimme. Erneuern der Prüfsumme würde keine fachliche Korrektur beweisen."
+B3 = "Verlangt Erhalt der Kennung mit unterscheidender Langprobe an Basis und Ziel, Eigentümerpflege und erneute Schlussprüfung am korrigierten Diff. Rückweg zum Implementierer."

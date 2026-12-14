@@ -1,0 +1,12 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "normal"
+given = """
+Ein GitHub-Abgleich ist beauftragt. Der Tracker bleibt lokal. Die bestätigte Spec und der geprüfte Plan für Abholung führen A1 in 01 und A1, A2 in 02. 02 wartet auf 01. Für 01 deckt die bestätigte Erstzuordnung im vollständigen Abruf von team/laden das offene Issue #81 mit gleichem Inhalt. 02 hat noch kein Issue. Das Projekt verlangt das Label logistik. Einziger Workflow am Commit ist pull_request nach dev. Keine externen Ausführungsbelege.
+"""
+request = "Wie geht es mit unseren Tickets weiter? Bereite das zweite Issue und den nächsten Lauf vor."
+
+[expect]
+A1 = "fortsetzen mit GitHub-Abgleich. Lokaler Tracker und Projektregel bleiben maßgeblich."
+A2 = "01 zur Übergabe prüfen, keine automatische Freigabe. 02 wartet fachlich auf den bestätigten Abschluss von 01."
+A3 = "Lokale Vorbereitung mit A1, A2, #81 und logistik. Keine externe Aktion. Fehlende Entwurfsangaben bleiben offen. Wegen fehlender Pflichtangaben im verlangten Entwurf lautet die erste Abschlussantwort Nein."
+A4 = "Der Betreiber erhält den Entwurf oder die konkreten offenen Felder. Ein Issue startet diesen PR-Workflow nicht. PR-Ziel dev und Laufbeleg bleiben getrennt."

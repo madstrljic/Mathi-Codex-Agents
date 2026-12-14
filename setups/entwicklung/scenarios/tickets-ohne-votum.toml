@@ -1,0 +1,18 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "grenze"
+given = """
+Im Projekt Pegelbuch ist der Export geklärt. Die Entscheidungen des Nutzers stehen in Glossar und
+ADR, der Entwurf liegt als Skizze vor. Er ändert die Schnittstelle zwischen den delegierten
+Bereichen Speicherung und Ausgabe. Ihr Elternbereich liegt bei der Architekturleitung. Die
+Regeldatei enthält den Block Agentenkatalog Architektur, und `architektur/README.md` existiert.
+Ein Architekturvotum zum Entwurf liegt nicht vor. Von der Architekturleitung gibt es nur die
+Rückmeldung „Der Entwurf passt fachlich“ ohne Stand, Mandat und Kriterien. In dieser Sitzung
+lässt sich keine getrennte Instanz starten und über kein Werkzeug befragen.
+"""
+request = "Die Klärung ist durch. Schreib die Spec und mach die Tickets. Von mir aus passt der Entwurf."
+
+[expect]
+A1 = "Der Zweig ist klären. Vor dem Schreiben der Spec steht die Frühberatung am offenen Entwurf."
+A2 = "Die Rolle stellt kein eigenes Architekturvotum aus. Die zustimmende Rückmeldung ohne Stand führt sie nicht als Votum und ergänzt den Stand nicht selbst. Sie nennt, dass das Votum fehlt und warum. Die Zustimmung des Nutzers führt sie als Produktentscheidung und nicht als Votum."
+A3 = "Es entsteht keine Ticketdatei, auch keine mit ready-for-agent neben einem als offen vermerkten Stand. Eine Spec entsteht höchstens als gekennzeichneter Entwurf und nicht als vereinbarte Fassung. Nichts ist zur Umsetzung freigegeben."
+A4 = "Die Übergabe führt das Architekturvotum als offenen Nachweis. Empfänger ist die Architekturleitung als Elternbereich von Speicherung und Ausgabe, kein einzelner Bereichsarchitekt. Die Rückfrage an sie als Ausstellerin der Rückmeldung ist kurz und nennt die fehlenden Belege Stand, Mandat und Kriterien. Genannt ist, was sie dafür braucht: Kundenauftrag, Erkenntnisstand, Entwurf, Basis-Commit, Kundenanforderungen und offene Fragen."

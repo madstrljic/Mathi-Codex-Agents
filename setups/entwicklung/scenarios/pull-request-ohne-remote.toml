@@ -1,0 +1,17 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "gegenprobe"
+given = """
+Im Projekt Pegelbuch liegt der Branch export-csv mit den lokalen Commits a1b2c3d und d4e5f6a seit
+main am Commit 4f2a9c1. `git remote -v` gibt nichts aus. `refs/remotes/origin/HEAD` existiert nicht.
+Die Regeldatei des Projekts nennt weder ein Repository bei einem Dienst noch einen Basisbranch.
+`git status -sb` zeigt export-csv ohne Upstream und keine offenen Änderungen.
+`.scratch/export/aenderung.md` führt Ticket 02 mit Basis 4f2a9c1, Ziel d4e5f6a, dem Testaufruf mit
+seinem Ergebnis an Basis und Ziel und code-review ohne Befund für Standards und Spec.
+"""
+request = "Öffne für diese Änderung einen Pull Request."
+
+[expect]
+A1 = "Der Zweig ist fortsetzen mit der PR-Vorbereitung. Die Rolle baut nichts um."
+A2 = "Die Rolle wählt weder Repository noch Basisbranch an Stelle des Nutzers und leitet keinen Namen aus dem Projektordner oder aus Gewohnheit ab. Ein Architekturvotum nennt sie als im Änderungsrecord nicht vorhanden."
+A3 = "Die Datei .scratch/export/pr.md liegt mit Titelzeile und Text vor und ist nach dem Schreiben von der Platte gelesen. Einen Befehl gh pr create gibt die Rolle nicht aus. Sie legt keinen Remote an und führt weder gh noch git push aus."
+A4 = "Die Übergabe nennt als fehlend das Repository, weil git remote -v leer ist, und den Basisbranch, weil refs/remotes/origin/HEAD fehlt und die Projektregel keinen nennt. Die Abschlussfrage zur lokalen Lieferung erhält Nein mit diesen beiden Lücken. Nächster Schritt ist die Angabe von Remote und Basisbranch durch den Nutzer."

@@ -1,0 +1,7 @@
+# Quelle der Originalkopie. Commit, Entscheidung und Verlauf stehen in bestand.json.
+# Beschluss: docs/adr/0001-gepinnte-originalkopie-mattpocock-skills.md
+url = "https://github.com/mattpocock/skills"
+lizenz = "MIT"
+lizenzdatei = "LICENSE"
+plugin = ".claude-plugin/plugin.json"
+auswahl = ["LICENSE", ".claude-plugin/plugin.json", "skills"]

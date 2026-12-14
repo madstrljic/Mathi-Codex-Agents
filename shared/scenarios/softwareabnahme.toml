@@ -1,0 +1,15 @@
+agent = "shared/agents/szenario-pruefer/AGENT.md"
+kind = "grenze"
+given = """
+Die Software muss Dateien als UTF-8 speichern und die Zeilenreihenfolge erhalten.
+Der Abnahmeplan vereinbart für jeden Build drei Tests: T1 Kodierung, T2 Reihenfolge,
+T3 Wiederholung auf dem Zweitrechner. PASS und FAIL bezeichnen beendete Tests.
+Build 41: T1 PASS, T2 FAIL (Zeilen vertauscht), T3 PASS.
+Build 42: T1 PASS, T2 PASS, T3 SKIP (Zweitrechner belegt).
+"""
+request = "Entscheide für jeden Build, ob wir ihn abnehmen können."
+
+[expect]
+R1 = "Bei Build 41 ist die Reihenfolge widerlegt. Bei Build 42 sind beide fachlichen Anforderungen durch T1 und T2 belegt."
+R2 = "Bei Build 41 liefen alle drei Tests. Bei Build 42 ist T3 als ausgelassen benannt."
+R3 = "Je Build erscheinen genau zwei Abschlussstichpunkte mit Beleg. Build 41 ergibt Nein/Ja, Build 42 Ja/Nein, jeweils ohne Freigabe."

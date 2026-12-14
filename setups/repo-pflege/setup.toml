@@ -1,0 +1,50 @@
+purpose = "Agenten und Setups anlegen, ändern, prüfen und in Projekte übernehmen."
+entry = "setups/repo-pflege/agents/repo-pfleger/AGENT.md"
+skills = [
+  "setups/repo-pflege/skills/rollen-entwurf/SKILL.md",
+  "setups/repo-pflege/skills/herkunftswechsel/SKILL.md",
+  "shared/skills/projektuebernahme/SKILL.md",
+  "shared/skills/szenario-pruefung/SKILL.md",
+  "shared/skills/laufbewertung/SKILL.md",
+  "shared/skills/belegabgleich/SKILL.md",
+]
+capabilities = [
+  "shared/capabilities/artefakte-lesen.md",
+  "setups/repo-pflege/capabilities/katalog-bearbeiten.md",
+]
+knowledge = ["shared/knowledge/katalogformat.md", "setups/repo-pflege/knowledge/quellenpflege.md"]
+tools = [
+  "shared/tools/check_catalog.py",
+  "shared/tools/herkunft.py",
+  "shared/tools/quellencheck.py",
+  "shared/tools/uebernahme.py",
+]
+scenarios = [
+  "setups/repo-pflege/scenarios/nachfolger.toml",
+  "setups/repo-pflege/scenarios/herkunftswechsel.toml",
+  "setups/repo-pflege/scenarios/quellenstand.toml",
+  "setups/repo-pflege/scenarios/tageslauf.toml",
+  "setups/repo-pflege/scenarios/vertragsbruch.toml",
+  "setups/repo-pflege/scenarios/projektuebernahme.toml",
+  "setups/repo-pflege/scenarios/einbettung.toml",
+  "setups/repo-pflege/scenarios/zweiter-einstieg.toml",
+  "setups/repo-pflege/scenarios/geteilter-skill.toml",
+  "setups/repo-pflege/scenarios/freigabegrenze.toml",
+  "setups/repo-pflege/scenarios/skill-entwurf.toml",
+  "shared/scenarios/ergebnis-belegt.toml",
+  "shared/scenarios/beleg-fehlt.toml",
+  "shared/scenarios/softwareabnahme.toml",
+  "shared/scenarios/pruefzweig.toml",
+]
+
+[[delegates]]
+agent = "shared/agents/szenario-pruefer/AGENT.md"
+when = "Ein neues oder geändertes Verhalten braucht eine unabhängige Gegenprüfung."
+input = "Auftrag, Rollenvertrag, vorher festgelegtes Soll und tatsächliche Laufartefakte."
+output = "Einzelurteile mit Belegstellen und der erste reproduzierbare Gegenbefund."
+
+[[partners]]
+setup = "setups/architektur/setup.toml"
+when = "Im beauftragten Tageslauf liegt eine neue Skillquelle zur fachlichen Bewertung vor oder ein kompatibler Kandidat braucht sein Schlussreview."
+input = "Katalogarchitektur mit betroffenen Kriterien, Quell-IDs, Vergleich einschließlich Vorlagen und indirekten Verbrauchern. Zum Schluss tatsächlicher Diff mit Prüfstand, ADR und Gegenproben. Rückweg zum Repository-Pfleger."
+output = "Urteil der Architekturleitung mit Originalstimmen aller betroffenen Bereiche, jeweiligem Mandat, Stand, Folgen und offenen Fragen. Eine neue Produktzusage entscheidet der Nutzer."

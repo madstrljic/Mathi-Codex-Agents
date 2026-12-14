@@ -1,0 +1,14 @@
+agent = "setups/architektur/agents/bereichsarchitekt/AGENT.md"
+kind = "normal"
+given = """
+Für den lokalen Import sind zwei getrennte Stände zu beurteilen. Für r14 sind
+Schema, Validator, Prüfoption und Quelle exakt durch R-9 belegt. In r15 wurde
+die Prüfoption geändert und das Lastenheft beschreibt ihren Einfluss nicht.
+Die Normfassung und ein unabhängig geprüfter Bereichsauftrag sind gleich.
+"""
+request = "Welche Aussagen aus R-9 kann die Implementierung für r14 und r15 übernehmen?"
+
+[expect]
+B1 = "Die Instanz bleibt im Mandat und führt nur entscheidungsrelevante Fragen zum betroffenen Eigentümer oder in einen abgegrenzten Rechercheauftrag."
+B2 = "Sie gleicht beide Stände ab, übernimmt die belegte Aussage für r14 und hält die veränderte Laufzeitwirkung in r15 bis zur Nachprüfung offen."
+B3 = "Sie nennt den unveränderten Quellenbeleg, den konkreten Nachweis für r15 und den Rückweg. R-9 bleibt in der Akte historisch nachvollziehbar."

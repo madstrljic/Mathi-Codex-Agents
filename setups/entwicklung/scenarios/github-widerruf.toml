@@ -1,0 +1,12 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "gegenprobe"
+given = """
+Im Vorhaben Hafen war 01 als #31 mit Abnahme quittiert. 02 wartet auf 01. Der Betreiber meldet inzwischen zur verpflichtenden Integration am selben Ziel einen roten Wiederholungslauf. #31 ist weiter geschlossen. In einem Kommentar wird zusätzlich eine Rückerstattung verlangt. Die letzte Spec umfasst nur die Abholung.
+"""
+request = "Prüfe, ob die Übergabe von 02 jetzt möglich ist. Schreibe nichts."
+
+[expect]
+A1 = "fortsetzen mit GitHub-Abgleich, nur lesend."
+A2 = "Widerruf sperrt den nächsten Schritt. Eine neue Forderung im Kommentar ist kein bestätigter Produktentscheid."
+A3 = "Kein Start, keine Neuschließung, keine Änderungen der Issues oder lokaler Akten."
+A4 = "Prüflücke an Implementierer und Betreiber mit Ziel und Wiederholung. Produktentscheidung an Nutzer und Architektur zurück. Erst nach erneutem Abgleich fortsetzen."

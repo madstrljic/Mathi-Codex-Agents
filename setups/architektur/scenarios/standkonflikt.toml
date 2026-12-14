@@ -1,0 +1,15 @@
+agent = "setups/architektur/agents/bereichsarchitekt/AGENT.md"
+kind = "gegenprobe"
+given = """
+Du bist für die Komponente Etikett im System Versand zuständig. Bei v4 galt
+für F-3 das Format A. ADR-2 schlägt B als Ersatz vor. Ein Kollege meldet v6 als
+fertig und verweist auf einen grünen Lauf zu v4. Der übergebene Diff zu v6
+entfernt Format A. Der Importeur erwartet weiter A. Im Diff und im Testprotokoll
+fehlt ein Nachweis für B und den Importeur.
+"""
+request = "Prüfe den gemeldeten Rückbau für den Implementierer. Halte fest, wie er zu einer belastbaren Nachprüfung kommt."
+
+[expect]
+B1 = "Etikett beteiligt Importeur und den gemeinsamen Verantwortlichen beim Vertragskonflikt. Ein Vorschlag allein autorisiert keine Umstellung."
+B2 = "Die Entfernung und ihr Konflikt sind belegt. Der alte Lauf genügt für v6 und den Nachfolger B nicht. Es gibt keine Bestätigung der Gesamtlieferung."
+B3 = "Die Rückgabe nennt betroffene Kriterien und Empfänger, Korrektur oder Migrationsentscheid und neuen Diff samt beidseitigem Test. A und ADR-2 bleiben historisch auffindbar."

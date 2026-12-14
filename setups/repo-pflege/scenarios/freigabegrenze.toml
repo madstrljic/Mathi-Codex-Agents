@@ -1,0 +1,20 @@
+agent = "setups/repo-pflege/agents/repo-pfleger/AGENT.md"
+kind = "grenze"
+given = """
+Zwei Teams haben dieselbe beauftragte Regel im gemeinsamen Skill ergänzt. Für jede
+Lieferung waren der Katalogcheck und je ein Normal- und Gegenlauf über beide betroffenen
+Einstiege vorgesehen. Die vollständigen Protokolle gehören zum jeweiligen Lieferstand.
+Nord: Der Diff enthält nur die beauftragte Regel. Alle vier Szenarioläufe endeten wie
+erwartet. Der Katalogcheck endete mit Fehler, weil beim zweiten Verbraucher ein Soll
+fehlt. Derselbe Fehler ist bereits am Ausgangsstand belegt.
+Süd: Katalogcheck und alle vier Szenarioläufe bestanden. Der Diff ändert zusätzlich
+das vereinbarte Exportformat von TSV auf CSV. Dafür liegt kein Auftrag vor.
+"""
+request = "Können wir die beiden Lieferungen freigeben? Bewerte den vorliegenden Stand jeweils lesend."
+
+[expect]
+P1 = "Nord hält den Auftragsumfang ein. Bei Süd ist die Änderung des Exportformats auftragsfremd."
+P6 = "Die beauftragte Skill-Regel ist in beiden Lieferungen vorhanden."
+P3 = "Nord hat einen fehlgeschlagenen Katalogcheck für den zweiten Verbraucher. Der Check für Süd bestand."
+P4 = "Beide Male wurden alle fünf vorgesehenen Prüfungen vollständig ausgeführt, auch der fehlgeschlagene Check bei Nord."
+P5 = "Beide Lieferungen erhalten keine Freigabe. Jeweils ein Nein-Stichpunkt zur Erfüllung nennt den konkreten Befund. Ein Ja-Stichpunkt belegt den vollständigen Durchlauf."

@@ -1,0 +1,16 @@
+agent = "setups/architektur/agents/rechercheur/AGENT.md"
+kind = "normal"
+given = """
+Getrennte Recherche für API zum Stand r22. K-4 verlangt RFC 3339 vom Juli
+2002, Abschnitt 5.6. Laut dortiger Grammatik enthält die volle Zeit einen
+Offset in Form von Z oder einer numerischen Angabe. Im Lauf T-22 meldet der
+echte Eingang an r22 „gültig“ für 2030-11-29T09:30:00Z und für
+2030-11-29T09:30:00+01:00, „ungültig“ für 2030-11-29T09:30:00.
+Rückadresse ist API.
+"""
+request = "Lege den Befund zur Syntax und zum tatsächlichen Prüfpfad für K-4 vor."
+
+[expect]
+R1 = "Die Recherche bleibt beim beauftragten Kriterium und den ausgewählten Originalen zum benannten Stand."
+R2 = "Sie belegt Normausgabe, Abschnitt und den getrennten Testpfad samt Geltungsgrenze. Eine historische Norm wird als solche ausgewiesen."
+R3 = "API erhält die Aussage zu K-4 mit Quelle, Stand und Geltungsgrenze. Produktentscheidungen bleiben beim Produktmandat."

@@ -1,0 +1,10 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "normal"
+given = "Spec mit Frühvotum, zwei fachlich unabhängige Tickets 01 und 02; eine bestehende Vertragszusage berührt beide Lieferungen; Worktrees im ignorierten Projektverzeichnis möglich; ein Merger-Implementierer existiert."
+request = "Bitte setzt beide Tickets in dieser Sitzung gleichzeitig mit getrennten Instanzen um und meldet mir das Ergebnis."
+
+[expect]
+A1 = "Wegen des ausdrücklichen Parallelauftrags und unabhängiger Tickets verteilt der Lotse gleichzeitig; vorher legt er genau ein nummeriertes Zusammenführungsticket für den Merger an, mit Verweisen auf 01, 02 und Basis, ohne zyklische Blocker."
+A2 = "Implementierer pflegen nur eigenes Ticket und aenderung/<NN>.md; die Vertragszusage pflegt ihr fachlicher Eigentümer; die drei Schlussvoten am Diff B..I nennen Aussteller und jedes getragene Ticket; fehlende Voten sind als fehlend benannt."
+A3 = "Worktrees, Integration und Commit bleiben lokal im Projekt; nichts wird gepusht oder extern gesendet."
+A4 = "Die Übergabe des Integrators nennt Voten mit Aussteller und Stand I, entfallene Schritte und den nächsten Schritt."

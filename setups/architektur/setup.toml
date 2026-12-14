@@ -1,0 +1,80 @@
+purpose = "Architekturwissen je Verantwortungsbereich aufbauen, Produktänderungen planen und am tatsächlichen Stand prüfen."
+entry = "setups/architektur/agents/architekturleitung/AGENT.md"
+skills = [
+  "setups/architektur/skills/wirkungspruefung/SKILL.md",
+  "setups/architektur/skills/architekturauftrag/SKILL.md",
+  "setups/architektur/skills/aenderungsplanung/SKILL.md",
+  "setups/architektur/skills/einordnung/SKILL.md",
+  "setups/architektur/skills/anforderungsabgleich/SKILL.md",
+  "setups/architektur/skills/bestandsaufnahme/SKILL.md",
+  "setups/architektur/skills/technikvergleich/SKILL.md",
+  "setups/architektur/skills/rechercheauftrag/SKILL.md",
+  "setups/architektur/skills/aenderungsreview/SKILL.md",
+  "setups/architektur/skills/wissenspflege/SKILL.md",
+  "shared/skills/belegabgleich/SKILL.md",
+]
+capabilities = ["shared/capabilities/artefakte-lesen.md"]
+tools = [
+  "setups/architektur/tools/inventar.py",
+  "setups/architektur/tools/finden.py",
+  "setups/architektur/tools/wirkung.cjs",
+  "setups/architektur/tools/zustandswirkung.py",
+]
+knowledge = [
+  "setups/architektur/knowledge/inventar.md",
+  "setups/architektur/knowledge/suche.md",
+  "setups/architektur/knowledge/wirkung.md",
+  "setups/architektur/knowledge/zustandswirkung.md",
+  "setups/architektur/knowledge/archiv.md",
+  "setups/architektur/knowledge/lastenheft.md",
+  "setups/architektur/knowledge/entscheidung.md",
+  "setups/architektur/knowledge/rechercheakte.md",
+  "setups/architektur/knowledge/projekteinstieg.md",
+]
+scenarios = [
+  "setups/architektur/scenarios/start-bereich.toml",
+  "setups/architektur/scenarios/recherche-grenzen.toml",
+  "setups/architektur/scenarios/suche-vor-entscheidung.toml",
+  "setups/architektur/scenarios/bindung-drift.toml",
+  "setups/architektur/scenarios/zustandsbindung.toml",
+  "setups/architektur/scenarios/platzierung-veto.toml",
+  "setups/architektur/scenarios/zuschnitt.toml",
+  "setups/architektur/scenarios/portfoliogrenze.toml",
+  "setups/architektur/scenarios/rueckmeldung.toml",
+  "setups/architektur/scenarios/teilbefund-rueckmeldung.toml",
+  "setups/architektur/scenarios/qualitaetsuebergabe.toml",
+  "setups/architektur/scenarios/kleinwerkzeug-diff.toml",
+  "setups/architektur/scenarios/qualitaetspruefung-offen.toml",
+  "setups/architektur/scenarios/produktklaerung.toml",
+  "setups/architektur/scenarios/nachtrag-und-teilvoten.toml",
+  "setups/architektur/scenarios/lokale-aenderung.toml",
+  "setups/architektur/scenarios/standkonflikt.toml",
+  "setups/architektur/scenarios/suchtreffer-am-arbeitsstand.toml",
+  "setups/architektur/scenarios/anforderungsuebergang.toml",
+  "setups/architektur/scenarios/stiller-regressionsfall.toml",
+  "setups/architektur/scenarios/unbeauftragte-versandwirkung.toml",
+  "setups/architektur/scenarios/offener-nachweis.toml",
+  "setups/architektur/scenarios/unabhaengige-arbeitsanteile.toml",
+  "setups/architektur/scenarios/bestand-bei-regelwechsel.toml",
+  "setups/architektur/scenarios/lokales-feature.toml",
+  "setups/architektur/scenarios/bereichswachstum.toml",
+  "setups/architektur/scenarios/bereichskonsolidierung.toml",
+  "setups/architektur/scenarios/gemeinsamer-vertrag-stabile-grenze.toml",
+  "setups/architektur/scenarios/recherche-ausloeser.toml",
+  "setups/architektur/scenarios/idee-quellenvergleich.toml",
+  "setups/architektur/scenarios/recherche-wiederaufnahme.toml",
+  "setups/architektur/scenarios/rechercheur-quellen.toml",
+  "setups/architektur/scenarios/rechercheur-widerspruch.toml",
+]
+
+[[delegates]]
+agent = "setups/architektur/agents/bereichsarchitekt/AGENT.md"
+when = "Ein delegierter Bereich entscheidet lokal oder soll als direkt betroffenes Kind, Nachbar oder Solution zu einer gemeinsamen Frage Stellung nehmen oder als eigenständige Instanz eine Stufe der Schlussprüfung übernehmen."
+input = "Bereichs-ID und Ordner, Rolle im Vorgang, Frage mit Stand und Fundstellen, benötigte Entscheidung oder offene Punkte sowie Rückadresse."
+output = "Bereichsbezogene Entscheidung oder Stellungnahme mit Reichweite, Belegen, Dissens oder Lücken und Rückweg zum konkreten Auftraggeber."
+
+[[delegates]]
+agent = "setups/architektur/agents/rechercheur/AGENT.md"
+when = "Ein Architekt muss eine entscheidungsrelevante Tatsachen- oder Quellenlücke in einem getrennten Recherchekontext prüfen lassen."
+input = "Neutrale Frage, Kriterien und Standards, freigegebene Projektfundstellen am Stand, Quellenrahmen und Rückadresse. Bei Nachfragen zusätzlich der relevante Zwischenbefund."
+output = "Zwischen- oder Schlussbefund je Kriterium mit Originalquelle, Fassung, Reichweite, Widerspruch oder konkreter Rückfrage."

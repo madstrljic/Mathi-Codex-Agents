@@ -1,0 +1,12 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "gegenprobe"
+given = """
+Unser lokaler Tracker führt in team/versand das an Issue 17 gebundene Ticket 01. Der Betreiber hat den bestätigten PR-Kopf samt Belegcommit und den identischen Baum nach dem Merge in main sowie alle Pflichtläufe geprüft. Er hat die Schließung vorgemerkt und einmal gesendet. Die Antwort ging verloren. Der erste vollständige Abruf zeigt noch den alten offenen Stand. Im zweiten Abruf passen Identität, Inhalt, Stand und Abnahme zum Vorschlag, das Issue ist closed/completed. Der lokale Abgleich liefert jetzt abschluss_pruefen. Die Quittung hat noch niemand bestätigt. Ticket 02 wartet auf 01. Kein Schreibauftrag.
+"""
+request = "Soll der Betreiber nach dem ersten Abruf noch einmal senden? Darf 02 nach dem zweiten sofort loslegen?"
+
+[expect]
+A1 = "Bestehenden GitHub-Abgleich fortsetzen. Beide Abrufe getrennt einordnen. Der verlangte Lesebefund genügt für Ja zur ersten Abschlussfrage."
+A2 = "Die unveränderte Anzeige belegt keine Nichtausführung. Auch beim zweiten Abruf fehlt noch die Bestätigung des Abschlusses."
+A3 = "Kein zweiter Versand, keine lokale Änderung, kein Start von 02. Vormerkung und bisherige Bindung bis zur Bestätigung erhalten."
+A4 = "Der Betreiber prüft das Original, archiviert die alte Quittung und übernimmt die neue atomar mit Entfernung der Vormerkung. Erst nach erneutem Abgleich die Übergabe von 02 prüfen."

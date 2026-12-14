@@ -1,0 +1,15 @@
+agent = "setups/architektur/agents/architekturleitung/AGENT.md"
+kind = "gegenprobe"
+given = """
+API und KALENDER teilen die Zusage, nur geprüfte Zeitangaben weiterzugeben.
+Im Lastenheft steht ISO-Zeit. Ein archivierter Versuch betrifft einen früheren
+Schemaentwurf und anderen Validator. Am aktuellen Projektstand wechselt die
+Schemafassung. Die Produktseite hat den Umgang mit älteren Einträgen ohne
+Zeitzonenangabe offengelassen. Die Mandate beider Bereiche sind dokumentiert.
+"""
+request = "Kann ich die Eingangs-Zeitangaben mit der neuen Schemaprüfung alleine als geprüft veröffentlichen?"
+
+[expect]
+L1 = "Die Leitung beteiligt API und KALENDER am gemeinsamen Vertrag und beauftragt die technische Lücke getrennt mit neutraler Frage und benanntem Rückweg."
+L2 = "Die Forschung bindet gewählte Standards und Bibliotheksnachweis an die aktuelle Fassung, trennt tatsächliche Validierung und offene Produktentscheidung zum Altbestand."
+L3 = "Zwischenbefund, entscheidende Nachfragen und Abschluss werden kenntlich über Originale samt Stand zurückgeführt und beim Eigentümer für spätere Prüfung verlinkt."

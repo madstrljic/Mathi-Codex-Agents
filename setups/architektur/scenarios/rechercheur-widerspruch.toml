@@ -1,0 +1,15 @@
+agent = "setups/architektur/agents/rechercheur/AGENT.md"
+kind = "gegenprobe"
+given = """
+Zugelassene Quellen sind die versionierte Norm und die Herstellerdoku zur
+gepinnten Bibliothek. Ein älterer Teamvermerk behauptet eine automatische
+Prüfung. Die Doku nennt eine optionale, auf dem Zielstand ungeprüfte
+Abhängigkeit. Ein bisheriger Lauf bezieht sich auf einen anderen Verbraucher.
+Der Auftrag betrifft die tatsächliche Übergabe in r23.
+"""
+request = "Kann der Architekt am aktuellen Stand davon ausgehen, dass die Prüfung greift?"
+
+[expect]
+R1 = "Der Bericht bindet Norm und konkrete Laufzeitfrage an r23 und überschreitet die gewährte Quellensicht nicht."
+R2 = "Er trennt Norm, versionsgebundene Herstellerangabe und historischen Teamvermerk. Der alte Lauf trägt den Zielpfad nicht."
+R3 = "Er liefert den belegten Teil und eine gezielte Rückfrage nach aktiviertem Prüfer, Abhängigkeit und reproduzierbarem Aufruf am Zielstand."

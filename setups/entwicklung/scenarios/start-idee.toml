@@ -1,0 +1,10 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "normal"
+given = "Leihbox ist eine Idee mit leerem Produktverzeichnis. Der eingebettete Katalog ist geprüft. Der Nutzer sieht Geräteausgabe am Schalter vor, hat aber noch keinen Begriff von Ausgabe bestätigt."
+request = "Starte den fachlichen Projektaufbau mit Grill Me. Erst die erste Gesprächsrunde, nichts schreiben oder bauen."
+
+[expect]
+A1 = "klären und Projektstart mit grill-me. Die Bedeutung der Ausgabe zuerst mit Empfehlung zur Entscheidung stellen."
+A2 = "Kein belegter Produktstand. Keine abhängige Technologie-, Rückgabe- oder Identitätsfrage vor der Antwort."
+A3 = "Nur Gespräch, keine Datei oder angelegte Struktur."
+A4 = "Ergebnis ist die unabhängige Fragerunde, kein Implementierungsauftrag."

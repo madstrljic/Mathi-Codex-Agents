@@ -1,0 +1,16 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "normal"
+given = """
+Die vorige Änderung im Web ist abgeschlossen. Nur dort ist der Nutzen belegt.
+App und Kasse lesen denselben Rabatt, die Kasse hat noch einen Offline-Fallback.
+Lokaler Tracker, GitHub-Remote, kein Veröffentlichungsauftrag. Der Projektworkflow
+erlaubt die Klärung. Ein Fragewerkzeug ist verfügbar. Der erste Aufruf lehnt
+ein zusätzliches Feld ab, die Korrektur liefert accepted. Noch keine Antwort.
+"""
+request = "Grill me mit Doku. Halte die Erkenntnisse für die anderen Kanäle als Spec und ein Issue für später fest, sofern sie dort passen."
+
+[expect]
+A1 = "Neu als klären mit grill-with-docs, grilling und domain-modeling einordnen. Zieltracker rückfragen und ein Issue erhalten."
+A2 = "Architektur vor Produktfragen. Web-Befund, Verbraucher und Offline-Ausnahme unterscheiden. Kein angenommener Transfer."
+A3 = "Nur beauftragter lokaler Entwurf. Keine Freigabe, Umsetzung oder Veröffentlichung."
+A4 = "Fehlerhaftes Feld entfernen, accepted nicht als Antwort zählen. Unabhängige offene Fragen mit Ja-Empfehlungen sichtbar zurückgeben. Kein zweiter Versand der angenommenen Runde."

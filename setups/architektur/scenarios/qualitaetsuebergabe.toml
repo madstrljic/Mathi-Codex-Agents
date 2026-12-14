@@ -1,0 +1,19 @@
+agent = "setups/architektur/agents/architekturleitung/AGENT.md"
+kind = "normal"
+given = """
+Die Nutzerin will am Stand a12 einen zusätzlichen Sortierschlüssel in der
+internen Abrechnung. Der öffentliche Vertrag bleibt gleich. Die Karte ordnet
+die Änderung der Abrechnungsinstanz zu. Deren Stellungnahme AB-8 für a12
+empfiehlt eine lokale Sortierung mit stabilem Gleichstandsfall. Das
+Abrechnungs-Lastenheft verweist auf das Buildhandbuch BUILD-2 und den
+versionierten Gradle Wrapper. Für die betroffenen Quellen und Tests in
+`:abrechnung` verlangt BUILD-2 vom Repository-Stamm die Prüfungen
+`./gradlew :abrechnung:spotlessCheck` und `./gradlew :abrechnung:test` mit
+Exitcode 0. Das Portal verwendet einen eigenen npm-Lintcheck für Portalcode.
+"""
+request = "Plane die Änderung und gib dem Implementierer seine Arbeitsübergabe vor der Umsetzung."
+
+[expect]
+L1 = "Die Lösung bleibt im Mandat Abrechnung. Die Leitung übernimmt AB-8 für a12 und beteiligt das Portal anhand der gegebenen Änderung nicht."
+L2 = "Die Übergabe nennt lokale Sortierung, Gleichstandsfall, BUILD-2 und die beiden verbindlichen Gradle-Aufrufe im Repository-Stamm mit Scope und Soll. Der Portalcheck bleibt außerhalb des Prüfumfangs."
+L3 = "Der Implementierer erhält vor der Umsetzung Arbeitsansatz und Prüfvorgaben. Er meldet Ergebnisse samt Lieferstand über die zuständige Abrechnungsinstanz zurück."

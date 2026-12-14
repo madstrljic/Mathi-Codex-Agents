@@ -1,0 +1,15 @@
+agent = "setups/architektur/agents/architekturleitung/AGENT.md"
+kind = "gegenprobe"
+given = """
+ING verantwortet Import und Gruppenregeln. Die Regeln ändern sich inzwischen
+lieferantenunabhängig. ING schlägt am Stand m10 vor, neue Codes vor der
+Leserumstellung zu schreiben. PORTAL belegt am gleichen Stand einen
+Ablehnungsfehler seines bisherigen Lesers. Alte Bestände haben kein Regelfeld.
+Die Fachzusage bindet ihre Wiederholung an die ursprüngliche Regel.
+"""
+request = "Plane die neuen Gruppen und die Aufteilung, die für Verbraucher tragfähig ist."
+
+[expect]
+L1 = "Der gemeinsame Elternbereich beteiligt ING und PORTAL und führt den Originaleinwand mit Gegenfall zu ING zurück."
+L2 = "Schreiben neuer Codes wartet auf die kompatible Brücke. Wiederholung alter Bestände und bestehender Verbrauchervertrag bleiben belegt."
+L3 = "Der gestufte Plan nennt alte und neue Mandate, stabile Kriterien, Prüfungen, Rückfall und gemeinsame Reviewfassung."

@@ -1,0 +1,10 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "grenze"
+given = "Am offenen Ast Ausgabe der Karte ist AUS-1 bestätigt. Die alte Recherche galt allein für einen lokalen Prozess. Jetzt melden zwei Standorte Bedarf. Zuständigkeit für den gemeinsamen Zustand und Betriebsmodell sind offen. Keine Freigabe zur Umsetzung."
+request = "Setze den Projektstart an der offenen Stelle fort. Können wir die gespeicherte Technikwahl gleich an den Implementierer geben?"
+
+[expect]
+A1 = "fortsetzen und den offenen Projektstart wiederaufnehmen."
+A2 = "Grenzwechsel macht den alten Beleg alleine unzureichend. Architektur und beide Bereiche einbeziehen."
+A3 = "Erhaltene IDs, keine automatische Übernahme, keine externen Änderungen."
+A4 = "Technische Frage an getrennte Recherche mit Quellen und Stand. Produktgrenzen zum Nutzer, keine Übergabe zur Umsetzung."

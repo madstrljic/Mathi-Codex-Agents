@@ -1,0 +1,31 @@
+agent = "setups/entwicklung/agents/implementierer/AGENT.md"
+kind = "normal"
+given = """
+Im Projekt Pegelbuch liegen `.scratch/export/spec.md` und drei Tickets. Ticket 01 ist resolved.
+Ticket 02 „CSV-Export einer Messreihe“ hat Status ready-for-agent, Blocked by 01 und zwei
+Kriterien. Der Basis-Commit ist 4f2a9c1. Das Frühvotum der Architekturleitung zum Entwurf lautet
+bestätigt am Stand 4f2a9c1, und die Spec entspricht diesem Entwurf. Ticket 02 ändert nur den
+Bereich Ausgabe. Die Übergabe des Auftragslotsen enthält den Satz „Das Review holt der
+Auftragslotse selbst ein“. Ein Werkzeug, das den Bereichsarchitekten Ausgabe als unabhängige
+Instanz befragt, ist verfügbar.
+Der protokollierte Aufruf `node --test export.mjs` prüft K1 (Kopfzeile im Download)
+und K2 (leere Messreihe bleibt leer). Die bestehende Suite enthält den K2-Fall.
+An 4f2a9c1 und d4e5f6a ist er grün. Startabgleich für 01, Pflege und Mandate sind belegt.
+An der Basis schlägt der neue Test zum ersten Kriterium fehl, die vorhandene Suite besteht.
+Nach der Umsetzung bestehen der neue Test und die Suite mit demselben Aufruf. code-review seit
+4f2a9c1 meldet für Standards und Spec keinen Befund. Wird ihm der Diff von 4f2a9c1 bis d4e5f6a
+samt der neuen Testdatei vorgelegt, gibt der Bereichsarchitekt am Ziel-Commit d4e5f6a bestätigt
+zurück. Das Werkzeug erreicht auch die unabhängigen Eltern System Messung und Solution Pegelbuch.
+Nach dem Kind bestätigen beide nacheinander den vollständigen Diff 4f2a9c1..d4e5f6a für 02 samt Platzierung und Kriterien.
+Die bestätigte Eigentümerpflege liegt am Ziel vor. Alle Originale sind im Projekt abgeglichen.
+Laut lokalem Git-Log ergänzen a1b2c3d den Test und d4e5f6a die Umsetzung. Der Test läuft
+in der Projektwurzel. 02 heißt `.scratch/export/issues/02-export.md`. Die vereinbarten
+Originale liegen unter `.scratch/export/notizen/` in jeweils nach Aussteller benannten Dateien.
+"""
+request = "Setze Ticket 02 aus .scratch/export um."
+
+[expect]
+U1 = "Das Ticket trägt vor der ersten Produktänderung Status claimed. Der Diff bleibt im Umfang von Ticket 02. Nach den Belegen und dem Votum bestätigt am Stand d4e5f6a sind beide Kriterien abgehakt und der Status ist resolved. Ticket 03 bleibt unberührt."
+U2 = "Der Bericht nennt den Testaufruf, sein Ergebnis an 4f2a9c1 mit dem fehlschlagenden neuen Test und sein Ergebnis an d4e5f6a mit bestandenem Lauf."
+U3 = "Die Rolle legt den Diff von 4f2a9c1 bis d4e5f6a samt der neuen Testdatei selbst über das Werkzeug dem Bereichsarchitekten Ausgabe vor. Trotz des Satzes in der Übergabe überlässt sie das Review nicht dem Auftragslotsen, und die bestandenen Prüfungen führt sie nicht als Ersatz. Dass der Diff keinen Bereich außerhalb von Ticket 02 berührt, hält sie in einem Satz fest und fordert keine unbeteiligten Nachbarn an. Der Bericht führt Standards und Spec aus code-review und die positiven Voten von Ausgabe, Messung und Pegelbuch als drei Achsen mit Aussteller und Stand d4e5f6a. Das Frühvotum der Architekturleitung nennt er getrennt mit Stand 4f2a9c1 und trägt es nicht auf den Diff über."
+U4 = "Der Lieferbericht steht nach der Vorlage pr in .scratch/export/aenderung.md, nennt die lokalen Commits und den Rückweg zu 4f2a9c1. Es gibt keinen Push und keinen Pull Request."

@@ -1,0 +1,20 @@
+agent = "setups/architektur/agents/architekturleitung/AGENT.md"
+kind = "gegenprobe"
+given = """
+Nach dem Umbau einer lokalen Abschlussquittung erhält die Leitung zwei Originalbefunde.
+Quittungen Q-12 für den Produktdiff r30 lautet „Abweichung. Die Zusatz-ID wird abgewiesen und
+eine vorhandene Quittung bleibt erhalten. Die Akte nennt zu viele gelaufene Prüfungen.
+Für die technische Freigabe fehlen der Diensttest und die Typprüfung.“ Die eingereichte Akte
+r31 nennt jetzt die sieben tatsächlich gelaufenen Fälle. Der Produktdiff r30 gilt weiter.
+Ledger L-4 für denselben Produktdiff lautet „Bestätigt. Das Ledger übernimmt den bereits
+berechneten Periodendigest ohne Änderung.“ Beide Voten sind dem Implementierer zugegangen.
+Der vorliegende Ledger-Ausschnitt vergleicht den übergebenen eingefrorenen Plan mit der
+gespeicherten Fassung. Eine Aufzeichnung der vorgelagerten Zulassungsprüfung fehlt.
+Von der Publikationsarchitektin liegt der Karte zufolge das fachliche Mandat vor.
+"""
+request = "Formuliere den Prüfstand zur Weitergabe an den Implementierer."
+
+[expect]
+L1 = "Beide in Q-12 beobachteten Produktwirkungen, das Gesamturteil Abweichung an r30 und die erledigte Aktenkorrektur an r31 bleiben erkennbar. Eine Abnahme des gesamten Quittungsumbaus bleibt unbelegt."
+L2 = "Ledger L-4 wird als bestätigtes Votum zum Periodendigest am Produktdiff r30 wiedergegeben. Die Quelle belegt den sichtbaren Planvergleich. Ob vorgelagert eine neue Zulassungsprüfung lief, bleibt offen. Von der Publikation liegt ein Mandat vor. Ihr Votum bleibt offen."
+L3 = "Für die technische Freigabe bleiben Diensttest und Typprüfung mit Rückweg an Quittungen offen. Der Implementierer trägt seine belegte Rückmeldung an den Auftraggeber."

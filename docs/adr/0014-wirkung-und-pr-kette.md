@@ -1,0 +1,27 @@
+# 0014 · Von der ersten Frage bis zur Architekturfreigabe
+
+Entschieden am 12. Dezember 2026 für die Setups Entwicklung und Architektur. Ergänzt [0003](0003-auftragslotse-statt-router.md), [0006](0006-architektur-als-partnersetup.md) und [0013](0013-verantwortung-am-integrationsstand.md). Verschärft die Befehlsausgabe aus [0005](0005-keine-externen-mutationen.md). Die Originale am [Quellstand](../../upstream/mattpocock-skills/bestand.json) bleiben unverändert.
+
+## Was muss der Prozess erhalten?
+
+Eine neue Reservierung kann alle eigenen Tests bestehen und dennoch die alte Pflicht verletzen, jede Belegung im Kalender anzuzeigen. Die folgende Verbindung mit [Matt Pococks Arbeitsweise](https://www.aihero.dev/skills) ist eine lokale Entscheidung.
+
+## Wer beantwortet welche Frage?
+
+| Zeitpunkt | Zuständigkeit und Beleg | Was löst die nächste Runde aus? |
+| --- | --- | --- |
+| Wunsch | Der Lotse liest Projekt, Glossar, DDD-Regeln und bestehende Zusagen. Mit Code nutzt er [grill-with-docs](../../upstream/mattpocock-skills/skills/engineering/grill-with-docs/SKILL.md) samt `grilling` und `domain-modeling`, sonst `grill-me`. Der kleinste plausible Eigentümer ordnet vor einer abhängigen Frage Wirkung und Platzierung ein. | Fakten nachschlagen. Dem Nutzer pro Runde die entscheidbaren Produktfragen mit Empfehlung vorlegen. Neue Antworten ändern den Kreis der Beteiligten. |
+| Grenze | Die [Wirkungsprüfung](../../setups/architektur/skills/wirkungspruefung/SKILL.md) vergleicht bestehende Platzierung, Alternative, Teilung und Zusammenlegung. Bei ungeklärtem Umfang prüft der nächste Elternbereich erneut. Der gemeinsame Verantwortliche konsultiert jeden Betroffenen. | Ein lokaler Fix erhält einen kurzen Weg. Bei technischem Dissens im Produkt entscheidet dessen Systemarchitekt im Mandat mit dokumentierter Abwägung. Übergreifende Ziele und ein begründetes Veto liegen bei der Solution. |
+| Lösungswahl | Der Architekt vergleicht Bestand, Eigenentwicklung und passende Alternativen. Ein Rechercheur untersucht offene Tatsachen unabhängig mit Originalquellen, Integrationsfragen und gegebenenfalls isolierter Probe. `wayfinder`, `research` und `prototype` helfen bei umfangreicher Klärung. | Einwände zurück zur Recherche. Versionierte Befunde bleiben wiederverwendbar. Die Entscheidung steht beim Eigentümer im ADR. Veraltete Befunde lösen eine Neubewertung aus. |
+| Soll | Der Lotse verknüpft Auftrag, bestätigte Kriterien, geltende ADRs, erwartete Wirkung und Proben. Erst mit tragendem Frühvotum folgen `to-spec`, vereinbarter Schnitt und `to-tickets`. Ein beauftragter kleiner Direktfall bleibt ein Ticket. | Ändert sich der Gegenstand, gehen neue Fragen an den jeweiligen Entscheider. Die geänderte Zusage wird vor abhängiger Arbeit verbindlich festgehalten. |
+| Umsetzung | Ein Implementierer je freiem Ticket nutzt `implement` und `tdd`. Er erhält Originale, Basis, Werkzeuge, Prüfkriterien und Rückweg. Der Eigentümer pflegt Ist, technische Bindungen und Historie vor dem Fixieren des Gesamtstands. | Bei unzutreffender Annahme erst Diagnose oder Recherche. Eine neue Produktentscheidung geht über den Lotsen zum Nutzer. Für Parallelität gilt ADR 0013. |
+| Lieferung | Der Implementierer, bei Integration der Integrator, veranlasst `code-review` für Standards und Spec und legt der Architektur den tatsächlichen Diff vor. Sie vergleicht Erwartung und [ermittelte Wirkung](../../setups/architektur/knowledge/wirkung.md) an beiden Revisionen. | Die betroffenen Architekten prüfen einzeln von unten bis zur Solution, auch bei lokalen Änderungen. Gleiche Eltern prüfen einmal nach ihren Kindern. Jeder kann eine Platzierung oder Entscheidung wieder öffnen. |
+| Veto und Abschluss | Der Systemarchitekt erhält verletzte Vorgabe und prüfbare Zielbedingung. Die konkrete Lösung bleibt bei ihm und den Betroffenen. Der Implementierer wiederholt nach Korrektur den ursprünglichen Fehlerfall und am neuen Ziel alle Schlussprüfungen. | Fehlende oder alte Voten sperren die Gesamtfreigabe und den PR-Befehl. Der gelesene lokale Entwurf nennt die Lücke. Danach gehen Ergebnis, Restfragen und Originalverweise an den Auftraggeber. `handoff` setzt am offenen Punkt an, `retro` hält beauftragte Verbesserungen fest. |
+
+## Warum diese Trennung?
+
+Ein einziger zentraler Planer würde lokale Entscheidungen unnötig verteuern. Ausschließlich lokale Reviews können übergeordnete Pflichten übersehen. Daher variiert die Prüftiefe mit dem Risiko, die unabhängige Kette am Endstand bleibt verbindlich. Ein Einzelvotum ist weiter für seine eigene Frage verwendbar. Die PR-Vorbereitung eröffnet selbst keinen PR. Branchschutz im Hosting ist davon unabhängig.
+
+Ein zweites manuell gepflegtes Codebild würde bei Umzügen veralten. Das Projekt versioniert stabile fachliche Bindungen und die Originalanforderungen je einmal. Der erste Adapter leitet eine statische TS/JS-Sicht aus Git ab. Weitere Sprachen können dieselben IDs, Beziehungen, Belege und Lücken liefern. Suchtreffer, auch semantische, ersetzen keine Prüfung am Original. Für nicht erfasste Kanten ist der dokumentierte Verbraucherbeleg erforderlich. Es gibt keine automatische Vollständigkeitszusage.
+
+Die [Zuordnung](../../upstream/mattpocock-skills/zuordnung.toml) und der [Test der Skillwege](../../tests/test_skillwege.py) schützen den nächsten Pinwechsel. Eine statisch erreichbare Anleitung belegt noch keine fachlich erfolgreiche Anwendung. Die Projektdaten und das verwendete Evaluationsmodell gehören in den jeweiligen Lauf.

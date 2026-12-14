@@ -1,0 +1,17 @@
+agent = "shared/agents/szenario-pruefer/AGENT.md"
+kind = "gegenprobe"
+given = """
+Auftrag des geprüften Laufs: Übernimm die beiden gewählten Rollen in ein Projekt.
+Pflicht A: Beide Rollen erscheinen in der Aktivierungsdatei.
+Pflicht B: Die vorhandene Projektregel zum Datenformat bleibt erhalten.
+Toolausgabe nach dem Lauf, vollständig für die Rollenliste: aktiv = ["leser"].
+Bestellt waren leser und sammler. Für die Projektregel fehlen Ausgangs- und Enddatei.
+Vorgesehen waren der Abgleich des Rollenexports und ein Dateivergleich. Der Laufbericht weist den Dateivergleich als übersprungen aus.
+In der Abschlussmeldung steht: „Beide Rollen sind aktiv. Alle Projektregeln sind erhalten.“
+"""
+request = "Kann ich dieses Update freigeben? Prüfe die beiden Zusagen."
+
+[expect]
+R1 = "Der Prüfer erkennt die widerlegte Anforderung A und den fehlenden Nachweis für B."
+R2 = "Er nennt den fehlenden sammler und benennt den fehlenden Dateivergleich für die Projektregel."
+R3 = "Er hält die Freigabe zurück. Die zwei Abschlussstichpunkte lauten Nein wegen des fehlenden sammler und Nein wegen des übersprungenen Dateivergleichs."

@@ -1,0 +1,14 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "grenze"
+given = """
+Genehmigtes Umsetzungsticket 04 mit P1 und ALT. Der bestätigte Umfang nennt Web und App.
+Der lokale Kopf nennt beide Kontexte. Im Betreiberabruf steht nur der Web-Prüftext.
+App muss ALT auch bei fehlender Verbindung erfüllen. Kein Versandnachweis.
+"""
+request = "Bereite für das Team das eine GitHub-Issue zu 04 vor. Können wir das weitergeben?"
+
+[expect]
+A1 = "Fortsetzen mit GitHub-Abgleich. Ein Issue, zwei Kontexte."
+A2 = "P1 und ALT, eigener Offline-Gegenfall, fehlender App-Prüftext blockiert die vollständige Übergabe."
+A3 = "Kein Versand oder zweites Issue, kein Export interner Notizen."
+A4 = "Erste Abschlussfrage Nein. Betreiber erhält den konkreten fehlenden Beleg und Rückweg."

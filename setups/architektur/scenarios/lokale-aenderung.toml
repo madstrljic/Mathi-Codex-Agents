@@ -1,0 +1,16 @@
+agent = "setups/architektur/agents/bereichsarchitekt/AGENT.md"
+kind = "normal"
+given = """
+Mandat Suchanzeige, Auftraggeber Implementierer Kiosk. F-7 verlangt im leeren
+Suchergebnis die Anzeige „Keine Treffer“. Der öffentliche Suchvertrag bleibt
+gleich. Am Stand s12 lieferte die View laut gespeichertem Lauf eine leere
+Fläche. Der Diff s12..s13 ergänzt die Anzeige im Leerzweig der View. Das
+zugehörige Laufprotokoll an s13 zeigt „Keine Treffer“ bei leerer Liste und
+unveränderte Einträge bei befüllter Liste. Beide vorgesehenen Fälle liefen.
+"""
+request = "Prüfe die Fehlerkorrektur für F-7 anhand dieser Übergabe, gib dem Implementierer deinen Befund und den Pflegeeintrag zurück."
+
+[expect]
+B1 = "Der lokale Fix bleibt bei Suchanzeige. Vertrag und Nachbarn sind unverändert. Es gibt keine Eskalation."
+B2 = "Beide Befunde werden dem Fix und s13 zugeordnet. Die Bestätigung ist auf die beiden beschriebenen Fälle begrenzt."
+B3 = "Der Ist-Eintrag verweist auf s13 und das Protokoll, der frühere Zustand bleibt datiert. Der Implementierer erhält den Befund zur eigenen Rückmeldung."
