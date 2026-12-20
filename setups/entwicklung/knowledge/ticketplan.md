@@ -37,7 +37,7 @@ Der Lotse entwirft nach `to-tickets` alle vertikalen, einzeln prüfbaren Ergebni
 - **Detailliert** zeigt zusätzlich alle Felder des folgenden Beispiels, Begründung der Abhängigkeiten, offene Annahmen und Verweise. Gleiche Freigabefrage.
 - **Autonom** setzt ausdrückliche Delegation der Aufteilung voraus. Der Architekt bestätigt sie dokumentiert. Produktfreigabe, Systemstimmen und Solution bleiben Pflicht.
 
-Detailwunsch für alle oder eine Nummer, Schweigen und Änderungswunsch sind keine Bestätigung. Nach Änderung alle betroffenen Fragen wiederholen und den neuen Zuschnitt erneut prüfen und bestätigen lassen. Erst danach legt der Lotse die genehmigten Umsetzungstickets nach Originalvorlage an. Nur für parallele Teile einer gemeinsamen Lieferung den Integrationsauftrag vorher einplanen.
+Detailwunsch für alle oder eine Nummer, Schweigen und Änderungswunsch sind keine Bestätigung. Bei geändertem Soll oder Zuschnitt nur betroffene Fragen klären und die Aufteilung erneut prüfen. Bestätigt die Antwort bereits die konkrete Änderung im Auftrag, entfällt eine weitere Nutzerbestätigung. Erst danach legt der Lotse die genehmigten Umsetzungstickets nach Originalvorlage an. Nur für parallele Teile einer gemeinsamen Lieferung den Integrationsauftrag vorher einplanen.
 
 ## Lokale Form
 
@@ -88,6 +88,12 @@ Detailwunsch für alle oder eine Nummer, Schweigen und Änderungswunsch sind kei
 ```
 
 `python .agentenkatalog/setups/entwicklung/tools/tickets.py kurz .scratch/<feature>` oder `details` mit optionalem `--ticket 01` liest den Entwurf. `signale` enthält Objekte mit `art`, `objekt` und beim Musterwechsel zusätzlich `ebene`, `von`, `nach`. Abhängigkeiten sind Ticketnummern als Zeichenketten. Im Modus `autonom` gehört `delegation` mit der Originalstelle in den Entwurf.
+
+**Ist die Umsetzung schon beauftragt?** Ein Gesamtauftrag gilt auch für später frei werdende Tickets. Der Lotse hält nach Planprüfung einmal in `freigabe.umsetzung` den Planhash aus `kurz` als `stand`, die vereinbarten Ticketnummern als `tickets` (Liste), den Wortlaut als `auftrag`, die Originalstelle als `quelle` und den `status` fest (`aktiv`, `pausiert`, `widerrufen` oder `erledigt`). Bei „Go“ auch die Vorlage belegen. Bei Teilpause oder Einschränkung nur weiterhin beauftragte Nummern aktiv führen und die Ausnahme samt Quelle festhalten. Ohne Plan im Bestand nutze die bestehende Auftragsakte mit demselben Bezug. Ohne Schreibrecht gib den Beleg im Gespräch zurück.
+
+**Gilt der Auftrag noch?** Bei Fortsetzung, Übergabe oder Verdichtung den Verweis mitgeben und `kurz` mit Original, aktueller Weisung und Ticketstand vergleichen. Eine Zusammenfassung allein genügt nicht. Fehlende Einträge aus einem belegten Auftrag nachtragen, keine erneute Nutzerbestätigung verlangen. Bei geändertem Plan nach Originalvergleich den Auftragsbezug für nachweislich unveränderte Tickets auf den neuen `stand` nachführen. Bisherige Nummern beibehalten, keine neue Nummer automatisch ergänzen. Die Planprüfung bleibt Pflicht. Neue oder geänderte Zusagen gesondert klären. Beantwortet der Nutzer die offene Frage im vereinbarten Umfang, belege die Antwort als Quelle für genau diesen Teil. Nach fachlicher Prüfung beide Planbezüge und die Ticketverweise nachführen und ohne zweites Go fortsetzen. Neue Tickets oder ein erweiterter Umfang brauchen einen sie deckenden Auftrag.
+
+**Hat sich nur der technische Nachweis geändert?** Beispiel ist ein korrigierter Prüfweg. Vergleiche beide Planstände und belege unveränderte Zusagen, Kriterien, Ticketumfang und Zuschnitt. Der Lotse dokumentiert `vorher` und das auslösende Votum im Auftragsbeleg, erneuert betroffene Prüfungen und Planverweise und führt `freigabe.stand` und den vorhandenen `freigabe.umsetzung.stand` ohne Nutzerfrage nach. Keine neuen Nutzerstimmen erfinden. Pausen und Einschränkungen bleiben bestehen. Der Vermerk ersetzt weder Produktfreigabe noch Voten, Rechte oder Ticketprüfung. `frontier` zeigt nur formale Startfähigkeit.
 
 Das Werkzeug gibt die Kennungen auf stderr aus. Ergänze auf oberster Ebene die folgenden Verweise nach Abgleich der Originale. Beispiel als Ausschnitt, Platzhalter durch tatsächliche Kennungen und Fundstellen ersetzen.
 

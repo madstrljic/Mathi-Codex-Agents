@@ -4,6 +4,8 @@ Die Einträge führen zu den Entscheidungen und Git-Ständen im Katalog. Früher
 
 ## 20. Dezember 2026
 
+[Gesamtauftrag](docs/adr/0037-lieferkoordination.md) · Ein Auftrag für alle abgestimmten Tickets trägt auch serielle Nachfolger, Korrekturen und die Wiederaufnahme. Die Planansicht zeigt den erfassten Umfang. Die fachliche Prüfung gilt weiter je Ticket.
+
 [ADR 0037](docs/adr/0037-lieferkoordination.md) · [Lieferkoordination](shared/knowledge/lieferkoordination.md) prüft vorab Basis und Branchregel, setzt unabhängige Aufträge fort und grenzt Berichtskorrekturen ein. Der [Basisvergleich](shared/tools/basisvergleich.py) belegt den Beitrag bei weitergezogener Basis. Neutrale Verweise schützen vor vorzeitigem Issue-Abschluss am Standardbranch und bei fehlendem Mandat.
 
 ## 19. Dezember 2026

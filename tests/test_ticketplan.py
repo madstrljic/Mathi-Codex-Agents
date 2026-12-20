@@ -52,6 +52,58 @@ class PlanTests(unittest.TestCase):
                 encoding="utf-8")
         return checks["01"]
 
+    def test_execution_note_survives_reload_without_changing_scope_or_gates(self):
+        self.plan["tickets"].append({**deepcopy(self.ticket), "id": "02", "blocker": ["01"]})
+        first = self.sign()
+        before = self.cli()
+        gate = self.plan["freigabe"]
+        gate["umsetzung"] = dict(stand=gate["stand"], status="aktiv", tickets=["01", "02"],
+                                 auftrag="Alle vereinbarten Tickets abarbeiten", quelle="Gespräch 17")
+        self.assertIn("Umsetzungsauftrag · 01, 02", self.cli("kurz")[0])
+        self.assertIn("Umsetzungsauftrag · 01, 02", self.cli("details", save=False)[0])
+        self.assertEqual(self.cli(), before)
+        self.assertNotIn("02\tfrei", before[0])
+        del first["R4"]
+        self.assertNotIn("01\tfrei", self.cli()[0])
+        del gate["produkt"]
+        self.assertIn("produkt", self.cli(code=1)[1])
+
+    def test_execution_note_never_expands_after_plan_change_or_pause(self):
+        self.sign()
+        gate = self.plan["freigabe"]
+        note = dict(stand=gate["stand"], status="aktiv", tickets=["01"], auftrag="Nur 01", quelle="Antwort 9")
+        for change in ({"status": "pausiert"}, {"status": "widerrufen"}, {"tickets": ["02"]},
+                       {"quelle": ""}, {"tickets": []}, {"tickets": ["01", "01"]}):
+            with self.subTest(change=change):
+                gate["umsetzung"] = {**note, **change}
+                self.assertIn("kein aktiver Nachweis", self.cli("kurz")[0])
+        gate["umsetzung"] = note
+        self.plan["zuschnitt"] += " erweitert"
+        self.assertIn("kein aktiver Nachweis", self.cli("kurz")[0])
+
+    def test_review_route_change_keeps_instruction_but_requires_current_evidence(self):
+        self.sign()
+        gate = self.plan["freigabe"]
+        old = gate["stand"]
+        note = gate["umsetzung"] = dict(stand=old, status="aktiv", tickets=["01"],
+                                         auftrag="Alle Tickets abarbeiten", quelle="Gespräch 17")
+        self.ticket["rueckweg"] += " über zweiten Bereich"
+        out, ref = self.cli("kurz")
+        self.assertIn("kein aktiver Nachweis", out)
+        current = re.search("Plan ([0-9a-f]{64})", ref)[1]
+        self.assertNotEqual(current, old)
+        note.update(stand=current, vorher=old, votum="Prüfweg, Review 2")
+        self.assertIn("Planstand", self.cli(code=1)[1])
+        self.assertIn("kein aktiver Nachweis", self.cli("kurz")[0])
+        gate["stand"] = current
+        path = self.issues / "01-ticket.md"
+        path.write_text(path.read_text(encoding="utf-8").replace(old, current), encoding="utf-8")
+        self.assertNotIn("01\tfrei", self.cli()[0])
+        self.plan["pruefung"]["01"]["stand"] = re.search("Ticketstand ([0-9a-f]{64})", ref)[1]
+        self.assertIn("01\tfrei", self.cli()[0])
+        self.assertEqual(gate["nutzer"], "N2")
+        self.assertIn("Umsetzungsauftrag · 01", self.cli("kurz")[0])
+
     def test_autonomous_does_not_replace_mandate_or_system(self):
         self.plan["modus"] = "autonom"
         self.assertIn("Delegation", self.cli("kurz", code=1)[1])

@@ -10,6 +10,10 @@ Der [Basisvergleich](../../shared/tools/basisvergleich.py) prüft in einem vertr
 
 Eine reine Korrektur der Berichterstattung darf die unabhängige Prüfung auf den Folgediff begrenzen. Die früheren Voten bleiben am alten Stand. Alle Achsen müssen den neuen Kopf ausdrücklich abdecken. Eine Änderung der Zusage, des Codes, der Eigentümerakte oder der Prüfbasis erfordert die vollständige Prüfung.
 
+## Wann reicht ein Auftrag für alle Tickets?
+
+Der Gesamtauftrag zur Umsetzung gilt bis zur Erledigung, Einschränkung oder Aufhebung. „Go“ bezieht sich auf das konkret Vorgelegte. Die Zustimmung zu einer Ansicht, Aufteilung oder einzelnen Aufgabe gilt nur dafür. Die Koordination führt den Beleg in der bestehenden Planakte und prüft nach jedem Abschluss die nächsten Tickets. Die Nutzerentscheidung wird so von der technischen Startprüfung getrennt. Auch serielle Nachfolger und Korrekturen im selben Umfang brauchen keine erneute Beauftragung. Produktänderungen, Rechte, unabhängige Prüfung und Stopps bleiben separat zu klären. Das gilt auch nach einem Sitzungswechsel.
+
 ## Welche Sitzung darf liefern?
 
 Getrennte Lieferungen nach ADR 0036 brauchen je einen eigenen Zielstand, Branch, Arbeitsbaum und geplanten PR. Die Koordination darf die lokale Arbeit an Untersitzungen vergeben. Deren Rückgabe an die mandatierte Hauptsitzung umfasst Kopf und Nachweise. Das verleiht ihnen keine externen Rechte. Das Zusammenführungsticket gilt für parallel erarbeitete Teilstände eines gemeinsamen Lieferstands.

@@ -435,6 +435,17 @@ def show(plan, items, verdict, detail, selected):
     print("Plan " + stamp, file=sys.stderr)
     if missing:
         print("Freigabe offen · " + ", ".join(missing))
+    # Nur die Reichweite anzeigen. Originalauftrag, Start und Voten prüft die Rolle separat.
+    gate = plan.get("freigabe", {})
+    if "umsetzung" in gate:
+        note = gate["umsetzung"]
+        ids = note.get("tickets") if isinstance(note, dict) else None
+        if (strings(ids) and ids and set(ids) <= items.keys() and gate.get("stand") == stamp == note.get("stand")
+                and note.get("status") == "aktiv" and evidence(note.get("auftrag"))
+                and evidence(note.get("quelle"))):
+            print("Umsetzungsauftrag · " + ", ".join(ids) + " · Original und Startbedingungen prüfen")
+        else:
+            print("Umsetzungsauftrag · kein aktiver Nachweis für diesen Plan")
 
 
 def apply_plan(tickets, plan, items, verdict):

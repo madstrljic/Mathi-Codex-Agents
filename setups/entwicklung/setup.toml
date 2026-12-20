@@ -111,6 +111,7 @@ scenarios = [
   "setups/entwicklung/scenarios/wirkungsinventar.toml",
   "setups/entwicklung/scenarios/liefermandat.toml",
   "setups/entwicklung/scenarios/lieferkoordination.toml",
+  "setups/entwicklung/scenarios/dauerfreigabe.toml",
   "setups/entwicklung/scenarios/bereits-erfuellt.toml",
   "setups/entwicklung/scenarios/verlust.toml",
 ]
