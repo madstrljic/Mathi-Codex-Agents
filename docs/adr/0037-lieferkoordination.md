@@ -20,7 +20,7 @@ Ein fester Branchname und ein fester Integrationsbranch würden die Struktur ein
 
 ## Wie erreicht das Verfahren weitere Projekte?
 
-Die Paketprüfung belegt die Kopie. Ein vorhandener Wirkungsindex kann dennoch ältere oder neu hinzugekommene Dateien übersehen. Prüfe beim Projektupdate mit `shared/skills/projektuebernahme/SKILL.md` zuerst die bisherigen Zuordnungen. Belege deren Korrektur vor der Änderung dieser Dateien und prüfe die neuen Pfade am Folgestand. Jedes Projekt behält seine eigenen Anforderungs-IDs. Bei getrennten Quellhistorien braucht der erste Wechsel die Objekte beider Katalogstände.
+Die Paketprüfung belegt die Kopie. Ein vorhandener Wirkungsindex kann dennoch ältere oder neu hinzugekommene Dateien übersehen. Prüfe beim Projektupdate zuerst die bisherigen Zuordnungen mit `shared/skills/projektuebernahme/SKILL.md` aus dem vollständigen Katalog. Belege deren Korrektur vor der Änderung dieser Dateien und prüfe die neuen Pfade am Folgestand. Jedes Projekt behält seine eigenen Anforderungs-IDs. Bei getrennten Quellhistorien braucht der erste Wechsel die Objekte beider Katalogstände.
 
 ## Prüfung und Rückweg
 

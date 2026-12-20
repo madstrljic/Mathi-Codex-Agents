@@ -355,6 +355,18 @@ class TicketTest(unittest.TestCase):
         self.assertEqual(stdout, "")
         self.assertIn("Ticketfehler", stderr)
 
+    def test_four_dependent_tickets_without_private_archive(self):
+        self.ticket("01-schema", "claimed")
+        self.ticket("02-export", "claimed", blocked="01")
+        self.ticket("03-import", "claimed", blocked="01, 02")
+        self.ticket("04-abnahme", "ready-for-human", blocked="01, 02, 03")
+        code, stdout, stderr = self.run_tool("pruefen")
+        self.assertEqual((code, stderr), (0, ""))
+        self.assertEqual(rows(stdout), ["01", "02", "03", "04"])
+        self.assertNotIn("\tfrei\t", stdout)
+
+    @unittest.skipUnless((ROOT / ".scratch/mattpocock-integration").is_dir(),
+                         "Originalprüfung benötigt das lokale Ticketarchiv")
     def test_tickets_of_this_change_are_consistent(self):
         code, stdout, stderr = self.run_tool("pruefen", ROOT / ".scratch/mattpocock-integration")
         self.assertEqual(code, 0, stderr)

@@ -27,7 +27,7 @@ python -IB -X utf8 shared/tools/check_catalog.py
 
 Der Katalog enthält [Skills von Matt Pocock](upstream/mattpocock-skills/bestand.json) mit der [zugehörigen MIT-Lizenz](upstream/mattpocock-skills/LICENSE). Die [Skillübersicht](docs/entwicklung/skillwege.md) zeigt, welche davon zum Einsatz kommen. Einen Zeitplan für Updates richtet der Klon nicht ein.
 
-Diese öffentliche Fassung übernimmt die wiederverwendbaren Dateien aus dem lokalen Katalogstand `e083af10521022c57e5b018b1c9304754ff5bb10` vom 20. Dezember 2026. Verwende für die Einbettung die Commit-ID aus diesem öffentlichen Klon. Sie hat eine eigene Git-Historie. Die Dokumentation ist für die Weitergabe gekürzt. Private Dialoge, Projektarchive und Versuchsprotokolle sind ausgenommen. Fachliche Abnahmen bleiben beim zuständigen Projektteam.
+Diese öffentliche Fassung übernimmt die wiederverwendbaren Dateien aus dem lokalen Katalogstand `75a4c5d41bbd64170bdedac05c8eb12715bd916a` vom 20. Dezember 2026. Verwende für die Einbettung die Commit-ID aus diesem öffentlichen Klon. Sie hat eine eigene Git-Historie. Die Dokumentation ist für die Weitergabe gekürzt. Private Dialoge, Projektarchive und Versuchsprotokolle sind ausgenommen. Die Ticketprüfung verwendet im öffentlichen Klon vier synthetische Tickets. Die zusätzliche Prüfung der Originale setzt das lokale Archiv voraus. Fachliche Abnahmen bleiben beim zuständigen Projektteam.
 
 [Dokumentation](docs/README.md) · [Umfang](SCOPE.md) · [Glossar](GLOSSARY.md) · [Änderungen](CHANGELOG.md) · [Beiträge](CONTRIBUTING.md)
 
