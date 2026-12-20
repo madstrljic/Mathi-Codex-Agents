@@ -69,7 +69,7 @@ class LieferzustandTest(unittest.TestCase):
             index["symbols"]["regel.ts#grenze"] = ["RABATT"]
             self.catalog = self.root / ".agentenkatalog"
             for path in (TOOL, github_abgleich.__file__, lieferstand.__file__, tickets.__file__):
-                copy = self.catalog / Path(path).relative_to(TOOL.parents[3])
+                copy = self.catalog / Path(path).resolve(strict=True).relative_to(TOOL.parents[3])
                 copy.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(path, copy)
             for path in ("zustandswirkung.py", "setups/architektur/tools/zustandswirkung.py", "json.py"):
