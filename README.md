@@ -27,7 +27,7 @@ python -IB -X utf8 shared/tools/check_catalog.py
 
 Der Katalog enthält [Skills von Matt Pocock](upstream/mattpocock-skills/bestand.json) mit der [zugehörigen MIT-Lizenz](upstream/mattpocock-skills/LICENSE). Die [Skillübersicht](docs/entwicklung/skillwege.md) zeigt, welche davon zum Einsatz kommen. Einen Zeitplan für Updates richtet der Klon nicht ein.
 
-Diese öffentliche Fassung basiert auf dem lokalen Katalogstand `9a27932fcf9ae5aef2068bc6ad23aae8855b6608` vom 14. Dezember 2026. Sie hat eine eigene Git-Historie. Die Dokumentation ist für die Weitergabe gekürzt. Private Dialoge, Projektarchive und Versuchsprotokolle sind ausgenommen. Fachliche Abnahmen bleiben beim zuständigen Projektteam.
+Diese öffentliche Fassung übernimmt die wiederverwendbaren Dateien aus dem lokalen Katalogstand `e083af10521022c57e5b018b1c9304754ff5bb10` vom 20. Dezember 2026. Verwende für die Einbettung die Commit-ID aus diesem öffentlichen Klon. Sie hat eine eigene Git-Historie. Die Dokumentation ist für die Weitergabe gekürzt. Private Dialoge, Projektarchive und Versuchsprotokolle sind ausgenommen. Fachliche Abnahmen bleiben beim zuständigen Projektteam.
 
 [Dokumentation](docs/README.md) · [Umfang](SCOPE.md) · [Glossar](GLOSSARY.md) · [Änderungen](CHANGELOG.md) · [Beiträge](CONTRIBUTING.md)
 
@@ -63,4 +63,4 @@ python -I $tool aktualisieren --projekt ../Pegelbuch --ziel $ziel
 python -I $tool pruefen --projekt ../Pegelbuch
 ```
 
-Prüfe den Diff und den Einstieg im neuen Klon. Bei lokalen Änderungen in der Kopie, fremden Dateien, Abwahl oder Moduswechsel hält die Übernahme an. Lokale Anpassungen gehören außerhalb der verwalteten Kopie. Für gleichzeitige Änderungen an Projektvorlagen gelten die Konfliktoptionen unten. Vor dem Commit auf eigene Änderungen achten. Nach einem separaten Übernahmecommit lässt sich dessen Wirkung als eigener Git-Revert zurücknehmen. [Entscheidung und Vertrauensgrenzen](docs/adr/0016-eingebettete-projektkopie.md)
+Bei getrennten Kataloghistorien muss der ausführende Checkout sowohl den gebundenen als auch den neuen Commit lesen können. Prüfe im Zielprojekt zusätzlich die Zuordnungen des bisherigen und des neuen Bestands, wenn ein Wirkungsindex existiert. Prüfe den Diff und den Einstieg im neuen Klon. Bei lokalen Änderungen in der Kopie, fremden Dateien, Abwahl oder Moduswechsel hält die Übernahme an. Lokale Anpassungen gehören außerhalb der verwalteten Kopie. Für gleichzeitige Änderungen an Projektvorlagen gelten die Konfliktoptionen unten. Vor dem Commit auf eigene Änderungen achten. Nach einem separaten Übernahmecommit lässt sich dessen Wirkung als eigener Git-Revert zurücknehmen. [Entscheidung und Vertrauensgrenzen](docs/adr/0016-eingebettete-projektkopie.md)

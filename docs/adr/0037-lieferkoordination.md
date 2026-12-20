@@ -1,6 +1,6 @@
 # 0037 · Lieferkoordination über mehrere Arbeitskopien
 
-20. Dezember 2026 · Ergänzt [0036](0036-lieferung-mit-mandat.md) für Entwicklung und Architektur. Betrifft E5. Der Auftrag umfasst die Rückführung der fünf Erfahrungen aus der Übergabe von Claude Code an Codex.
+20. Dezember 2026 · Ergänzt ADR 0036 „Gebündelte Lieferung als PR mit Liefermandat“ für Entwicklung und Architektur. Betrifft E5. Der Auftrag umfasst die Rückführung der fünf Erfahrungen aus der Übergabe von Claude Code an Codex.
 
 ## Entscheidung
 
@@ -18,6 +18,10 @@ Eine reine Korrektur der Berichterstattung darf die unabhängige Prüfung auf de
 
 Ein fester Branchname und ein fester Integrationsbranch würden die Struktur eines Projekts auf andere übertragen. Eine Vollprüfung nach jeder korrigierten Belegadresse wiederholt unveränderte Arbeit. Ein bloßer Hashvergleich übersieht veränderte Verbraucher. Die gewählte Aufteilung prüft technische Gleichheit und fachliche Wirkung getrennt.
 
+## Wie erreicht das Verfahren weitere Projekte?
+
+Die Paketprüfung belegt die Kopie. Ein vorhandener Wirkungsindex kann dennoch ältere oder neu hinzugekommene Dateien übersehen. Prüfe beim Projektupdate mit `shared/skills/projektuebernahme/SKILL.md` zuerst die bisherigen Zuordnungen. Belege deren Korrektur vor der Änderung dieser Dateien und prüfe die neuen Pfade am Folgestand. Jedes Projekt behält seine eigenen Anforderungs-IDs. Bei getrennten Quellhistorien braucht der erste Wechsel die Objekte beider Katalogstände.
+
 ## Prüfung und Rückweg
 
-[Szenario](../../setups/entwicklung/scenarios/lieferkoordination.toml) und [Git-Gegenproben](../../tests/test_basisvergleich.py) prüfen die Grenze. Bei fehlender Git-Unterstützung bleibt der Vergleich offen. Dann gilt der vollständige Integrationsweg aus 0036. Jedes Projekt bindet einen geprüften Katalogcommit separat. Ein Revert des Einbettungscommits stellt den vorherigen Stand wieder her.
+Im vollständigen Katalog prüfen `setups/entwicklung/scenarios/lieferkoordination.toml` und `tests/test_basisvergleich.py` die Grenze. Das Laufzeitpaket enthält die Anleitung und das Werkzeug. Bei fehlender Git-Unterstützung bleibt der Vergleich offen. Dann gilt der vollständige Integrationsweg aus 0036. Jedes Projekt bindet einen geprüften Katalogcommit separat. Ein Revert des Einbettungscommits stellt den vorherigen Stand wieder her.
