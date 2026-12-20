@@ -13,7 +13,8 @@ Jede Entscheidung steht an genau einem Ort. Berührt sie zwei Orte, steht sie be
 | GitHub-Abgleich | geschützte lokale Ablage außerhalb des Git-Baums | [Abruf, Bindungen und Nachweise](github.md) | Projektführung, nur bei Bedarf |
 | Antwort auf eine Ticketfrage | im Ticket unter `## Comments` oder `## Answer` | Original `issue-tracker-local.md` | wer das Ticket führt |
 | Änderungsrecord | `.scratch/<feature>/aenderung.md` | siehe unten | Vor dem Bau bei beauftragter Planung der Lotse, ab Übergabe der Implementierer |
-| Teilrecord eines parallelen Zweigs | `.scratch/<feature>/aenderung/<NN>.md` | wie Änderungsrecord, nur das eigene Ticket | paralleler Implementierer |
+| Eigener Lieferrecord je parallelem PR derselben Spec | `.scratch/<feature>/aenderung/<NN>.md` | Vollständiger Änderungsrecord, kein Teilrecord. Reserviere beim Start die kleinste Ticketnummer der Lieferung. Verlinke ihn in jedem zugehörigen Ticket. Bei belegtem Fremdpfad erst Zuständigkeit klären. | Implementierer der Lieferung |
+| Teilrecord eines parallelen Zweigs mit gemeinsamer Lieferung | `.scratch/<feature>/aenderung/<NN>.md` | wie Änderungsrecord, nur das eigene Ticket | paralleler Implementierer |
 | Vorbereiteter Pull Request | `.scratch/<feature>/pr.md` | erste Zeile Titel, danach Text nach Original `pr`. Entwurf und Befehlsnotiz im Record bleiben außerhalb des geprüften Belegcommits. | wer `skills/pr-vorbereitung` ausführt |
 | Begriff | `GLOSSARY.md` im zuständigen Kontext, bei mehreren Kontexten Einstieg über `GLOSSARY-MAP.md` | Original `domain-modeling/GLOSSARY-FORMAT.md` | wer `domain-modeling` ausführt |
 | Entscheidung zu Produkt oder Code | `docs/adr/` | Original `domain-modeling/ADR-FORMAT.md` | wer `domain-modeling` ausführt |
@@ -52,7 +53,7 @@ Jedes Urteil verweist auf seine Originalrückgabe, auch bei einem Halt: auf die 
 
 ### Wer klärt einen Konflikt?
 
-Lies die zugänglichen Originale selbst. Wenn Architektur eingebunden ist, nutze für direkte Bindungen `setups/architektur/tools/belegpfad.py --kurz <Commit> <ID>` aus dem Katalog. Mit Schreibmandat halte die Differenz einmal im Ticket oder Record fest. [Voten und Verweise](../skills/architekturanfrage/SKILL.md) gehören weiter in den zuständigen Record, bei paralleler Arbeit in den jeweiligen Teilrecord. Den gemeinsamen Record führt dann allein der Integrator. Im Gespräch bleibt der Befund dort.
+Lies die zugänglichen Originale selbst. Wenn Architektur eingebunden ist, nutze für direkte Bindungen `setups/architektur/tools/belegpfad.py --kurz <Commit> <ID>` aus dem Katalog. Mit Schreibmandat halte die Differenz einmal im Ticket oder Record fest. [Voten und Verweise](../skills/architekturanfrage/SKILL.md) gehören bei parallelen PRs derselben Spec in den eigenen nummerierten Lieferrecord je PR. Nur bei parallelen Teilständen derselben Lieferung schreibt jeder seinen Teilrecord und der Integrator den gemeinsamen Record. Im Gespräch bleibt der Befund dort.
 
 - **Was weicht ab?** Je betroffener ID Stand, Quelle, bisherige und neue Wirkung, Gegenfall. Verweise auf denselben Befund, statt die Akten zu kopieren.
 - **Wer entscheidet?** Eigentümer und Mandat, bei mehreren der gemeinsame Elternbereich. Verknüpfe Originalstimmen oder benenne die Lücke. Die Produktwahl klärt der Lotse mit dem Berechtigten. Bereits versandte Fragen bleiben ohne Doppelversand offen. Nur der abhängige Schritt ruht. Ein Eintrag ersetzt kein Votum.
@@ -65,7 +66,7 @@ Eine Anforderung ändert der Nutzer, ein Architekturvotum sein Aussteller. Die S
 ## Parallele Zweige
 
 
-1. **Wer schreibt wo?** Benenne je gemeinsamem Codebereich genau einen Schreibverantwortlichen. Lass Tickets mit überlappenden Schreibzugriffen nacheinander bearbeiten, auch in getrennten Arbeitskopien. Vor dem Wechsel den Stand sichern und Vorleistungen erneut prüfen. Ohne ausdrückliche parallele Zuweisung unabhängiger Zweige gilt das Layout oben, die Liste endet hier.
+1. **Wer schreibt wo?** Benenne je gemeinsamem Codebereich genau einen Schreibverantwortlichen. Lass Tickets mit überlappenden Schreibzugriffen nacheinander bearbeiten, auch in getrennten Arbeitskopien. Vor dem Wechsel den Stand sichern und Vorleistungen erneut prüfen. Für getrennte Lieferungen mit jeweils eigenem PR gilt die [Lieferkoordination](../../../shared/knowledge/lieferkoordination.md). Nur für parallel zugewiesene Teilstände einer gemeinsamen Lieferung fahre hier fort.
 2. Hat der Auftragslotse vor der Verteilung genau ein Zusammenführungsticket unter `issues/` angelegt, nummeriert, unabhängig startbar, mit eigenem Implementierer als Integrator? Quelltickets und Basis `B` stehen darin als Verweise, nie als Blocker; Fachabhängigkeiten bleiben unverändert. Nein: nicht verteilen.
 3. Schreibt jeder parallele Implementierer nur sein Ticket und seinen Teilrecord? `aenderung.md` schreibt allein der Integrator; er führt zusammen und verantwortet Gesamtlieferung und Rückmeldung. Produktwissen schreibt nur der fachliche Eigentümer.
 4. Ist vor `I` alles integriert, von den betroffenen Eigentümern gepflegt oder angenommen und committet? Grenzkonflikte gehen an den gemeinsamen Elternbereich, Produktentscheide an den Nutzer.

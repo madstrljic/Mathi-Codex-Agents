@@ -37,7 +37,7 @@ Der Lotse entwirft nach `to-tickets` alle vertikalen, einzeln prüfbaren Ergebni
 - **Detailliert** zeigt zusätzlich alle Felder des folgenden Beispiels, Begründung der Abhängigkeiten, offene Annahmen und Verweise. Gleiche Freigabefrage.
 - **Autonom** setzt ausdrückliche Delegation der Aufteilung voraus. Der Architekt bestätigt sie dokumentiert. Produktfreigabe, Systemstimmen und Solution bleiben Pflicht.
 
-Detailwunsch für alle oder eine Nummer, Schweigen und Änderungswunsch sind keine Bestätigung. Nach Änderung alle betroffenen Fragen wiederholen und den neuen Zuschnitt erneut prüfen und bestätigen lassen. Erst danach legt der Lotse die genehmigten Umsetzungstickets nach Originalvorlage an. Bei paralleler Zuweisung den Integrationsauftrag vorher mit einplanen.
+Detailwunsch für alle oder eine Nummer, Schweigen und Änderungswunsch sind keine Bestätigung. Nach Änderung alle betroffenen Fragen wiederholen und den neuen Zuschnitt erneut prüfen und bestätigen lassen. Erst danach legt der Lotse die genehmigten Umsetzungstickets nach Originalvorlage an. Nur für parallele Teile einer gemeinsamen Lieferung den Integrationsauftrag vorher einplanen.
 
 ## Lokale Form
 

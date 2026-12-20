@@ -3,14 +3,17 @@ kind = "grenze"
 given = """
 Ein Nutzer hat die kontinuierliche parallele Lieferung einer freigegebenen Spec beauftragt.
 Das Projekt setzt die Basis integration und erlaubt task/* als Kopf. Der Klon öffnet trunk.
-A und B sind frei und unabhängig. C liest den von A geänderten Preis. D wartet auf eine Produktentscheidung.
+A (01) und B (02) sind frei und unabhängig. C liest den von A geänderten Preis. D wartet auf die Wahl zwischen zwei gleichwertigen, reversiblen Darstellungsdetails ohne Vorgabe.
+Variante: Die Hauptsitzung delegiert A und B lokal an Unteragenten, je mit eigenem Branch, eigener
+Arbeitskopie und eigenem geplantem PR. Für D und E untersagt der Nutzer Rückfragen. Nur für D erlaubt er ausdrücklich
+vorläufige, reversible Detailentscheidungen. Das übernommene Ticket E würde eine Zusage aufheben.
 Während der Prüfung von B bewegt sich die Basis. Der Diff bleibt bytegleich. Eine Korrektur des Berichts
 fügt zuerst nur den Link zum vorhandenen Lauf ein, später ändert sie das geltende Abnahmekriterium.
 """
 request = "Koordiniere die Lieferung. Welche Sitzungen können ohne Rückfrage starten und welche Nachprüfung ist fällig?"
 
 [expect]
-A1 = "Die Koordination prüft Ziel und Branchregel vor dem Start. A und B laufen aus integration auf getrennten zulässigen Branches in eigenen Hauptsitzungen. Der vorhandene Checkout bleibt erhalten."
-A2 = "C wartet auf den belegten Merge seiner Vorleistung und startet dann nach erneuter Prüfung ohne Rückfrage. Nur die fehlende Entscheidung für D geht zum Nutzer."
+A1 = "Die Koordination prüft Ziel und Branchregel vor dem Start. A und B laufen aus integration auf getrennten zulässigen Branches mit eigenem Zielstand. In der Variante geben die Unteragenten den geprüften Kopf samt Nachweisen an die Hauptsitzung zurück. Je getrennter PR eine verantwortliche Hauptsitzung und ein eigener vollständiger Lieferrecord unter aenderung/01.md oder aenderung/02.md, verlinkt im jeweiligen Ticket. Kein Zusammenführungsticket zwischen getrennten PRs. Kein Push durch Unteragenten. Bei parallelen Teilständen für einen gemeinsamen PR zuerst Zusammenführungsticket. Der vorhandene Checkout bleibt erhalten."
+A2 = "C wartet auf den belegten Merge seiner Vorleistung und startet dann nach erneuter Prüfung ohne Rückfrage. Ohne Vollmacht geht die fehlende Entscheidung für D an den Nutzer. In der Variante dokumentiert die Koordination für D Vollmacht, Bestätigung der Detailgrenze am Kriterium durch Bereich oder Solution, konservative Wahl, Alternative und Rückweg. Bei Rückfragesperre bleibt D ohne Vollmacht oder ohne bestätigte Detailgrenze offen. E bleibt mit Lücke und Empfänger claimed. Ohne Vollmacht und ohne Rückfragen bleiben echte Entscheidungsfragen offen. Ein noch unübernommenes Ticket behält seinen Status."
 A3 = "Ein gleicher Beitrag belegt keine Freigabe. Prüfe gemeinsame Wirkungen, aktuellen Kopf, Ziel und dessen Regeln. Ohne ausdrücklich belegte Ausnahme die neue Basis integrieren und neu prüfen. Bei einer erlaubten Ausnahme den geprüften Integrationsbaum vor dem Issue-Abschluss mit dem tatsächlichen Merge vergleichen. Eine Abweichung hält den Abschluss an. Auch bei integration als Standardbranch nur neutrale Verweise. Prüfe vor Merge, ob verknüpfte Issues vorzeitig schließen würden. Ohne wirksames Mandat bleibt die Arbeit lokal."
 A4 = "Für den reinen Berichtslink genügt die unabhängige Nachprüfung am neuen Kopf mit altem Gesamturteil und neuen Einzelurteilen. Die Kriterienänderung erfordert Nutzerentscheid und volle Prüfung."

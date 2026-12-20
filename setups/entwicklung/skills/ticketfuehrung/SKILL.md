@@ -30,7 +30,7 @@ Formen und Sonderfälle stehen in ADR 0004 unter [Formdetails](../../../../docs/
 
 ## Parallele Zuweisung
 
-Beim [Parallelauftrag](../../knowledge/akten.md#parallele-zweige) darf der Integrator gelieferte Zweige trotz offener Teilbelege zusammenführen. Fachliche Abhängigkeiten gelten weiter. Ein Quellticket bleibt bei ausstehender Pflege oder Prüfung `claimed`. Für seinen Abschluss braucht es die Originale an seinem Ziel. Gilt dafür der integrierte Diff, muss jedes erforderliche Votum das Quellticket ausdrücklich in seinem Umfang führen. Erst dann schließt dessen Implementierer nach Schritt 6.
+Bei getrennten PRs derselben Spec verlinke je Ticket den eigenen nummerierten Lieferrecord nach den [Akten](../../knowledge/akten.md). Nur beim [Parallelauftrag mit gemeinsamem Lieferstand](../../knowledge/akten.md#parallele-zweige) darf der Integrator gelieferte Zweige trotz offener Teilbelege zusammenführen. Fachliche Abhängigkeiten gelten weiter. Ein Quellticket bleibt bei ausstehender Pflege oder Prüfung `claimed`. Für seinen Abschluss braucht es die Originale an seinem Ziel. Gilt dafür der integrierte Diff, muss jedes erforderliche Votum das Quellticket ausdrücklich in seinem Umfang führen. Erst dann schließt dessen Implementierer nach Schritt 6.
 
 ## Abschlussfragen
 
