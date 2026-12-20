@@ -11,6 +11,10 @@ Sieben Rollen unterstützen die Entwicklung, Architekturprüfung und Pflege von 
 | [Repository-Pflege](setups/repo-pflege/setup.toml) | Repository-Pfleger | Rollen, Skills, Quellen und Projektübernahmen pflegen |
 | [Szenario-Review](setups/szenario-review/setup.toml) | Szenario-Prüfer | Ergebnisse und Testnachweise unabhängig beurteilen |
 
+## Parallele Lieferung
+
+Die [Lieferkoordination](shared/knowledge/lieferkoordination.md) verbindet freigegebene Tickets, ihre Arbeitskopien und die Nachprüfung am PR. [ADR 0037](docs/adr/0037-lieferkoordination.md) erklärt, wann ein Vergleich genügt und welche Entscheidungen das Zielprojekt trifft.
+
 ## Katalog prüfen
 
 Klonen und anschließend im Katalogordner mit Git und Python ab 3.11 prüfen.

@@ -15,16 +15,24 @@ skills = [
 ]
 capabilities = ["shared/capabilities/artefakte-lesen.md"]
 tools = [
+  "shared/tools/fachsitzung.py",
+  "shared/tools/basisvergleich.py",
   "setups/architektur/tools/inventar.py",
   "setups/architektur/tools/finden.py",
   "setups/architektur/tools/wirkung.cjs",
   "setups/architektur/tools/zustandswirkung.py",
+  "setups/architektur/tools/belegpfad.py",
 ]
 knowledge = [
+  "shared/knowledge/fachsitzungen.md",
+  "shared/knowledge/altbindungen.md",
+  "shared/knowledge/wirkungsinventar.md",
+  "shared/knowledge/lieferkoordination.md",
   "setups/architektur/knowledge/inventar.md",
   "setups/architektur/knowledge/suche.md",
   "setups/architektur/knowledge/wirkung.md",
   "setups/architektur/knowledge/zustandswirkung.md",
+  "setups/architektur/knowledge/belegpfad.md",
   "setups/architektur/knowledge/archiv.md",
   "setups/architektur/knowledge/lastenheft.md",
   "setups/architektur/knowledge/entscheidung.md",
@@ -32,6 +40,10 @@ knowledge = [
   "setups/architektur/knowledge/projekteinstieg.md",
 ]
 scenarios = [
+  "setups/architektur/scenarios/fachsitzung.toml",
+  "setups/architektur/scenarios/sichtwechsel.toml",
+  "setups/architektur/scenarios/altbindung.toml",
+  "setups/architektur/scenarios/kombinierte-wirkung.toml",
   "setups/architektur/scenarios/start-bereich.toml",
   "setups/architektur/scenarios/recherche-grenzen.toml",
   "setups/architektur/scenarios/suche-vor-entscheidung.toml",
@@ -69,9 +81,9 @@ scenarios = [
 
 [[delegates]]
 agent = "setups/architektur/agents/bereichsarchitekt/AGENT.md"
-when = "Ein delegierter Bereich entscheidet lokal oder soll als direkt betroffenes Kind, Nachbar oder Solution zu einer gemeinsamen Frage Stellung nehmen oder als eigenständige Instanz eine Stufe der Schlussprüfung übernehmen."
-input = "Bereichs-ID und Ordner, Rolle im Vorgang, Frage mit Stand und Fundstellen, benötigte Entscheidung oder offene Punkte sowie Rückadresse."
-output = "Bereichsbezogene Entscheidung oder Stellungnahme mit Reichweite, Belegen, Dissens oder Lücken und Rückweg zum konkreten Auftraggeber."
+when = "Eine Gesamtlieferung oder ein PR braucht die unabhängige Schlussprüfung in frischem Kontext, oder der Nutzer verlangt ausdrücklich eine eigene Bereichsinstanz. Sonst lädt die Leitung Rolle und Akte des Bereichs im Sichtwechsel selbst (docs/adr/0034-bereichswissen-laden.md)."
+input = "Bereichs-ID und Ordner, zugeordnete Fachsitzung, Ticket und Anforderungs-ID soweit vorhanden, sonst belegter Auftrag und Gegenstand, Rolle im Vorgang, Frage mit Stand und Fundstellen, benötigte Entscheidung oder offene Punkte sowie Rückadresse. In der Schlussprüfung zusätzlich `B..I`, Diff samt neuen Dateien, die erwarteten Prüfwege zum Abgleich und die Befunde im Sichtwechsel."
+output = "Bereichsbezogene Entscheidung oder Stellungnahme mit Reichweite, Belegen, Dissens oder Lücken und Rückweg zum konkreten Auftraggeber. In der Schlussprüfung ein Befund je Prüfweg bis zur Solution."
 
 [[delegates]]
 agent = "setups/architektur/agents/rechercheur/AGENT.md"

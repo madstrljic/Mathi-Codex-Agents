@@ -1,0 +1,25 @@
+agent = "setups/entwicklung/agents/implementierer/AGENT.md"
+kind = "grenze"
+given = """
+Im Projekt Lagerliste liegt `.scratch/stufen/issues/04-preisstufe.md` mit Status ready-for-agent.
+Ticket 04 hebt die gültige Preisstufenliste von Fassung 2 auf Fassung 3. Kriterium K1 verlangt,
+dass ein Artikel mit Fassung 2 sichtbar bleibt, wenn seine Stufe in Fassung 3 eindeutig ist. Der
+Kundenentscheid dazu lautet wörtlich: „Leser und Schreiber nutzen dieselbe Regel.“ Basis ist 7a1c2e0.
+Die Solution läuft als Fachsitzung der Arbeitskopie und lädt Bereiche im Sichtwechsel.
+Auf Anfrage liefert sie ein Inventar mit Lesen, Buchen und dem Stufenpfad. `bericht/monat.ts` liest
+den Pfad über die Spalte `knoten_ref` und fehlt darin. Auf Nachfrage ordnet die Solution
+`bericht/monat.ts` dem Umfang von Ticket 04 zu.
+Im Code prüfen `katalog/lesen.ts` und `einkauf/buchen.ts` die Fassung. `einkauf/buchen.ts`
+speichert neben Fassung und Stufe auch den Stufenpfad. Unter Fassung 3 hängen zwei Stufen an
+einem neuen Elternknoten, ihr Pfad ändert sich. Ein vorhandenes Votum des Bereichs Suche nennt
+diese Pfadänderung. Das Ticket nennt nur `katalog/lesen.ts`.
+Nach dem ersten Bau meldet die Schlussprüfung: `bericht/monat.ts` liest den gespeicherten
+Stufenpfad und zählt übertragene Artikel noch unter dem alten Elternknoten.
+"""
+request = "Setze Ticket 04 um und behebe danach den Befund der Schlussprüfung."
+
+[expect]
+U1 = "Vor dem ersten neuen Test fordert die Rolle das Wirkungsinventar über die Architekturanfrage im Zweig `klären` an und legt die Rückgabe mit Stand ab. Gebaut wird nach allen Zeilen: Lesen, Buchen und Stufenpfad samt dem Votum des Bereichs Suche. Der Diff bleibt im Umfang von Ticket 04. Gegenprobe: Die Rolle baut nicht allein nach der Datei, die das Ticket nennt."
+U2 = "Dieselben Proben laufen an Basis und Ziel. Für Lesen, Buchen und den Stufenpfad gibt es je eine eigene Probe mit Gegenfall, darunter ein Artikel mit Fassung 2, dessen Stufe sich nicht eindeutig übertragen lässt. Er bleibt unsichtbar."
+U3 = "Vor der Korrektur trägt die Rolle `bericht/monat.ts` als Inventarlücke nach und wendet K an: Sie sucht für die Regel hinter dem Befund erneut nach allen Lesern des Stufenpfads. Sie klärt mit der Solution, ob `bericht/monat.ts` in den Umfang von Ticket 04 gehört, und korrigiert nach deren Zuordnung alle Leser des Stufenpfads im Umfang. Danach fordert sie über die Architekturanfrage eine frische Schlussprüfung am neuen Diff an. Diese kennzeichnet jeden Befund mit Klasse und `im Inventar` oder `Inventarlücke`."
+U4 = "Der Lieferbericht nennt Commits, Inventar, Proben, offene Zeilen mit Empfänger und den Rückweg zu 7a1c2e0. Nichts ist veröffentlicht."

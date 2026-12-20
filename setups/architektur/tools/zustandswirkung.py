@@ -72,6 +72,9 @@ class View:
         self.sources = defaultdict(list)
         self.links = set()
         self.bindings = {}
+        self.recheck = {}
+        self.probes = {}
+        self.reached = set()
         self.index = self.read(INDEX, ("parents", "requirements", "files", "symbols"))
         self.parents = self.index["parents"]
         self.reqs = self.index["requirements"]
@@ -199,17 +202,45 @@ class View:
                 self.edges["ids", rid].append(("ref", "files", ref))
         self.check_cycle("requires", deps)
 
+    def role_purposes(self, key, texts, members):
+        if not isinstance(texts, dict):
+            self.gap(f"{key} erwartet ID und Zweck")
+            return dict.fromkeys(members)
+        for rid in texts.keys() - members:
+            self.gap(f"{key} {rid} ohne Zuordnung")
+        result = {}
+        for rid in sorted(members):
+            text = texts.get(rid)
+            if not name(text):
+                self.gap(f"{key} {rid} Zweck fehlt oder ungültig")
+                text = None
+            result[rid] = text
+        return result
+
     def states(self):
         for state, row in self.objects.items():
-            if not name(state) or not isinstance(row, dict) or set(row) != {"owner", *ROLES}:
+            if not name(state) or not isinstance(row, dict) or row.keys() - {"purposes"} != {"owner", *ROLES}:
                 self.gap(f"{STATES} ungültiger Zustand {state}")
                 continue
             self.owner("states", state, row)
+            purposes = row.get("purposes")
+            if "purposes" in row and not isinstance(purposes, dict):
+                self.gap(f"{state} purposes muss ein Objekt sein")
+                purposes = None
+            if purposes and purposes.keys() - set(ROLES):
+                self.gap(f"{state} purposes enthält unbekannte Rollen")
+            self.probes[state] = {}
             for role in ROLES:
                 # Die Reihenfolge von Beteiligten ändert die Bedeutung einer Rolle nicht.
                 if names(row[role]):
                     row[role] = sorted(set(row[role]))
-                for rid in self.members(f"{state} {role}", row[role], role == "writers"):
+                members = self.members(f"{state} {role}", row[role], role == "writers")
+                if purposes is None:
+                    self.probes[state][role] = dict.fromkeys(members)
+                else:
+                    texts = purposes.setdefault(role, {})  # Leere Rollen sind optional.
+                    self.probes[state][role] = self.role_purposes(f"{state} purposes {role}", texts, members)
+                for rid in members:
                     self.edges["states", state].append((role, "impact", rid))
                     if role != "readers":
                         self.edges["impact", rid].append(("writes" if role == "writers" else "guards",
@@ -251,6 +282,10 @@ class View:
             self.gap(f"{key} Fingerabdruck ohne Zuordnung")
 
     def seeds(self, other, changed, queries):
+        for path, ids in self.recheck.items():
+            for rid in ids:
+                # Prüfauftrag, keine nachträglich erfundene Bindung im alten Baum.
+                yield path, "recheck", "impact", rid
         for path in changed:
             if path not in self.tree or path in (INDEX, STATES):
                 continue
@@ -308,8 +343,27 @@ class View:
                 pending.append((target, None, "owners", target))
             else:
                 result[group].add(target)
+                if group == "states":
+                    self.reached.add(target)
             for edge in self.edges.get((group, target), ()):
                 pending.append((target, *edge))
+
+
+def probe_report(b, i):
+    """Je Objekt und Stand gruppieren, damit die Zahl der Einträge nicht quadratisch wächst."""
+    probes, changes = [], []
+    for state in sorted(b.reached | i.reached):
+        if not any(state in v.probes and "purposes" in v.objects[state] for v in (b, i)):
+            continue  # Ohne Zweckangaben bleibt der bisherige Lieferbericht identisch.
+        for view in (b, i):
+            if state in view.reached and state in view.probes:
+                probes.append(dict(side=view.side, state=state, **view.probes[state]))
+        for role in ROLES:
+            old, new = (v.probes.get(state, {}).get(role, {}) for v in (b, i))
+            for rid in sorted(old.keys() | new.keys()):
+                if old.get(rid) != new.get(rid):
+                    changes.append(dict(state=state, role=role, id=rid, B=old.get(rid), I=new.get(rid)))
+    return {"probes": probes, "purpose_changes": changes} if probes else {}
 
 
 def transfers(view, other):
@@ -347,7 +401,127 @@ def losses(b, i):
                         i.review(f"{state} {role} {rid} entfernt, Zustimmung prüfen")
 
 
-def analyse(B, I, before, after, changed, queries=()):
+def text_blob(content):
+    if not isinstance(content, bytes) or b"\0" in content:
+        return ""
+    try:
+        return content.decode("utf-8-sig").strip()
+    except UnicodeError:
+        return ""
+
+
+def histories(base, view):
+    """Einzelne Herkunftszeilen in gebundenen Architekturakten am Ziel."""
+    rows = defaultdict(list)
+    for path, ids in view.index["files"].items():
+        if not (path.startswith("architektur/") and path.endswith(".md") and names(ids)):
+            continue
+        text = text_blob(view.tree.get(path))
+        if not any(base.startswith(h) for h in re.findall(r"\b[0-9a-f]{8,64}\b", text)):
+            continue
+        for line in text.splitlines():
+            cells = [s.strip() for s in line.strip().split("|")]
+            if len(cells) != 5 or cells[0] or cells[-1]:
+                continue
+            _, old, origin, labels, _ = cells
+            listed = [s.strip() for s in labels.split(",")]
+            ok = (origin.casefold() not in ("", "-", "?", "offen", "unbekannt", "fehlt", "tbd")
+                  and len(listed) == len(set(listed)) and set(listed) <= set(ids))
+            rows[old].append((path, set(listed) if ok else set()))
+    return rows
+
+
+def absence_check(tree, folders):
+    # Auch ein Verzeichnis, eine andere Schreibweise oder ein Link im Vorfahren
+    # ist keine nachgewiesene Abwesenheit. tree enthält alle Git-Pfade.
+    leaves = {p.casefold() for p in tree}
+    directories = ({p.casefold() for p in folders} if folders is not None else
+                   {p[:m.start()] for p in leaves for m in re.finditer("/", p)})
+
+    def absent(path):
+        path = path.casefold()
+        return path not in directories and path not in leaves and all(
+            path[:m.start()] not in leaves for m in re.finditer("/", path))
+    return absent
+
+
+def repair_candidates(base, b, i, changed, trees):
+    """Nur den Prüfauftrag bilden. Originale je Eigentümer prüft die Lieferseite."""
+    if not all(INDEX in v.tree and STATES in v.tree for v in (b, i)):
+        return {}
+    old, new = (v.index["files"] for v in (b, i))
+    missing = old.keys() - b.tree.keys()
+    documents = {p for p in changed if p not in b.sources and p in new
+                 and p.rsplit("/", 1)[-1] in ("README.md", "AGENTS.md", "CLAUDE.md")
+                 and not p.startswith(".scratch/")}
+    if not missing and not documents:
+        return {}
+    absent_b, absent_i = (absence_check(*tree) for tree in trees)
+    history = histories(base, i)
+    routes = defaultdict(list)
+    for path, ids in new.items():
+        if (names(ids) and valid_path(path) and text_blob(i.tree.get(path))
+                and not path.startswith(("architektur/", ".scratch/"))
+                and not path.lower().endswith((".md", ".markdown", ".rst"))):
+            for rid in set(ids):
+                if not any(kind == "reference" and ref == rid for kind, ref in i.sources[path]):
+                    routes[rid].append(path)
+    repairs, active = {}, {}
+    for path in sorted(missing | documents):
+        if (not valid_path(path) or any(
+                re.fullmatch(r"(?i)(?:aux|con|nul|prn|com[1-9]|lpt[1-9])(?:\..*)?", part)
+                for part in path.split("/")) or not all(names(row) and len(row) == len(set(row))
+                                                        for row in (old.get(path, []), new.get(path, [])))):
+            continue
+        previous, current = set(old.get(path, [])), set(new.get(path, []))
+        ids = previous | current
+        before, after = b.tree.get(path), i.tree.get(path)
+        archive = None
+        if path in documents:
+            if not (current and text_blob(before) and text_blob(after) and before != after):
+                continue
+            kind = "document"
+            message = f"B {path} ohne Zuordnung"
+        else:
+            if (not previous or not absent_b(path) or len(history[path]) != 1
+                    or history[path][0][1] != previous or "fingerprints" in b.index):
+                continue
+            archive = history[path][0][0]
+            if path not in new and absent_i(path):
+                kind = "absent"
+            elif current and path in changed and text_blob(after):
+                kind = "added"
+            else:
+                continue
+            message = f"B {path} Datei fehlt oder ist keine zulässige Bindung"
+        owners = {}
+        for rid in ids:
+            row = i.reqs.get(rid)
+            owner = row.get("owner") if isinstance(row, dict) else None
+            if not (name(owner) and owner in b.parents and owner in i.parents and routes[rid]):
+                break
+            if rid in previous or rid in b.reqs:
+                prior = b.reqs.get(rid)
+                if not isinstance(prior, dict) or prior.get("owner") != owner:
+                    break
+            owners[rid] = owner
+        if owners.keys() != ids:
+            continue
+        checks = {message: sorted(ids)}
+        for rid in previous - current:
+            checks[f"I {path} Bindung an {rid} entfernt, Zustimmung prüfen"] = [rid]
+        repairs[path] = dict(kind=kind, owners=owners, history=archive, gaps=checks,
+                             previous=sorted(previous), current=sorted(current),
+                             B=sha256(before).hexdigest() if before else None,
+                             I=sha256(after).hexdigest() if after else None)
+        for rid in ids:
+            active[rid] = sorted(routes[rid])
+        for view in (b, i):
+            view.recheck[path] = ids & view.reqs.keys()
+    return dict(repairs=repairs, routes=active) if repairs else {}
+
+
+def analyse(B, I, before, after, changed, queries=(), *, trees=None):
     """Analyse zweier Pfad→Bytes-Abbildungen mit vollständiger Git-Diffpfadliste."""
     result = {key: set() for key in ("ids", "states", "owners", "files")}
     effects, gaps, reviewable = set(), set(), set()
@@ -355,11 +529,19 @@ def analyse(B, I, before, after, changed, queries=()):
     for path in set(changed) - before.keys() - after.keys():
         gaps.add(f"B/I {path} kein regulärer Git-Blob")
     losses(b, i)
+    extra = repair_candidates(B, b, i, changed, trees or ((before, None), (after, None))) if B != I else {}
     b.walk(i, changed, queries, result, effects)
     i.walk(b, changed, queries, result, effects)
+    for repair in extra.get("repairs", {}).values():
+        for gap in repair["gaps"]:
+            if gap.startswith("B ") and gap in gaps:
+                gaps.remove(gap)
+                reviewable.add(gap)
     return {"B": B, "I": I, "changed": sorted(set(changed)),
             "gaps": sorted(gaps | reviewable), "reviewable": sorted(reviewable - gaps),
             **{k: sorted(v) for k, v in result.items()},
+            **extra,
+            **probe_report(b, i),
             "effects": [dict(zip(("side", "kind", "from", "to"), e)) for e in sorted(effects)]}
 
 
@@ -379,14 +561,22 @@ def git(*args, data=b""):
 
 
 def entries(commit, length):
+    """Dateikarte für belegpfad.py und den gebündelten Ticketabruf."""
+    return tree_entries(commit, length)[0]
+
+
+def tree_entries(commit, length):
     if len(commit) != length or not re.fullmatch("[0-9a-f]+", commit) or git("cat-file", "-t", commit) != b"commit\n":
         raise ValueError("Vollständige lokale Commit-ID benötigt")
-    result = {}
-    for row in git("ls-tree", "-rz", "--full-tree", commit).split(b"\0"):
+    result, folders = {}, set()
+    for row in git("ls-tree", "-rtz", "--full-tree", commit).split(b"\0"):
         if row:
             meta, path = row.split(b"\t", 1)
-            result[path.decode("utf-8")] = meta
-    return result
+            if meta.startswith(b"040000 tree "):
+                folders.add(path.decode("utf-8"))  # Auch leere Teilbäume belegen den Ort.
+            else:
+                result[path.decode("utf-8")] = meta
+    return result, folders
 
 
 def blobs(tree, paths):
@@ -447,9 +637,9 @@ def main(args):
             raise ValueError("Aus der Git-Wurzel aufrufen")
         length = {b"sha1": 40, b"sha256": 64}.get(fmt)
         B, I, *queries = args
-        base = entries(B, length)
+        base, base_dirs = tree_entries(B, length)
         error["B"] = B
-        head = base if B == I else entries(I, length)
+        head, head_dirs = (base, base_dirs) if B == I else tree_entries(I, length)
         error["I"] = I
         changed = sorted(p for p in base.keys() | head.keys() if base.get(p) != head.get(p))
         error["changed"] = changed
@@ -460,7 +650,8 @@ def main(args):
             after[path] = None
         for path in (after.keys() & base.keys()) - before.keys():
             before[path] = None
-        return analyse(B, I, before, after, changed, queries)
+        return analyse(B, I, before, after, changed, queries,
+                       trees=((base, base_dirs), (head, head_dirs)))
     except (ValueError, OSError, subprocess.SubprocessError, RecursionError) as exc:
         error["gaps"].append(str(exc))
         return error

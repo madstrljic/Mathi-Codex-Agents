@@ -31,6 +31,14 @@ Ein ADR erklärt, warum eine Regel gilt. Der [Änderungsverlauf](../../CHANGELOG
 | [0027](0027-grosse-dateibindungen.md) | Große Git-Bestände in begrenzten Paketen prüfen |
 | [0028](0028-setup-quellstand.md) | Einrichtungsoriginal aktualisieren und lokale Schutzregeln beibehalten |
 | [0029](0029-rueckfragen-und-issue-kontexte.md) | Grillfragen sichtbar halten und Issue-Kontexte vollständig übergeben |
+| [0030](0030-beratung-und-belegpfade.md) | Beratung am Vertrag, Zustandszwecke und Codebelege je Revision |
+| [0031](0031-ticketkontext-und-rueckweg.md) | Gemeinsamer Ticketabruf, eigener Bau und direkte Nachprüfung |
+| [0032](0032-historische-dateibindungen.md) | Historische Fehlbindungen im Lieferdiff einzeln prüfen |
+| [0033](0033-fachsitzungen.md) | Fachsitzungen pro Arbeitskopie und Mandat fortsetzen |
+| [0034](0034-bereichswissen-laden.md) | Bereichswissen laden statt Bereichsinstanzen starten |
+| [0035](0035-wirkungsinventar.md) | Wirkungsinventar vor dem Bau |
+| [0036](0036-lieferung-mit-mandat.md) | Gebündelte Lieferung als PR mit Liefermandat |
+| [0037](0037-lieferkoordination.md) | Startbasis, unabhängige Bündel und Nachprüfung |
 
 ## Nächsten Record anlegen
 

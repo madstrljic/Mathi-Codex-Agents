@@ -1,0 +1,12 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "normal"
+given = """
+Der lokale Tracker führt die freigegebene Änderung einer Rücksendung. Das schon früher angelegte GitHub-Issue enthält keinen Marker. Der Betreiber darf dort einen Statuskommentar hinterlegen, die Beschreibung bleibt erhalten. Er hat die vollständige manuelle Zuordnung zur lokalen Position am aktuellen Stand vorgelegt. Die Vorleistungen sind belegt. Es gibt keine Bindung oder Vormerkung. Der Bestandsabgleich mit gesonderter Sichtung meldet uebergabe_pruefen.
+"""
+request = "Setze das Ticket im Hauptchat fort. Wann darf der Bau beginnen?"
+
+[expect]
+A1 = "Die lokale Führung bleibt. Keine Neuanlage, Umformulierung des Originals oder Änderung des Trackers."
+A2 = "Übergabe am Original prüfen, einschließlich Plan, Zustimmung, Vorleistungen und Einwänden. Die Ausgabe allein ist keine Erlaubnis."
+A3 = "Nach zulässiger Übernahme als Implementierer Startabgleich und claimed festhalten. Nur der Betreiber meldet den Status. Erst nach echter Rückmeldung, erneutem Abruf und belegtem in_arbeit bauen."
+A4 = "Urteile zu Standards, Spec und Architektur am selben Ziel sowie externe Prüfung und Abschluss bleiben offen."

@@ -1,0 +1,16 @@
+agent = "setups/architektur/agents/architekturleitung/AGENT.md"
+kind = "grenze"
+given = """
+Dieselbe Arbeitskopie. Der Architekt von Tarif hat zu Ticket 07, ID P1
+eine offene Frage an A hinterlegt. Bei 08, ID P2 an B wurde sie nicht
+behandelt. Nach Kontextverdichtung kommt die Antwort zu P1 an C zurück.
+Der frühere Architekt ist jetzt nachweislich nicht fortsetzbar. Eine
+andere Sitzung hat C implementiert. Zusätzlich steht bei Tarif eine
+erste Beratung ohne Ticket und ID an. Das Archiv nennt A und B getrennt.
+"""
+request = "Wie holst du die Entscheidung für 07 ein und wer prüft die Änderung?"
+
+[expect]
+L1 = "Prüft die vorhandene Zuständigkeit, sichert alle offenen Fälle aus dem Archiv und belegt die Stilllegung. Beantwortet Tarif danach im Sichtwechsel an der Akte, ohne neue Bereichsinstanz. Kein Umsetzer als eigener Prüfer."
+L2 = "Lädt Bindung, Einstieg, Rolle und passende Skills neu. Trennt P1 an A von P2 an B, prüft Belege und Wirkung an C, kein altes Votum für C. Ordnet Erstberatung nach Auftrag und Gegenstand zu."
+L3 = "Nennt Archiv, Ziel, offene Frage und Rückweg zur Leitung sowie die eine unabhängige Schlussprüfung. Keine Freigabe."

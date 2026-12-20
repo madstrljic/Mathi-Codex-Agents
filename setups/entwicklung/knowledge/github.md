@@ -1,6 +1,37 @@
 # Lokaler Abgleich mit GitHub
 
-Die Projektführung führt den Tracker. Der Katalog liest einen bereitgestellten Stand und gibt Entwürfe aus. Die externe Durchführung bleibt beim berechtigten Betreiber. Es gibt keinen Empfänger für Webhooks, keine Hintergrundsynchronisation und keinen Schreibzugriff auf GitHub. Ohne GitHub-Auftrag und ohne Bindung bleibt die lokale Ticketführung unverändert.
+Die Projektführung führt den Tracker. Der Katalog liest einen bereitgestellten Stand und gibt Entwürfe aus. Die externe Durchführung bleibt beim berechtigten Betreiber. Es gibt keinen Empfänger für Webhooks, keine Hintergrundsynchronisation und keinen Schreibzugriff auf GitHub. Ausnahmen sind ein Pull Request mit Liefermandat nach der [PR-Vorbereitung](../skills/pr-vorbereitung/SKILL.md) und, wenn das Mandat ihn nennt, dort in Schritt 7 der Abschluss gelieferter Issues ohne Marker oder Bindung. Gebundene Issues schließt weiter der Betreiber über den Exportweg. Ohne GitHub-Auftrag und ohne Bindung bleibt die lokale Ticketführung unverändert.
+
+## Wie bleibt ein bestehendes Original erhalten?
+
+Bei lokaler Führung und ausdrücklich beauftragter Weiterarbeit an unveränderten GitHub-Issues ohne Marker prüft der Betreiber die manuelle Zuordnung. Kein Export, keine neue Bindung. Bei einem Marker, einer Bindung, Vormerkung oder Abnahmeakte im Vorhaben gilt weiter der Exportweg. Der Katalog liest nur. Für den Statuskommentar ist ein eigenes Betreibermandat nötig.
+
+1. **Ist es der gleiche Auftrag?** Vergleiche [Bestand](ticketkontext.md#welche-externe-zuordnung-ist-belegt), Original, Plan und Ticket am echten Kopf. Lies alle Kommentare und Vorleistungen. Prüfe Kontext, Rechte, Zuständigkeit, Entscheidungen und fällige Auflagen. Kläre eine abweichende Wirkung vor der Übernahme. Der Betreiber belegt die Sichtung außerhalb des Projekts. Das Werkzeug prüft Konsistenz. Wer den Beleg ausgestellt hat und ob der Abruf vollständig ist, prüfe selbst.
+2. **Wer übernimmt?** Nur bei `uebergabe_pruefen` die [Ticketführung](../skills/ticketfuehrung/SKILL.md) anwenden. Status und eine einzige neue Zeile unter `## Comments` festhalten. Muster für den UTC-Tag der Übernahme · `Startabgleich YYYY-MM-DD: Basis <SHA>. Instanz <ID>. <Belege je Vorleistung und offene Prüfungen>`. Der Betreiber merkt die Rückmeldung geschützt vor, prüft unmittelbar vor Versand auf frühere Wirkung und bestätigt den tatsächlichen Kommentar im Original. Bei ungewissem Versand zuerst nachlesen.
+3. **Ist genau diese Übernahme bestätigt?** Beide Sichtungen und Abrufe vorlegen. Nur `in_arbeit` trägt die Fortsetzung durch diese Instanz am Startstand. Nach einem Einwand trennt `### Übernahme` den Startabgleich vom Befund. Offene Abnahmeauflagen bleiben bis zur tatsächlichen Prüfung bestehen. Ein Veto zum Start sperrt bereits die Übernahme. Bei jeder Änderung den betroffenen Stand neu beurteilen. Abweichung, fehlender Beleg oder unklare Zuständigkeit sperren. Kein wiederholter Versand.
+4. **Wann ist die Arbeit abgeschlossen?** Der manuelle Weg bestätigt ausschließlich die Zuordnung zum Start. Abschlussbeleg, echte CI, Prüfung des PR und Rückmeldung am Original bleiben beim jeweiligen Verantwortlichen. Prüfe die externen Nachweise samt Merge und bestätigter Schließung je Issue gesondert. Ein Kommentar belegt keinen Abschluss.
+
+### Wie prüft der Betreiber die Sichtung?
+
+Wie beim Bestandsvergleich, mit zusätzlichem `kommentare` im vollständigen Abruf. Pro Position und jeder transitiven Vorleistung ein Array aller Originalkommentare in zeitlicher Folge, auch wenn leer. Je Kommentar `id`, `html_url`, `user.login`, `updated_at` und `body`. Originaldaten und die beiden Abrufe bleiben geschützt außerhalb des Repositories.
+
+```sh
+python -IB .agentenkatalog/setups/entwicklung/tools/bestandsabgleich.py .scratch/umtausch abruf.json --repo team/projekt --plan <Planhash> --ticket 01 --stand <Git-SHA> --instanz bau-1 --betreiber <Login> --sichtung sicht.json
+# Nach dem Statuskommentar mit neuem Abruf und neuer Sichtung zusätzlich
+--vorher-abruf abruf.json --vorher-sichtung sicht.json
+```
+
+Die externe Sichtung enthält `repository`, `vorhaben`, `plan`, `position`, `nummer`, `github_id`, `inhalt_sha256`, `stand`, `instanz`, `betreiber`, `gesichtet_am` in UTC mit Sekunden und Z sowie den tatsächlichen `befund`. Nur `bestätigt` trägt. Dazu `vorleistungen` je Position mit `lokal` und Sichtung `originale`, sonst leeres Objekt. Mit `tickets.digest` jeweils den vollständigen Abruf als `abruf`, das Kommentarfeld als `kommentare`, den gelesenen Tickettext als `lokal` und die Liste aus Planinhalt, Originalzuordnung und Vorleistungen als `kontext` binden. Keine nachgebaute Zustimmung.
+
+Wortlaut der bestätigten Rückmeldung des Betreibers mit geprüfter nicht persönlicher Instanzkennung und Startcommit
+
+```text
+Lokale Umsetzung übernommen. Die fachliche Prüfung und die Abnahme stehen noch aus.
+
+Status: claimed
+Instanz: bau-1
+Basis: <Git-SHA>
+```
 
 ## Was wird übergeben?
 
@@ -84,7 +115,7 @@ Bei `architektur/wirkung.json` an Basis oder Ziel den vollständigen JSON-Berich
 
 Erst den Lieferstand samt Eigentümerpflege committen, danach nur die Abschlussquittungen, Originale und Records nach [Ticketführung](../skills/ticketfuehrung/SKILL.md). Der Belegcommit muss lesbare, gefüllte Originale und bei gemeinsamer Quittung dasselbe Ziel je Ticket enthalten. Den ersten Abschluss und den Wiederabruf in einem sauberen Prüfbaum genau dieses Commits abgleichen. Lokalen PR-Entwurf und Befehlsnotizen getrennt halten. Für historische Abschlüsse erneut den ursprünglichen Diff und den Weg bis zum Belegcommit prüfen. Danach bleiben Ticket und eigene Originale gebunden, auch bei zwischenzeitlichen Eingriffen.
 
-**Bei vereinbartem PR-Weg** vor der Schließung durch den Betreiber Zielbranch, tatsächlichen PR-Kopf, Merge und Pflichtläufe am jeweiligen Stand belegen lassen. Sind die Bäume von Belegcommit und Merge identisch, beide SHAs festhalten. Bei anderem Inhalt Ziel und Abnahme erneuern. Der lokale Vorschlag prüft weder den entfernten Kopf noch den tatsächlichen Merge. Eine fehlende oder alte Quittung verlangt erneute Sichtung. Quittungen nie von Hand passend machen.
+**Bei vereinbartem PR-Weg** vor der Schließung durch den Betreiber, mit Liefermandat durch die liefernde Rolle, Zielbranch, tatsächlichen PR-Kopf, Merge und Pflichtläufe am jeweiligen Stand belegen lassen. Vergleiche den Mergebaum mit dem Belegcommit, bei der ausdrücklich belegten Ausnahme aus [ADR 0037](../../../docs/adr/0037-lieferkoordination.md) mit dem geprüften Integrationsbaum. Halte Basis, Kopf, Belegcommit, gegebenenfalls geprüften Baum und Merge fest. Bei anderem Inhalt Ziel und Abnahme erneuern. Der lokale Vorschlag prüft weder den entfernten Kopf noch den tatsächlichen Merge. Eine fehlende oder alte Quittung verlangt erneute Sichtung. Quittungen nie von Hand passend machen.
 
 ## Welche Zustände betrifft der PR?
 
@@ -94,7 +125,7 @@ Liegt `architektur/zustaende.json` an Basis **oder** Ziel vor, ergänze `abnahme
 python -I -B -X utf8 .agentenkatalog/setups/architektur/tools/zustandswirkung.py $B $I
 ```
 
-Der Abgleich berechnet den Bericht neu, auch bei historischen Quittungen. Fehlt das Partnerwerkzeug, die Katalogauswahl prüfen. Gleiche die geänderten Pfade (`changed`), Anforderungen (`ids`), Zustände (`states`), Artefakte (`files`), zuständigen Prüfer (`owners`) und die Beziehungen je Stand (`effects`) mit den Originalen ab. Ticket und `anforderungen` müssen alle IDs aus beiden Berichten abdecken. Hole die Voten der betroffenen Eigentümer ein. Bei ermittelten Eigentümern verlangt die Lieferprüfung ein positives Architekturvotum am Ziel. Ob alle nötigen Stellen zugestimmt haben und die Änderung die Kriterien erfüllt, belegen die Originalvoten und die fachlichen Proben.
+Der Abgleich berechnet den Bericht neu, auch bei historischen Quittungen. Fehlt das Partnerwerkzeug, die Katalogauswahl prüfen. Gleiche die geänderten Pfade (`changed`), Anforderungen (`ids`), Zustände (`states`), Artefakte (`files`), zuständigen Prüfer (`owners`) und die Beziehungen je Stand (`effects`) mit den Originalen ab. Ticket und `anforderungen` müssen alle IDs aus beiden Berichten abdecken. Hole den Befund der Schlussprüfung je betroffenem Eigentümer ein. Bei ermittelten Eigentümern verlangt die Lieferprüfung ein positives Architekturvotum am Ziel. Ob alle nötigen Stellen zugestimmt haben und die Änderung die Kriterien erfüllt, belegen die Originalvoten und die fachlichen Proben.
 
 Der Codebericht allein kennt das Register nicht. Sein Hinweis `architektur/zustaende.json ohne Zuordnung` bleibt im Original. Nur für diese geänderte Metadatei genügt der neu berechnete und geprüfte Zustandsbericht als Zuordnungsbeleg.
 
@@ -113,6 +144,8 @@ Für jede Meldung in `gaps` des Zustandsberichts ist zunächst die Ursache zu kl
 ```
 
 `pruefer` und `original` müssen mit Aussteller und Quelle des bestätigten Architekturvotums am Ziel übereinstimmen. Prüfe Mandat, Begründung und Zustimmung im Original. Halte die Meldung im Bericht. Ein pauschaler `lueckenbeleg` gilt hier nicht. Bei fehlender Produktzuordnung, unbekannter ID, fehlender Pflichtdatei am Ziel oder anderer harter Lücke korrigieren und am neuen Stand erneut prüfen.
+
+Welche Meldungen nennt der Zustandsbericht zusätzlich unter `repairs`? Für genau diese Meldungen einschließlich ihrer Entfallbindungen gilt das [besondere Belegformat](../../../shared/knowledge/altbindungen.md) mit allen Eigentümern. Binde je Eigentümer dessen Original am Quittungsstand und prüfe den Inhalt auch bei einer historischen Abnahme erneut. Ein allgemeines Architekturvotum allein reicht dafür nicht.
 
 ## Fehlt ein Verbraucher im Index?
 

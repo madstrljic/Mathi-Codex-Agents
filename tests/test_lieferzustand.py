@@ -1,5 +1,7 @@
 """Lokale Lieferprüfung mit echten Git-Ständen und Zustands-CLI, ohne Produktcode."""
 
+from copy import deepcopy
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -72,11 +74,23 @@ class LieferzustandTest(unittest.TestCase):
                 shutil.copyfile(path, copy)
             for path in ("zustandswirkung.py", "setups/architektur/tools/zustandswirkung.py", "json.py"):
                 self.write(path, "from pathlib import Path\nPath('ausgefuehrt').touch()\n")
+        if mode == "historisch":
+            files["alt.py"] = ["PREIS", "SUMME"]
+            files["neu.py"] = ["PREIS"]
+            self.write("README.md", "Start alt")
         self.write(INDEX, index)
         if mode != "erst":
             self.write(STATES, states)
         self.base = self.commit()
         self.write("preis.txt", "neu")
+        if mode == "historisch":
+            archive = "architektur/alt.md"
+            files[archive] = files.pop("alt.py")
+            files["README.md"] = ["SUMME", "PREIS"]
+            self.write(archive, f"{self.base}\n| alt.py | Bestand | PREIS, SUMME |\n| neu.py | lokal | PREIS |")
+            self.write("README.md", "Start neu")
+            self.write("neu.py", "print(3)")
+            self.write(INDEX, index)
         if mode == "leser":
             states["objects"]["Angebot"]["readers"].append("SICHT")
         if mode == "entfall":
@@ -117,6 +131,118 @@ class LieferzustandTest(unittest.TestCase):
 
     def check(self, **changes):
         return lieferstand.pruefen(self.feature, "01", self.ticket, self.gate | changes)
+
+    def repairs(self):
+        self.delivery("historisch")
+        self.assertEqual(len(self.report["gaps"]), 5)
+        self.assertEqual(self.report["gaps"], self.report["reviewable"])
+        self.assertEqual({r["kind"] for r in self.report["repairs"].values()}, {"absent", "added", "document"})
+        self.assertTrue(self.check(zustandsbelege=self.notes, lueckenbeleg="Global anerkannt"))
+        self.gate["zustandsbelege"] = {}
+        self.gate["lueckenbeleg"] = "Prüfung der Aufrufer im Labor"
+        for data in (self.gate["wirkung"]["B"], self.gate["wirkung"]["I"]):
+            data["requirements"] = {"PREIS": {"owner": "katalog"}, "SUMME": {"owner": "kasse"}}
+        self.gate["wirkung"]["B"].update(files={"README.md": [], "alt.py": ["SUMME", "PREIS"]},
+                                          gaps=["alt.py Datei fehlt", "neu.py Datei fehlt"])
+        self.gate["wirkung"]["I"].update(files={"README.md": ["PREIS", "SUMME"], "neu.py": ["PREIS"]})
+        issue = self.ticket["path"]
+        self.records = {}
+        self.links = {}
+        for path, repair in self.report["repairs"].items():
+            for rid, area in repair["owners"].items():
+                if area not in self.records:
+                    source = f".scratch/kauf/{area}.json"
+                    self.gate["originale"].append(source)
+                    self.links[area] = dict(pfad=source)
+                    self.records[area] = dict(stand=f"{self.base}..{self.target}", bereich=area,
+                        pruefer=f"Labor {area}", mandat=f"{area} laut Karte", urteil="bestätigt",
+                        einwaende=[], auflagen=[], befunde={})
+                    self.write(issue, issue.read_text(encoding="utf-8") +
+                               f"- Votum Altbindung.{area}: bestanden | Aussteller Labor {area} | Quelle {source} | "
+                               f"Stand {self.target}\n")
+                item = dict(B=repair["B"], I=repair["I"], history=repair["history"],
+                            alt=f"{rid} alter Einstieg geprüft", neu=f"{rid} aktueller Prüfweg",
+                            verbraucherB={"summe.txt": "Frühere Summe im ersten Absatz"},
+                            verbraucherI={"summe.txt": "Summe bleibt lesbar"},
+                            gegenprobe="Nullpreis ergab Summe null", begruendung=f"Bindung {path} geklärt",
+                            pruefpfad="summe.txt" if area == "kasse" else "preis.txt", urteil="bestätigt")
+                if path == "neu.py":
+                    item["herkunft"] = "Erst am Ziel entworfene Berechnung"
+                self.records[area]["befunde"].setdefault(path, {})[rid] = item
+            for gap, ids in repair["gaps"].items():
+                self.gate["zustandsbelege"][gap] = dict(stand=f"{self.base}..{self.target}",
+                    originale={repair["owners"][rid]: self.links[repair["owners"][rid]] for rid in ids})
+        self.write_records()
+
+    def write_records(self):
+        for area, source in self.links.items():
+            source["sha256"] = tickets.digest(self.records[area])
+            self.write(source["pfad"], self.records[area])
+        self.head = self.commit()
+        self.ticket = github_abgleich.local(self.feature)[1]
+
+    def test_exact_owner_originals_and_history(self):
+        self.repairs()
+        self.assertEqual(self.check(), [])
+        self.assertEqual(lieferstand.historisch(self.feature, self.ticket, self.gate, self.head), (self.head, []))
+        code = deepcopy(self.gate["wirkung"])
+        code["I"]["files"]["README.md"] = ["SUMME"]
+        self.assertIn("Codebericht", self.check(wirkung=code)[0])
+        for path in ("alt.py", "neu.py"):
+            code = deepcopy(self.gate["wirkung"])
+            code["B"]["files"][path] = ["SUMME"]
+            self.assertIn("Codebericht", self.check(wirkung=code)[0])
+        code = deepcopy(self.gate["wirkung"])
+        del code["B"]["requirements"]["SUMME"]["owner"]
+        self.assertIn("Codebericht", self.check(wirkung=code)[0])
+        notes = self.gate["zustandsbelege"]
+        key = next(g for g in notes if "README" in g)
+        for change in [{g: n for g, n in notes.items() if g != key},
+                       notes | {key: dict(notes[key], originale={"kasse": self.links["kasse"]})},
+                       notes | {key: dict(notes[key], stand=self.target)}]:
+            self.assertTrue(self.check(zustandsbelege=change))
+        self.links["kasse"]["sha256"] = "0" * 64
+        self.assertTrue(self.check())
+
+    def test_missing_stale_contradictory_or_unbound_original_blocks(self):
+        self.repairs()
+        self.assertEqual(self.check(), [])
+        valid = deepcopy(self.records)
+        for path, change in [(None, {"stand": self.target}), (None, {"einwaende": ["E1"]}),
+                             (None, {"auflagen": ["A1"]}), (None, {"bereich": "kasse"}),
+                             (None, {"pruefer": "Labor kasse"}), (None, {"mandat": "offen"}),
+                             (None, {"urteil": "Veto"}), ("alt.py", {"urteil": "nein"}),
+                             ("alt.py", {"pruefpfad": "architektur/alt.md"}),
+                             ("alt.py", {"gegenprobe": "Endkontrolle fehlgeschlagen"}),
+                             ("README.md", {"gegenprobe": "Probe Rabatt nicht bestanden"}),
+                             ("README.md", {"gegenprobe": "Preisprobe failed"}),
+                             ("neu.py", {"herkunft": ""}), ("neu.py", {"I": sha256(b"alt").hexdigest()}),
+                             ("README.md", {"verbraucherB": {"summe.txt": "Einwand zum Altleser offen"}}),
+                             ("README.md", {"verbraucherB": {}}), ("README.md", {"alt": "offen"}),
+                             ("README.md", {"verbraucherI": {"fehlt": "Angeblicher Fund"}}),
+                             ("README.md", {"B": None}), ("README.md", None)]:
+            with self.subTest(path=path, change=change):
+                self.records = deepcopy(valid)
+                record = self.records["katalog"]
+                if change is None:
+                    del record["befunde"][path]
+                elif path is None:
+                    record.update(change)
+                else:
+                    record["befunde"][path]["PREIS"].update(change)
+                self.write_records()
+                self.assertTrue(self.check())
+
+    def test_owner_record_cannot_replace_standards_vote(self):
+        self.repairs()
+        issue = self.ticket["path"]
+        text = issue.read_text(encoding="utf-8")
+        self.write(issue, text.replace("Labor Standards | Quelle .scratch/kauf/architektur.md",
+                                       "Labor Standards | Quelle .scratch/kauf/katalog.json"))
+        self.write_records()
+        self.assertIn("Schlussurteil", self.check()[0])
+        errors = lieferstand.historisch(self.feature, self.ticket, self.gate, self.head)[1]
+        self.assertIn("Schlussurteil", errors[0])
 
     def test_verified_register_explains_only_its_own_code_gap(self):
         self.delivery("leser")

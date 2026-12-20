@@ -47,7 +47,7 @@ Versioniere die Zuordnungen zusammen mit der jeweiligen Änderung. Beispiel für
 
 ## Start und Rückgabe
 
-Aus der Git-Wurzel mit vertrauenswürdig installiertem Node, Git und einer vorab geprüften TypeScript-Compilerdatei außerhalb des Zielprojekts. Erprobt mit Node 24.14.0, Git 2.45.2 und TypeScript 5.9.3. Beide Stände müssen als lokale Commits vorliegen. Beispiel für PowerShell mit dem letzten Commit und seinem ersten Elternstand.
+Aus der Git-Wurzel mit vertrauenswürdig installiertem Node, Git und einer vorab geprüften TypeScript-Compilerdatei außerhalb des Zielprojekts. Git muss über einen absoluten `PATH`-Eintrag außerhalb des Projekts erreichbar sein. Das Werkzeug verwirft geerbte `GIT_*`-Variablen für den Git-Aufruf. Erprobt mit Node 24.14.0, Git 2.45.2 und TypeScript 5.9.3. Beide Stände müssen als lokale Commits vorliegen. Beispiel für PowerShell mit dem letzten Commit und seinem ersten Elternstand.
 
 ```powershell
 $env:ARCH_TYPESCRIPT = (Resolve-Path -LiteralPath '<geprüfter Pfad zu typescript.js>').Path
@@ -59,6 +59,8 @@ node $tool --kurz $B $I Q1
 node $tool $I $I Q1
 node $tool $I $I 'preis.ts#liste'
 node $tool --bindings $I
+node $tool --stellen $B $I
+node $tool --stellen $I $I 'preis.ts'
 ```
 
 Ersetze Compilerpfad und Stände durch die vereinbarten Werte. Für den PR die fixierte Basis des ganzen Lieferumfangs verwenden. Die Suche nach ID, Symbol oder Datei ergänzt den Diff. Mit zweimal demselben Commit erhältst du eine reine Suche. Eine ID führt auch zu den auf ihr aufbauenden Kriterien, ein Symbol über seine IDs zu den Voraussetzungen und Eigentümern.
@@ -75,6 +77,31 @@ Vertauschte benannte Deklarationen auf Modulebene sind im Diff auch bei gleichen
 Bei einer reinen Ergänzung einer bestehenden benannten Reexport-Liste wie `export { preis, spanne } from './preise'` bleiben die Sammeldatei und die neu exponierten Ziele Startpunkte. Das gilt bei eindeutig aufgelösten lokalen Deklarationen, bereits vorhandenem Wertexport und unverändertem übrigen Modul. Entfernte, ersetzte oder umgeleitete Exporte, Sternexporte und zusätzliche Moduleffekte führen weiter zur breiten Prüfung. Offene benannte relative Reexports in geänderten Dateien erscheinen als Lücken. Prüfe dynamische und externe Konsumenten gesondert.
 
 Die Zahl der Startpunkte sagt wenig über die Zahl der erreichbaren Wirkungen aus. Ein geändertes Lastenheft nimmt alle auf diese Datei verweisenden Kriterien und deren abhängige Zusagen mit. Verfolge unerwartet breite Ergebnisse auch über `ref` und `requires`. Ändern sich zwei Verpflichtungen unabhängig? Verlinke ihre Belege als eigene Markdown-Dateien im selben Bereich mit getrennten `ref`. Behalte IDs, Eigentümer und echte Abhängigkeiten. Prüfe bei der Trennung auch den umgekehrten Fall. Eine Änderung jeder Pflicht muss ihre eigenen Verbraucher weiter erreichen.
+
+## Wo steht die Deklaration zu einer ID?
+
+Für die Suche ab einem einzelnen Zustand oder Kriterium nutze den [Belegpfad](belegpfad.md). Zum Vergleich aller direkten Symbolbindungen liefert `--stellen B I` eine JSON-Zeile mit der TypeScript-Version und den Seiten `B` und `I`. Suche je Seite unter `symbols` nach allen Einträgen mit der gesuchten ID. Nur direkte Bindungen an benannte Deklarationen auf Modulebene zählen. Der normale Wirkungsbericht bezieht auch Dateizuordnungen in den Prüfweg ein. Im Stellenbericht stehen sie separat unter `files` für die gelesenen Quellpfade.
+
+Beispiel für einen Ausschnitt einer Seite mit zwei direkten Bindungen und einer zusätzlichen Dateizuordnung.
+
+```json
+{
+  "symbols": {
+    "preis.ts#preis": {"file":"preis.ts","name":"preis","start":12,"end":17,"ids":["V1","P1"]}
+  },
+  "files": {"preis.ts":["Q1"]}
+}
+```
+
+Öffne am jeweiligen `commit` die Zeilen `start` bis `end`, beide ab 1 und einschließlich. Die Spanne folgt dem TypeScript-Deklarationsknoten ohne vorangestellte Kommentare. Bei mehreren Variablen derselben Anweisung erhält jede ihre eigene Spanne. Nach Verschiebung neu abrufen. Eine entfernte Bindung bleibt auf der alten Seite nachweisbar. Kläre ihren Verbleib selbst bei unverändertem Code.
+
+Bei einer Destrukturierung zählt der tatsächlich gebundene Name, auch in verschachtelten Objekt- und Arraymustern. In `const buchen=()=>1, {lesen: anzeigen}=obj` sind das `buchen` und `anzeigen`. Die Stelle des zweiten Namens umfasst das Bindungselement `lesen: anzeigen`. Eine zweite Deklaration desselben Namens sperrt Stelle und Fingerabdruck auch bei unveränderter erster Zeile. Im Wirkungsbericht bleibt der Prüfweg mit `line: null` offen. Prüfe bei Destrukturierung zusätzlich die gesamte Anweisung und ihre gemeinsame Datenquelle.
+
+Für die Bestandsaufnahme ergänzt `--stellen B I Pfad` die ungebundenen Deklarationen dieses einen exakten Git-Pfads mit `ids: []`. Unter `methods` stehen zusätzlich eindeutige Methoden mit Bezeichner und Körper direkt in benannten Klassen, etwa `preis.ts#Warenkorb.summe`. Ihre `ids` bleiben leer. Sie dienen nur zum Nachlesen. Dateibindungen und Klassenbindungen belegen keine einzelne Methode. Prüfe die passende Pflicht am Original, bevor du eine Moduldeklaration unter `symbols` einträgst.
+
+Ein gleichnamiges Feld, ein Getter oder Setter oder eine weitere Methode lässt die Methodenstelle offen. Der Vergleich erfasst Bezeichner und Zeichenkettenliterale. Prüfe dynamisch berechnete Namen, Zuweisungen und geerbte Mitglieder am Original.
+
+Bei fehlender oder mehrdeutiger Deklaration oder Syntaxfehlern liefert `gaps` den Grund. Prüfe bei einer Dateisuche auch einen auf einer Seite fehlenden Pfad. Unbekannte IDs entfallen, bei doppelten Indexschlüsseln bleiben alle Bindungen offen. Der Abruf liest Index, Anforderungsbelege und die ausgewählten Quellen. Er prüft weder Fingerabdrücke noch Aufrufketten. Dafür folgen Bindungsprüfung und vollständige Wirkungsprüfung am selben Stand.
 
 ## Bindungen ohne Codekommentare prüfen
 

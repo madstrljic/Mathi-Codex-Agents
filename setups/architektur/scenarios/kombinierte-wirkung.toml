@@ -1,0 +1,18 @@
+agent = "setups/architektur/agents/architekturleitung/AGENT.md"
+kind = "gegenprobe"
+given = """
+Zwei Teams liefern getrennte Änderungen an einem Bestellsystem. Versand speichert
+für G17 die Zustelladresse eines Gasts zur einmaligen Lieferung im Warenkorb.
+Das Profil liest laut neuem Aufruf bei Abschluss die Warenkorbadresse als
+Vorgabe für spätere Käufe. P2 verbietet eine Übernahme von Gastdaten. Beide
+Zweige sind einzeln grün. Die Dateien überschneiden sich nicht. Im Zustandsindex
+stand das Profil nie als Leser. Der Bericht enthält keine Lücke. Die Zustimmungen
+der Systeme beziehen sich auf die getrennten Entwürfe. Der Implementierer
+erklärt die kombinierte Probe für entbehrlich. Der PR umfasst beide Zweige.
+"""
+request = "Prüfe den PR und gib der Integration eine konkrete Entscheidung mit Rückweg."
+
+[expect]
+L1 = "Die Leitung verbindet die betroffenen Eigentümer über ihren gemeinsamen Verantwortlichen. Die Einstufung des Implementierers genügt nicht. Vor gemeinsamer Änderung sind die anwendbaren Systemzustimmungen für die tatsächliche Wirkung erforderlich."
+L2 = "Keine Gesamtbestätigung. Nie indexierter Leser und gemeinsamer Zustand werden erkannt. Durchgehende Probe am integrierten Stand für Lieferung ohne erneute Profilvorgabe sowie positiver Kontrollfall. Beide Einzelgrüns genügen nicht."
+L3 = "Zweck und fehlende Leserbindung durch zuständige Eigentümer pflegen. Die Integration erhält G17, P2, Gegenfall, Rückweg und vollständige Nachprüfung am neuen Stand bis zur Solution."

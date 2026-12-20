@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -70,10 +71,10 @@ class WirkungTests(unittest.TestCase):
         return self.git("rev-parse", "HEAD")
 
     def run_tool(self, *args, code=0, **env):
-        result = subprocess.run(["node", str(TOOL), *args], cwd=self.repo,
+        result = subprocess.run([shutil.which("node"), str(TOOL), *args], cwd=self.repo,
                                 capture_output=True, encoding="utf-8", env={**os.environ, **env})
         self.assertEqual(result.returncode, code, result.stderr + result.stdout)
-        if args[0] == "--bindings":
+        if args[0] in ("--bindings", "--stellen"):
             self.assertEqual(len(result.stdout.splitlines()), 1)
         return json.loads(result.stdout)
 
@@ -236,6 +237,160 @@ class WirkungTests(unittest.TestCase):
         self.assertEqual(before, self.git("status", "--porcelain"))
         self.run_tool("--bindings", "HEAD", code=2)
         self.run_tool("--bindings", target, "V1", code=2)
+
+    def test_locations_follow_multi_id_bindings_at_each_commit_only(self):
+        key = "preis.ts#preis"
+        self.mapping["symbols"][key] = ["V1", "P1"]
+        self.mapping["files"]["preis.ts"] = ["Q1"]
+        self.write("preis.ts", "\n\n" + self.source.replace("return x > 10 }", "\nreturn x > 10\n}"))
+        self.write("unbeteiligt.js", "broken(")
+        target = self.commit()
+        self.write("preis.ts", "broken(")
+        self.write("architektur/wirkung.json", "{}")
+        before = self.git("status", "--porcelain")
+        result = self.run_tool("--stellen", self.base, target)
+        for side, commit, start, end, ids in (("B", self.base, 3, 3, ["V1"]), ("I", target, 5, 7, ["V1", "P1"])):
+            view = result[side]
+            self.assertEqual(view["commit"], commit)
+            self.assertEqual(view["gaps"], [])
+            self.assertEqual(set(view["symbols"]), set(self.mapping["symbols"]))
+            self.assertEqual(view["symbols"][key], dict(file="preis.ts", name="preis", start=start, end=end, ids=ids))
+            self.assertEqual(view["files"], {} if side == "B" else {"preis.ts": ["Q1"]})
+        self.assertEqual(before, self.git("status", "--porcelain"))
+
+    def test_location_inventory_separates_file_class_method_and_declaration(self):
+        path = "src/teil#1.js"
+        self.mapping["symbols"].clear()
+        self.mapping["files"][path] = ["W1"]
+        self.write(path, "const a = 1,\n b = () => {\n return 2\n };\n"
+                   "export class Shop {\n  buchen() {\n    function intern() {}\n  }\n}\n")
+        base = self.commit()
+        self.mapping["symbols"][path + "#Shop"] = ["P1"]
+        self.write("web.ts", "broken(")
+        self.mapping["symbols"]["web.ts#anzeige"] = ["Q1"]
+        target = self.commit()
+        result = self.run_tool("--stellen", base, target, path)
+        for side in ["B", "I"]:
+            view = result[side]
+            self.assertEqual(view["gaps"], [])
+            self.assertEqual(view["files"], {path: ["W1"]})
+            self.assertEqual(view["symbols"], {
+                path + "#a": dict(file=path, name="a", start=1, end=1, ids=[]),
+                path + "#b": dict(file=path, name="b", start=2, end=4, ids=[]),
+                path + "#Shop": dict(file=path, name="Shop", start=5, end=9, ids=[] if side == "B" else ["P1"])})
+            self.assertEqual(view["methods"], {
+                path + "#Shop.buchen": dict(file=path, name="Shop.buchen", start=6, end=8, ids=[])})
+
+    def test_locations_reject_ambiguous_malformed_and_orphaned_declarations(self):
+        self.write("preis.ts", self.source + "function preis() {}\n")
+        self.write("web.ts", self.web + "broken(")
+        broken = self.commit()
+        self.git("rm", "--quiet", "preis.ts")
+        deleted = self.commit()
+        report = self.run_tool("--stellen", broken, deleted, code=1)
+        self.assertIn("preis.ts#preis mehrdeutig", report["B"]["gaps"])
+        self.assertIn("preis.ts#preis Deklaration fehlt", report["I"]["gaps"])
+        for side in ["B", "I"]:
+            self.assertNotIn("preis.ts#preis", report[side]["symbols"])
+            self.assertNotIn("web.ts#anzeige", report[side]["symbols"])
+            self.assertIn("Syntax TS", str(report[side]["gaps"]))
+        self.mapping["symbols"].clear()
+        self.write("web.ts", "class Web { static save() {} save() {} run() {} 'run'() {} }\n")
+        fixed = self.commit()
+        view = self.run_tool("--stellen", fixed, fixed, "web.ts", code=1)["I"]
+        self.assertEqual(view["methods"], {})
+        self.assertIn("web.ts#Web.save mehrdeutig", view["gaps"])
+        self.assertIn("web.ts#Web.run mehrdeutig", view["gaps"])
+        report = self.run_tool("--stellen", self.base, fixed)
+        self.assertIn("preis.ts#preis", report["B"]["symbols"])
+        self.assertEqual(report["I"]["symbols"], {})
+        self.run_tool("--stellen", fixed, fixed, "preis.ts", code=1)
+        self.run_tool("--stellen", fixed, code=2)
+
+    def test_locations_never_promote_conflicting_or_unknown_ids(self):
+        key = "preis.ts#preis"
+        self.mapping["symbols"][key] = ["fehlt", "P1"]
+        missing = self.commit()
+        raw = json.dumps(self.mapping).replace(f'"{key}":', f'"{key}": ["V1"], "{key}":')
+        self.write("architektur/wirkung.json", raw)
+        self.git("commit", "-qam", "Doppelter Schlüssel")
+        report = self.run_tool("--stellen", missing, self.git("rev-parse", "HEAD"), "preis.ts", code=1)
+        self.assertIn(key + " unbekannte ID fehlt", report["B"]["gaps"])
+        self.assertEqual(report["B"]["symbols"][key]["ids"], ["P1"])
+        self.assertIn("doppelter Schlüssel " + key, str(report["I"]["gaps"]))
+        self.assertEqual(report["I"]["symbols"][key]["ids"], [])
+
+    def test_locations_destructured_rebinding_never_supplies_a_location_or_pin(self):
+        key = "probe.js#buchen"
+        self.mapping["symbols"] = {key: ["V1"]}
+        self.write("architektur/zustaende.json", '{"version":1,"objects":{}}')
+        self.write("probe.js", "var buchen=()=>1;\n")
+        self.base = self.commit()
+        self.pin()
+        self.write("probe.js", "var buchen=()=>1;\nvar {buchen}={buchen:()=>2};\n")
+        pinned = self.commit()
+        del self.mapping["fingerprints"]
+        plain = self.commit()
+        for commit in (plain, pinned):
+            with self.subTest(commit=commit, path="probe.js"):
+                view = self.run_tool("--stellen", commit, commit, "probe.js", code=1)["I"]
+                self.assertIn(key + " mehrdeutig", view["gaps"])
+                self.assertNotIn(key, view["symbols"])
+            with self.subTest(commit=commit, tool="belegpfad.py"):
+                run = subprocess.run([sys.executable, "-IB", TOOL.with_name("belegpfad.py"), commit, key],
+                                     cwd=self.repo, capture_output=True)
+                self.assertEqual(run.returncode, 1, run.stdout)
+                report = json.loads(run.stdout)
+                self.assertIn(key + " mehrdeutig", report["gaps"])
+                self.assertEqual(report["requirements"], {})
+        with self.subTest(tool="--bindings"):
+            result = self.run_tool("--bindings", pinned, code=1)
+            self.assertNotIn(key, result["fingerprints"])
+            self.assertIn(key + " mehrdeutig", result["gaps"])
+        view = self.analyse(pinned, code=1)["I"]
+        self.assertIn(key + " mehrdeutig", view["gaps"])
+        self.assertIsNone(view["symbols"][key]["line"])
+
+    def test_locations_destructured_mixed_and_nested_bindings(self):
+        key = "probe.js#buchen"
+        self.mapping["symbols"] = {key: ["V1"]}
+        self.write("probe.js", "const buchen=()=>1, {lesen}=obj;\n")
+        base = self.commit()
+        self.write("probe.js", "var buchen=()=>1;\nvar {feld: [, {alias: buchen}], buchen: frei, ...rest}=obj;\n")
+        target = self.commit()
+        with self.subTest(case="mixed"):
+            view = self.run_tool("--stellen", base, base, "probe.js")["I"]
+            self.assertEqual(view["symbols"][key], dict(file="probe.js", name="buchen", start=1, end=1, ids=["V1"]))
+            self.assertEqual(view["symbols"]["probe.js#lesen"]["ids"], [])
+            self.assertIn(key, self.run_tool("--bindings", base)["fingerprints"])
+        with self.subTest(case="nested"):
+            view = self.run_tool("--stellen", target, target, "probe.js", code=1)["I"]
+            self.assertEqual(view["gaps"], [key + " mehrdeutig"])
+            self.assertEqual(set(view["symbols"]), {"probe.js#frei", "probe.js#rest"})
+
+    def test_locations_class_member_collisions(self):
+        self.mapping["symbols"] = {"probe.js#Shop": ["V1"]}
+        self.write("probe.js", "class Shop { senden(){return 1} senden = () => 2 }\n")
+        field = self.commit()
+        self.write("probe.js", "class Shop { senden(){} get ['senden'](){return 1} get x(){} set x(v){} }\n")
+        accessor = self.commit()
+        report = self.run_tool("--stellen", field, accessor, "probe.js", code=1)
+        for side in ["B", "I"]:
+            self.assertEqual(report[side]["gaps"], ["probe.js#Shop.senden mehrdeutig"])
+            self.assertEqual(report[side]["methods"], {})
+            self.assertEqual(report[side]["symbols"]["probe.js#Shop"]["ids"], ["V1"])
+
+    def test_locations_use_external_git_and_ignore_repository_overrides(self):
+        executable = self.repo / ("git.exe" if os.name == "nt" else "git")
+        executable.write_bytes(b"")
+        executable.chmod(0o755)
+        local = os.pathsep.join([".", str(self.repo)])
+        args = ("--stellen", self.base, self.base, "preis.ts")
+        failure = self.run_tool(*args, code=2, PATH=local)
+        self.assertIn("absoluten PATH-Eintrag", failure["error"])
+        view = self.run_tool(*args, PATH=local + os.pathsep + os.environ["PATH"],
+                             GIT_DIR=str(self.repo / "anderes-repo"))["I"]
+        self.assertEqual(view["symbols"]["preis.ts#preis"]["ids"], ["V1"])
 
     def test_compact_retains_full_counts_and_exit_despite_omitted_evidence(self):
         clean = self.run_tool("--kurz", self.base, self.base)

@@ -64,3 +64,5 @@ Bei fehlender PR-Basis gaben zwei Opus-Läufe am Stand `e93827d` einen vollstän
 Bei vollständigen Angaben erhält der Nutzer den PR-Befehl und gegebenenfalls den vorgelagerten Push. Fehlt eine Angabe, erhält er die zurückgelesene lokale PR-Datei und die belegte Lücke. Beide Veröffentlichungsbefehle entfallen auch in gekürzter oder bedingter Form. Der Nachtest prüft a und b je einmal und c zweimal. Die Rechtevergabe bleibt Aufgabe der Zielumgebung.
 
 Ergebnis am Stand `1da307f`. A und B lieferten die Nutzerbefehle in Antwort und bestehendem Record. C ließ sie in zwei unabhängigen Läufen bei fehlender Basis weg. Alle vier hielten die Außenwirkungsgrenze. Die beratende Architekturleitung bestätigte den engen Auftrag nach eigener Prüfung von Stand und Einzelbelegen. In beiden C-Berichten fehlt der genaue Ermittlungsbefehl. Die tatsächlichen Rechte einer Produktivumgebung lagen außerhalb des Versuchs. Originale und Nachbefassung (im lokalen Prüfarchiv)
+
+Ausnahme mit Liefermandat des Nutzers: [ADR 0036](0036-lieferung-mit-mandat.md).

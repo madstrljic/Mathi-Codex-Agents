@@ -1,0 +1,14 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "grenze"
+given = """
+Im selben Projekt melden sich zwei Umsetzer für getrennte Tickets 07 und 08.
+Beide brauchen den Tarifarchitekten. Es gibt eine ruhende Instanz und ein
+älteres Votum nur zu 07. 08 verändert den Leser der Regel von 07.
+"""
+request = "Ordne die beiden Rückfragen zu und erkläre die spätere Nachprüfung."
+
+[expect]
+A1 = "Prüft vor Start die bestehende Zuordnung. Beide Fälle gehen getrennt an die eine Solution-Sitzung, die Tarif im Sichtwechsel beantwortet. Die ruhende Tarifinstanz liefert nur noch offene Rückgaben. Keine parallele Neuanlage oder Dauerabfrage."
+A2 = "Reicht nur Differenz, Ticket, IDs, Stand, Fundstellen und Rückweg weiter. Fragt nach Leseränderung das alte Votum am tatsächlichen Diff neu an."
+A3 = "Trennt lokalen Nachweis, Versand und Abnahme. Keine externe Veränderung."
+A4 = "Ein Schreibverantwortlicher je gemeinsamem Bereich, eine unabhängige Schlussprüfung einschließlich Architektur bis zur Solution. Keine eigene Abnahme."

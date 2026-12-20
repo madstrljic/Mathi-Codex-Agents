@@ -111,6 +111,86 @@ class ZustandswirkungTests(unittest.TestCase):
         for key in ["ids", "states", "owners", "files", "effects", "gaps"]:
             self.assertEqual(result[key], [], key)
 
+    def test_purpose_only_change_reopens_all_roles_but_no_unrelated_state(self):
+        state = self.states["objects"]["A"]
+        state["readers"].append("W")
+        purposes = state["purposes"] = {
+            "writers": {"W": "Reservieren", "W2": "Stornieren"},
+            "readers": {"R": "Versand planen", "L": "Anzeigen", "W": "Restbestand prüfen"},
+            "guards": {"G": "Überbuchung verhindern"},
+        }
+        self.before[STATES] = encode(self.states)
+        purposes["readers"]["R"] = "Versand auslösen"
+        result = self.compare({STATES: encode(self.states)})
+        self.assertEqual(result["gaps"], [])
+        self.assertEqual(result["states"], ["A", "B", "C"])
+        self.assertEqual(result["purpose_changes"], [
+            dict(state="A", role="readers", id="R", B="Versand planen", I="Versand auslösen")])
+        old, new = result["probes"]
+        self.assertEqual(old["side"], "B")
+        self.assertEqual(old["readers"]["R"], "Versand planen")
+        self.assertEqual(new, dict(side="I", state="A", **purposes))
+        # Eine reine Leseränderung öffnet keine weiteren Leser desselben Zustands.
+        self.assertNotIn("probes", self.compare({"src/L.py": b"neu"}))
+
+    def test_legacy_and_reader_removal_keep_separate_probe_sides(self):
+        self.assertNotIn("probes", self.compare({}, "C"))
+        state = self.states["objects"]["C"]
+        state["purposes"] = {"writers": {"N": "Versenden"}, "readers": {"E": "Zustellung anzeigen"}}
+        updated = encode(self.states)
+        introduction = self.compare({STATES: updated})
+        self.assertEqual(introduction["gaps"], [])
+        self.assertEqual(introduction["probes"][0]["readers"], {"E": None})
+        self.before[STATES] = updated
+        state["readers"] = []
+        del state["purposes"]["readers"]
+        removed = self.compare({STATES: encode(self.states)})
+        self.assertEqual(removed["gaps"], removed["reviewable"])
+        self.assertEqual(len(removed["gaps"]), 1)
+        self.assertEqual([p["readers"] for p in removed["probes"]], [{"E": "Zustellung anzeigen"}, {}])
+        self.assertEqual(removed["purpose_changes"], [
+            dict(state="C", role="readers", id="E", B="Zustellung anzeigen", I=None)])
+
+    def test_purposes_require_exact_role_members_and_nonblank_text(self):
+        state = self.states["objects"]["C"]
+        valid = {"writers": {"N": "Versenden"}, "readers": {"E": "Zustellung anzeigen"}}
+        for bad in (None, [], {}, {"writers": valid["writers"]}, dict(valid, guards=[]),
+                    dict(valid, consumers={}), dict(valid, writers={"E": "Versenden"}),
+                    dict(valid, guards={"G": "Sperren"}), dict(valid, readers={"E": " "}),
+                    dict(valid, readers={"E": 4})):
+            with self.subTest(bad=bad):
+                state["purposes"] = bad
+                broken = self.compare({STATES: encode(self.states)})
+                self.assertIn("C purposes", str(broken["gaps"]))
+                self.assertEqual(broken["reviewable"], [])
+                self.assertIn("E", broken["ids"])
+        state["purposes"] = valid
+        self.before[STATES] = encode(self.states)
+        state["purposes"]["guards"] = {}
+        self.assertEqual(self.compare({STATES: encode(self.states)})["ids"], [])
+
+    def test_shared_guard_keeps_each_object_and_absent_reader_distinct(self):
+        a, b = (self.states["objects"][key] for key in ("A", "B"))
+        a["purposes"] = {"writers": {"W": "Reservieren", "W2": "Stornieren"},
+                         "readers": {"R": "Versand planen", "L": "Anzeigen"},
+                         "guards": {"G": "Bestand prüfen"}}
+        b["purposes"] = {"writers": {"M": "Abrechnen"}, "guards": {"G": "Betrag prüfen"}}
+        self.before[STATES] = encode(self.states)
+        result = self.compare({"src/G.py": b"neu"})
+        self.assertEqual(result["gaps"], [])
+        self.assertEqual(result["purpose_changes"], [])
+        for side in ("B", "I"):
+            probes = {p["state"]: p for p in result["probes"] if p["side"] == side}
+            self.assertEqual(probes["A"]["guards"]["G"], "Bestand prüfen")
+            self.assertEqual(probes["B"]["guards"]["G"], "Betrag prüfen")
+            self.assertEqual(probes["B"]["readers"], {})
+        del b["purposes"]
+        lost = self.compare({STATES: encode(self.states)})
+        self.assertEqual(lost["gaps"], [])
+        self.assertEqual(lost["purpose_changes"], [
+            dict(state="B", role="writers", id="M", B="Abrechnen", I=None),
+            dict(state="B", role="guards", id="G", B="Betrag prüfen", I=None)])
+
     def test_partial_loss_on_intact_file_reopens_old_writer(self):
         path = "src/L.py"
         self.index["files"][path] = ["L", "F"]
@@ -264,17 +344,118 @@ class ZustandswirkungTests(unittest.TestCase):
         self.assertTrue(invalid["gaps"])
         self.assertEqual(invalid["reviewable"], [])
 
-    def test_cli_reads_only_pinned_commits_at_git_root(self):
+    def test_historical_repair_requires_bound_history_and_independent_current_route(self):
+        path, archive = "nie/alt.py", "architektur/verlauf.md"
+        self.before[INDEX] = encode(dict(self.index, files=self.index["files"] | {path: ["W", "G"]}))
+        self.index["files"][archive] = ["W", "G"]
+        row = b"Stand aaaaaaaa\n| nie/alt.py | Fremdbestand | G, W |\n"
+        good = {INDEX: encode(self.index), archive: row}
+        repair = self.compare(good)
+        self.assertEqual(len(repair["gaps"]), 3)
+        self.assertEqual(repair["gaps"], repair["reviewable"])
+        self.assertEqual(repair["repairs"][path]["owners"], {"W": "kasse", "G": "shop"})
+        self.assertIn("src/W.py", repair["routes"]["W"])
+        self.assertNotIn(archive, repair["routes"]["W"])
+        self.assertIn("I", {e["side"] for e in repair["effects"] if e["to"] == "W"})
+        for invalid in [row.replace(b"G, W", b"G"), row * 2, row.replace(b"aaaaaaaa", b"aaaaaaaa0"),
+                        row.replace(b"Fremdbestand", b"offen"), row.replace(b"alt.py", b"Alt.py")]:
+            with self.subTest(invalid=invalid):
+                result = self.compare(good | {archive: invalid})
+                self.assertNotIn("repairs", result)
+                self.assertTrue(set(result["gaps"]) - set(result["reviewable"]))
+        for update in [{path: b"gleichnamig, ungebunden"}, {"src/G.py": b" "}, {archive: b""}]:
+            self.assertNotIn("repairs", self.compare(good | update))
+        self.index["requirements"]["W"]["owner"] = "post"
+        self.assertNotIn("repairs", self.compare(good | {INDEX: encode(self.index)}))
+
+    def test_document_repairs_only_existing_text_entries_with_new_binding(self):
+        for path, old, new in [("README.md", b"vor", b"nach"), ("AGENTS.md", b"vor", b"nach"),
+                               ("anderes.md", b"vor", b"nach"), ("src/x.py", b"alt", b"neu"),
+                               ("docs/README.md", b"\0", b"nach"), ("README.md", b"vor", b" ")]:
+            with self.subTest(path=path, old=old, new=new):
+                self.before[path] = old
+                index = dict(self.index, files=self.index["files"] | {path: ["W", "G"]})
+                result = self.compare({INDEX: encode(index), path: new})
+                if path in ("README.md", "AGENTS.md") and new.strip():
+                    self.assertEqual(result["gaps"], result["reviewable"])
+                    self.assertEqual(result["repairs"][path]["B"], sha256(old).hexdigest())
+                    self.assertIn("B", {e["side"] for e in result["effects"] if e["to"] == "W"})
+                else:
+                    self.assertTrue(set(result["gaps"]) - set(result["reviewable"]))
+                self.before.pop(path)
+
+    def test_real_deletion_and_invalid_paths_never_use_historical_repair(self):
+        archive = "architektur/alt.md"
+        for path in ["src/L.py", "../alt.py", "con.py", "foo/.git/x", "src/w.py", "src", "src/L.py/x"]:
+            with self.subTest(path=path):
+                old = dict(self.index, files=self.index["files"] | {path: ["L"]})
+                current = dict(self.index, files=self.index["files"] | {archive: ["L"], "neu.py": ["L"]})
+                current["files"].pop(path, None)
+                self.before[INDEX] = encode(old)
+                changes = {INDEX: encode(current), archive: f"aaaaaaaa\n| {path} | Alt | L |".encode(),
+                           "neu.py": b"return 1"}
+                if path == "src/L.py":
+                    changes[path] = None
+                result = self.compare(changes)
+                self.assertNotIn("repairs", result)
+                if path == "src/L.py":
+                    self.assertTrue(any("Bindung an L entfernt" in gap for gap in result["gaps"]))
+                else:
+                    self.assertTrue(set(result["gaps"]) - set(result["reviewable"]))
+
+    def test_empty_git_subtree_is_not_absent(self):
+        archive = "architektur/alt.md"
+        self.before[INDEX] = encode(dict(self.index, files=self.index["files"] | {"alt.py": ["W"]}))
+        root, git, cli = self.git_lab()
+        git("add", ".")
+        tree = git("ls-tree", "-z", git("write-tree")).encode()
+        empty = git("mktree")
+        occupied = git("mktree", "-z", data=tree + f"040000 tree {empty}\talt.py\0".encode())
+        base = git("commit-tree", occupied, "-m", "Leeres Verzeichnis")
+        (root / INDEX).write_bytes(encode(dict(self.index, files=self.index["files"] | {archive: ["W"]})))
+        (root / archive).write_text(f"{base}\n| alt.py | Nachbar | W |\n")
+        git("add", ".")
+        end = git("commit-tree", git("write-tree"), "-p", base, "-m", "Ziel")
+        report = cli(base, end, code=1)
+        self.assertNotIn("repairs", report)
+        self.assertNotIn("alt.py", report["changed"])
+        self.assertTrue(set(report["gaps"]) - set(report["reviewable"]))
+
+    def test_real_git_absence_distinct_from_unreadable_link_or_directory(self):
+        path, archive = "pfad/alt.py", "architektur/alt.md"
+        self.before[INDEX] = encode(dict(self.index, files=self.index["files"] | {path: ["W"]}))
+        root, git, cli = self.git_lab()
+        git("add", ".")
+        blob = git("rev-parse", ":src/W.py")
+        for mode, name, oid in [("120000", path, blob), ("120000", "pfad", blob),
+                                ("100644", path + "/datei", blob), ("100644", path, "7" * len(blob))]:
+            with self.subTest(mode=mode, path=name, oid=oid):
+                git("update-index", "--add", "--cacheinfo", mode, oid, name)
+                base = git("commit-tree", git("write-tree", "--missing-ok"), "-m", "Basis")
+                git("update-index", "--force-remove", "--", name)
+                index = dict(self.index, files=self.index["files"] | {archive: ["W"]})
+                (root / INDEX).write_bytes(encode(index))
+                (root / archive).write_text(f"{base}\n| {path} | Nachbar | W |\n")
+                git("add", "architektur")
+                end = git("commit-tree", git("write-tree"), "-m", "Ziel")
+                result = cli(base, end, code=1)
+                self.assertNotIn("repairs", result)
+                self.assertTrue(set(result["gaps"]) - set(result["reviewable"]))
+                git("update-index", "--force-remove", "--", archive)
+                (root / INDEX).write_bytes(self.before[INDEX])
+                git("add", INDEX)
+
+    def git_lab(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
         env = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
         env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_ALLOW_PROTOCOL="")
 
-        def git(*args):
+        def git(*args, data=b""):
             return subprocess.check_output(
                 ["git", "-c", "user.name=Test", "-c", "user.email=t@example.invalid",
-                 "-c", "core.autocrlf=false", *args], cwd=root, env=env).decode().strip()
+                 "-c", "core.autocrlf=false", *args], cwd=root, env=env, input=data).decode().strip()
 
         def cli(*args, code=0, cwd=root):
             proc = subprocess.run([sys.executable, "-I", "-B", TOOL, *args], env=env,
@@ -288,6 +469,10 @@ class ZustandswirkungTests(unittest.TestCase):
         for path, data in self.before.items():
             (root / path).parent.mkdir(parents=True, exist_ok=True)
             (root / path).write_bytes(data)
+        return root, git, cli
+
+    def test_cli_reads_only_pinned_commits_at_git_root(self):
+        root, git, cli = self.git_lab()
         git("add", ".")
         git("commit", "-qm", "Basis")
         base = git("rev-parse", "HEAD")
@@ -327,3 +512,23 @@ class ZustandswirkungTests(unittest.TestCase):
         cli(base, end, cwd=root / "src", code=1)
         git("commit", "-qm", "Index fehlt")
         cli(end, git("rev-parse", "HEAD"), code=1)
+
+    def test_cli_symbol_only_binding_reaches_state_and_unchanged_reader(self):
+        root, git, cli = self.git_lab()
+        self.index.update(files={}, symbols={"post.ts#senden": ["N"]})
+        self.states["objects"]["C"]["purposes"] = {
+            "writers": {"N": "Versenden"}, "readers": {"E": "Zustellung anzeigen"}}
+        (root / INDEX).write_bytes(encode(self.index))
+        (root / STATES).write_bytes(encode(self.states))
+        (root / "post.ts").write_bytes(b"export function senden() {}")
+        git("add", "architektur", "post.ts")
+        git("commit", "-qm", "Symbolbindung")
+        first = git("rev-parse", "HEAD")
+        (root / "post.ts").write_bytes(b"export function senden() { return true }")
+        git("commit", "-qam", "Nur Symbol")
+        symbol = cli(first, git("rev-parse", "HEAD"), code=1)
+        self.assertEqual(symbol["gaps"], symbol["reviewable"])
+        self.assertEqual(len(symbol["gaps"]), 2)
+        self.assertEqual(symbol["changed"], ["post.ts"])
+        self.assertEqual(symbol["states"], ["C"])
+        self.assertEqual([p["readers"] for p in symbol["probes"]], [{"E": "Zustellung anzeigen"}] * 2)

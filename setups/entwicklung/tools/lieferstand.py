@@ -188,7 +188,119 @@ def _zustandsbericht(root, basis, ziel):
     return actual
 
 
-def _zustandswirkung(root, gate, votes):
+def _befund(value):
+    return (tickets.evidence(value) and value.strip().casefold() not in
+            {"ja", "ok", "bestätigt", "bestanden", "veto", "gesperrt", "fehlgeschlagen", "nicht bestanden",
+             "widerspruch", "ungeklärt", "unklar", "ausstehend", "keine", "n/a", "veraltet"}
+            and not re.search(r"(?i)\b(kein(?:e|en)?\s+(?:Mandat|Zustimmung)|offener\s+Einwand|"
+                              r"offene\s+Auflage|noch\s+offen|nicht\s+bestanden|fehlgeschlagen|"
+                              r"gescheitert|failed|(?:Einwand|Auflage)\b[^.\n]*\boffen)\b", value))
+
+
+def _einzelbefund(item, path, rid, repair, routes, consumers):
+    details = {"alt", "neu", "begruendung", "gegenprobe"}
+    if repair["kind"] == "added":
+        details.add("herkunft")
+    keys = details | {"B", "I", "history", "verbraucherB", "verbraucherI", "pruefpfad", "urteil"}
+    _require(isinstance(item, dict) and item.keys() == keys and item["urteil"] == "bestätigt"
+             and all(_befund(item[key]) for key in details)
+             and all(item[key] == repair[key] for key in ("B", "I", "history"))
+             and item["pruefpfad"] in routes[rid],
+             f"Historische Bindung {path} an {rid}: Zustimmung, Herkunft, Folge oder Prüfbeleg fehlt")
+    for side in ("B", "I"):
+        findings = item["verbraucher" + side]
+        _require(isinstance(findings, dict) and findings and path not in findings
+                 and all(map(_befund, findings.values())),
+                 f"Verbraucher {side} am Original für {path} und {rid} prüfen")
+        consumers[side].update(findings)
+
+
+def _reparaturen(root, report, notes, proof, receipt):
+    """Ein Votum je Eigentümer. Meldungsumfang aus Git, Einzelbefunde nur aus der Quittung."""
+    stand = f"{report['B']}..{report['I']}"
+    links, expected, covered = {}, {}, set()
+    for path, repair in report["repairs"].items():
+        for rid, area in repair["owners"].items():
+            expected.setdefault(area, {}).setdefault(path, set()).add(rid)
+        for gap, ids in repair["gaps"].items():
+            areas = {repair["owners"][rid] for rid in ids}
+            note = notes.get(gap)
+            _require(gap not in covered and isinstance(note, dict) and note.keys() == {"stand", "originale"}
+                     and note["stand"] == stand and isinstance(note["originale"], dict)
+                     and note["originale"].keys() == areas, f"Einzelbelege aller Eigentümer fehlen: {gap}")
+            covered.add(gap)
+            for area, link in note["originale"].items():
+                _require(isinstance(link, dict) and link.keys() == {"pfad", "sha256"}
+                         and link == links.setdefault(area, link), f"Widersprüchliche Originale für {area}: {gap}")
+
+    votes = {row[0].removeprefix("Votum "): (row[2], row[3]) for row in proof
+             if row[0].startswith("Votum ") and row[1] in tickets.PASSED and row[4] == report["I"]}
+    roles_by_owner = {area: tickets.SUPPLEMENT + area for area in expected}
+    supplements = {role for role in votes if role.startswith(tickets.SUPPLEMENT)}
+    _require(receipt and set(roles_by_owner.values()) == supplements and set(tickets.AXES) <= votes.keys(),
+             "Bestätigte Voten für Eigentümer und Schlussachsen fehlen")
+    # Die Solution kann eine eigene Zusage prüfen und das Schlussurteil der Architektur liefern.
+    for roles in (tickets.AXES, ("Standards", "Spec", *supplements)):
+        _require(len({votes[role][0].casefold() for role in roles}) == len(roles),
+                 "Unabhängige Prüfer für alle Mandate erforderlich")
+    sources = {tickets.source_key(votes[role][1]) for role in supplements}
+    _require(len(sources) == len(expected) and all(tickets.source_key(source) not in sources
+             for role, (_, source) in votes.items() if role not in supplements),
+             "Original zur historischen Bindung kann kein weiteres Mandat oder Schlussurteil belegen")
+    _regular(root, receipt, {votes[role][1] for role in supplements})
+    consumers = {"B": set(), "I": set()}
+    for area, paths in expected.items():
+        reviewer, source = votes[roles_by_owner[area]]
+        _require(links[area]["pfad"] == source, f"Abweichende Originalquelle für {area}")
+        data = _git(root, "cat-file", "blob", f"{receipt}:{source}")
+        record = json.loads(data.removeprefix("\ufeff"), object_pairs_hook=tickets.unique)
+        _require(isinstance(record, dict) and record.keys() == {
+            "stand", "bereich", "pruefer", "mandat", "urteil", "einwaende", "auflagen", "befunde"}
+            and tickets.digest(record) == links[area]["sha256"]
+            and record["stand"] == stand and record["bereich"] == area and record["pruefer"] == reviewer
+            and _befund(record["mandat"]) and record["urteil"] == "bestätigt"
+            and record["einwaende"] == [] and record["auflagen"] == [],
+            f"Originalvotum für {area} mit Stand, Mandat, Einwänden oder Auflagen prüfen")
+        findings = record["befunde"]
+        _require(isinstance(findings, dict) and findings.keys() == paths.keys(),
+                 f"Historische Pfade im Original für {area} unvollständig oder fremd")
+        for path, ids in paths.items():
+            _require(isinstance(findings[path], dict) and findings[path].keys() == ids,
+                     f"Historische IDs im Original für {area} zu {path} unvollständig oder fremd")
+            for rid in ids:
+                _einzelbefund(findings[path][rid], path, rid, report["repairs"][path], report["routes"], consumers)
+    for side, paths in consumers.items():
+        _regular(root, report[side], paths)
+    return covered
+
+
+def _abgleich_reparaturen(report, result):
+    """Die Korrektur muss auch im Codebericht erkennbar sein."""
+    for path, repair in report["repairs"].items():
+        old, new = result["B"], result["I"]
+        if repair["kind"] == "document":
+            _require(old["files"].get(path) == [], f"Ungebundener Dokumentstand fehlt im Codebericht: {path}")
+        else:
+            _require(f"{path} Datei fehlt" in old["gaps"], f"Frühere Dateilücke fehlt im Codebericht: {path}")
+        # Beim unveränderten Indexeintrag zur Neuanlage kann die Basis den Pfad
+        # aus dem Codeausschnitt auslassen. Eine genannte Bindung muss immer stimmen.
+        if path in old["files"] or repair["previous"] != repair["current"]:
+            _require(sorted(old["files"].get(path, [])) == repair["previous"],
+                     f"Frühere Dateibindungen weichen vom Codebericht ab: {path}")
+        _require(f"{path} Datei fehlt" not in new["gaps"] and f"{path} ohne Zuordnung" not in new["gaps"],
+                 f"Ungedeckte Zielwirkung im Codebericht: {path}")
+        if repair["current"]:
+            _require(sorted(new["files"].get(path, [])) == repair["current"],
+                     f"Neue Dateibindung weicht vom Codebericht ab: {path}")
+        else:
+            _require(path not in new["files"], f"Entfall widerspricht dem Codebericht: {path}")
+        for rid, owner in repair["owners"].items():
+            _require(new["requirements"].get(rid, {}).get("owner") == owner
+                     and (rid not in old["requirements"] or old["requirements"][rid].get("owner") == owner),
+                     f"Zuständigkeit im Codebericht für {rid} prüfen")
+
+
+def _zustandswirkung(root, gate, votes, proof=(), receipt=None):
     """Der Partner ermittelt auch die zulässigen Einzelsichtungen aus beiden Git-Bäumen."""
     basis, ziel = gate["basis"], gate["ziel"]
     if not any(_git(root, "ls-tree", "-z", rev, "--", "architektur/zustaende.json")
@@ -212,7 +324,10 @@ def _zustandswirkung(root, gate, votes):
     notes = gate.get("zustandsbelege", {})
     _require(isinstance(notes, dict) and notes.keys() == gaps,
              f"Einzelbelege zur Zustandswirkung prüfen: {sorted(gaps)}")
+    covered = _reparaturen(root, actual, notes, proof, receipt) if "repairs" in actual else set()
     for gap, note in notes.items():
+        if gap in covered:
+            continue
         _require(isinstance(note, dict) and note.get("stand") == f"{basis}..{ziel}"
                  and tickets.evidence(note.get("mandat")) and tickets.evidence(note.get("begruendung"))
                  and (note.get("pruefer"), note.get("original")) in votes,
@@ -220,11 +335,11 @@ def _zustandswirkung(root, gate, votes):
     return ids
 
 
-def _wirkung(root, gate, paths, ticket=None):
+def _wirkung(root, gate, paths, ticket=None, receipt=None):
     proof = ticket["proof"][2] if ticket else ()
     votes = {(row[2], row[3]) for row in proof if row[0] == "Votum Architektur"
              and row[1] in tickets.PASSED and row[4] == gate["ziel"]}
-    state_ids = _zustandswirkung(root, gate, votes)
+    state_ids = _zustandswirkung(root, gate, votes, proof, receipt)
     ids = set(state_ids or ())
     if "wirkung" not in gate:
         _require("suche" not in gate, "Quersuche ohne Wirkungsbericht")
@@ -247,6 +362,8 @@ def _wirkung(root, gate, paths, ticket=None):
         verified = state_ids is not None and "architektur/zustaende.json" in paths
         gaps.extend(g for g in reported if not (
             verified and g == "architektur/zustaende.json ohne Zuordnung"))
+    if state_ids is not None and "repairs" in gate["zustandswirkung"]:
+        _abgleich_reparaturen(gate["zustandswirkung"], result)
     if "suche" in gate:
         query = gate["suche"]
         report = quersuche(root, result, query["woerter"], query["unter"])
@@ -305,7 +422,7 @@ def _check(vorhaben, nummer, ticket, gate, stand=None):
     flags = ("--no-ext-diff", "--no-textconv", "--no-renames", "--ignore-submodules=none", "--name-only", "-z")
     paths = set(_git(root, "diff", *flags, basis, ziel, "--").split("\0")) - {""}
     _require(paths == _scope(gate.get("pfade"), "Lieferpfade"), "Lieferdiff und gesichtete Pfade weichen ab")
-    _wirkung(root, gate, paths, ticket)
+    _wirkung(root, gate, paths, ticket, receipt)
 
     # Auch zwischenzeitliche, wieder zurückgenommene Produktänderungen zählen.
     changes = _git(root, "log", "--format=", "--no-show-signature", "--diff-merges=first-parent",
@@ -355,7 +472,7 @@ def historisch(vorhaben, ticket, gate, stand=None):
     try:
         nummer = ticket["path"].name.partition("-")[0]
         return _check(vorhaben, nummer, ticket, gate, stand), []
-    except (OSError, subprocess.SubprocessError, KeyError, TypeError, IndexError, ValueError, AttributeError) as error:
+    except (OSError, subprocess.SubprocessError, KeyError, TypeError, IndexError, ValueError, AttributeError, RecursionError) as error:
         return None, [f"Quittung prüfen: {error}"]
 
 
@@ -365,7 +482,7 @@ def pruefen(vorhaben: Path, nummer: str, ticket: dict, freigabe: dict) -> list[s
         _check(vorhaben, nummer, ticket, freigabe)
     except (OSError, subprocess.SubprocessError) as error:
         return [f"lokale Git-Prüfung fehlgeschlagen: {error}"]
-    except (KeyError, TypeError, IndexError, ValueError, AttributeError) as error:
+    except (KeyError, TypeError, IndexError, ValueError, AttributeError, RecursionError) as error:
         return [f"Lieferstand prüfen: {error}"]
     return []
 

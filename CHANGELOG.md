@@ -2,6 +2,40 @@
 
 Die Einträge führen zu den Entscheidungen und Git-Ständen im Katalog. Frühere Commit-IDs beziehen sich auf das lokale Ursprungsrepository. Die Quell-IDs von Matt Pocock und die Katalog-IDs sind getrennte Versionsreihen. [Einbindung und Updates](README.md#in-ein-projekt-übernehmen) · [Entscheidungsregister](docs/adr/README.md)
 
+## 20. Dezember 2026
+
+[ADR 0037](docs/adr/0037-lieferkoordination.md) · [Lieferkoordination](shared/knowledge/lieferkoordination.md) prüft vorab Basis und Branchregel, setzt unabhängige Aufträge fort und grenzt Berichtskorrekturen ein. Der [Basisvergleich](shared/tools/basisvergleich.py) belegt den Beitrag bei weitergezogener Basis. Neutrale Verweise schützen vor vorzeitigem Issue-Abschluss am Standardbranch und bei fehlendem Mandat.
+
+## 19. Dezember 2026
+
+[ADR 0036](docs/adr/0036-lieferung-mit-mandat.md), Nachtrag Issue-Abschluss · Der PR-Text verweist mit `Closes #<Nummer>` auf jedes gelieferte Issue. Nennt das Mandat den Issue-Abschluss, schließt die liefernde Rolle ungebundene Issues nach dem Merge selbst, gebundene gehen über den Exportweg an den Betreiber, mit PR, Merge-Commit und Restpunkten, auch wenn die Basis nicht der Standardbranch ist.
+
+## 18. Dezember 2026
+
+[ADR 0036](docs/adr/0036-lieferung-mit-mandat.md), Nachtrag Parallelbetrieb · Getrennte Bündel ohne große technische Überlappung laufen auf Nutzerwunsch parallel in eigenen liefernden Hauptsitzungen, je mit eigenem PR. Ein Koordinator gibt Folgetickets nach dem Merge ihrer Blocker frei.
+
+[ADR 0036](docs/adr/0036-lieferung-mit-mandat.md), Nachtrag · Konfliktdateien gehen vor der Auflösung ins Wirkungsinventar, ihre Auflagen gelten. Die Schlussprüfung läuft parallel zu den Checks. Pflichtchecks zählen auf jedem lokalen Runner mit dem Label des Mandats. Ein instabiler Test außerhalb des Diffs, der an der Basis grün war, erlaubt eine Wiederholung am selben Kopf.
+
+## 17. Dezember 2026
+
+[ADR 0036](docs/adr/0036-lieferung-mit-mandat.md) · Fachlich zusammenhängende Tickets gehen als ein Bündel in einen Durchlauf und einen PR. Nennt das Projekt ein Liefermandat, eröffnet die liefernde Rolle als Hauptsitzung den PR selbst. Sie approvt und mergt ihn erst bei grünen Pflichtchecks und `bestätigt` der Schlussprüfung am selben Kopf.
+
+[ADR 0035](docs/adr/0035-wirkungsinventar.md) · Vor dem Bau hält die Solution ein [Wirkungsinventar](shared/knowledge/wirkungsinventar.md) fest: wer denselben Wert schreibt, liest, prüft oder ableitet. Der Implementierer beantwortet vor jedem Commit und jeder Korrektur feste Leitfragen. Die Schlussprüfung kennzeichnet Inventarlücken.
+
+[ADR 0034](docs/adr/0034-bereichswissen-laden.md) · Die Solution beantwortet Bereichsfragen im Sichtwechsel und lädt dafür Rolle und Akte des Bereichs selbst. Eine eigene Instanz startet nur noch für die unabhängige Schlussprüfung je Lieferung und für Recherchen. Die Prüfwege bis zur Solution bleiben vollständig.
+
+[ADR 0033](docs/adr/0033-fachsitzungen.md) · [Fachsitzungen](shared/knowledge/fachsitzungen.md) bleiben je Mandat über Tickets hinweg erreichbar. Der lokale Index trennt Fragen und sperrt konkurrierende Starts.
+
+[ADR 0032](docs/adr/0032-historische-dateibindungen.md) · Architektur und Entwicklung prüfen [historische Fehlbindungen](shared/knowledge/altbindungen.md) je Pfad und ID am tatsächlichen Lieferdiff. Der Bericht behält alle Meldungen. Eigentümer belegen Nachfolge und frühere Verbraucher im Original.
+
+[Bestandsissues](setups/entwicklung/knowledge/github.md#wie-bleibt-ein-bestehendes-original-erhalten) lassen sich mit getrennter Sichtung und bestätigter Statusrückmeldung übernehmen. Die Beschreibung bleibt erhalten.
+
+[ADR 0031](docs/adr/0031-ticketkontext-und-rueckweg.md) · [Ticketkontext](setups/entwicklung/knowledge/ticketkontext.md) verbindet den bestätigten Plan mit Rollen, Fachakten und Prüfpfaden. Der Hauptchat darf den Bau ausdrücklich übernehmen. Einwände und spätere Auflagen bleiben bis zur Gegenprobe und erneuten unabhängigen Prüfung offen. Bestehende GitHub-Issues lassen sich ohne Schreibzugriff vergleichen.
+
+## 16. Dezember 2026
+
+[ADR 0030](docs/adr/0030-beratung-und-belegpfade.md) · Die Umsetzung liest vorhandene Belege direkt. Eigentümer prüfen neue Nutzung und kombinierte Wirkung. Der [Belegpfad](setups/architektur/knowledge/belegpfad.md) verbindet Kriterien und Zustandsrollen mit Dateien und JS/TS-Deklarationen am Commit. Version 1 des Zustandsindex unterstützt optionale Zwecke. Für die Übernahme neuer Zweckangaben zuerst die Werkzeuge aktualisieren.
+
 ## 14. Dezember 2026
 
 [ADR 0029](docs/adr/0029-rueckfragen-und-issue-kontexte.md) · [Klärungsrunde und Issue-Übergabe](docs/entwicklung/skillwege.md). Der Lotse nimmt offene Fragen und Folgeaufträge wieder auf. Die Ticketwerkzeuge unterscheiden Gespräch und Bau. Sammelissues prüfen die erklärte Kontextliste. Die Anleitung zur Projektübernahme korrigiert die Optionen für separat installierte Skillkopien.

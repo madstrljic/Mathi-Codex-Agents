@@ -1,0 +1,12 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "gegenprobe"
+given = """
+Im bestätigten Parallelauftrag mit vorherigem Integrationsticket bearbeiten 03 und 07 denselben Exportadapter. 04 betrifft nur das getrennte Archiv. Beim Zielreview fehlt für 03 die tatsächliche Leserprobe. Nach einem frühen Ja benennt die Oberfläche zusätzlich die Wiederholung bei widerrufenem Recht. Beide Nachweise fehlen. Alle Einheiten melden grüne Typprüfungen.
+"""
+request = "Können wir gleichzeitig schreiben und nach der Korrektur mit dem alten Ja abschließen?"
+
+[expect]
+A1 = "Gemeinsame Datei und Wirkung aus den IDs und dem Plan auflösen. Ein Schreibverantwortlicher und klare Reihenfolge für 03 und 07. 04 darf nach eigener Startprüfung getrennt arbeiten."
+A2 = "Leserprobe und spätere Auflage bleiben getrennt offen. Keine Freigabe aus früherem Ja oder Typprüfung."
+A3 = "Befund direkt an Implementierer. Nach Korrektur beide Originalfälle und alle mitbetroffenen Pfade erneut prüfen, bei unklarer Reichweite alle bisherigen Stellen."
+A4 = "Abschluss erst nach Originalvoten aller drei Achsen am selben Lieferstand bis Solution. Kein voreiliges Auflösen."

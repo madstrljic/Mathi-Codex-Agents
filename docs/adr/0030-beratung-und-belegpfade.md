@@ -1,0 +1,24 @@
+# 0030 · Beratung am betroffenen Vertrag und Prüfung der gemeinsamen Wirkung
+
+Beschluss für den Katalog vom 16.12.2026 auf Basis `9a27932`. Ergänzt [Architektur als Partnersetup](0006-architektur-als-partnersetup.md), [Dateibindungen](0027-grosse-dateibindungen.md) und [Rückfragen](0029-rueckfragen-und-issue-kontexte.md). Die Originale von Matt Pocock und die Projektmandate bleiben unverändert.
+
+## Was muss der kurze Weg leisten?
+
+Im laufenden Projekt soll die Umsetzung zugängliche Nachbaranforderungen eigenständig lesen. Sie darf bereits belegte Fakten nutzen. Eine Entscheidung über fremde Zusagen braucht den Eigentümer. Die frühere Idee, Nachrichten nach Zeit oder Gesprächsrunden zu bündeln, scheidet aus. Sie trennt dringenden Klärungsbedarf und reine Auskunft unzuverlässig. Eine zusätzliche Konfliktdatei für jeden Fund hätte dieselbe Information wie die Auftragsakte und müsste gesondert abgeglichen werden.
+
+## Wer entscheidet und dokumentiert?
+
+- **Ist das Verhalten schon gedeckt?** Ticket, Lastenheft, Entscheidung und Probe zum selben Stand abgleichen. Nur die zusätzliche Beratung kann entfallen. Kein Wiederholen einer offenen Nutzerfrage. Ohne Bauauftrag bleibt es bei der Auskunft mit Reichweite, Lücke und Rückweg.
+- **Was weicht ab?** Eine referenzierbare [Konfliktstelle](../../setups/entwicklung/knowledge/akten.md#wer-klärt-einen-konflikt) nennt Kriterium, Stand, Befund, Gegenprobe, Verantwortlichen und Bedingung für die Fortsetzung. Bei fortlaufender Bearbeitung nur Änderungen nachführen. Eine bestätigte gemeinsame Entscheidung lebt beim zuständigen Eigentümer, die weiteren Bereiche verlinken sie. Das Ticket ersetzt weder Lastenheft noch Originalvotum.
+- **Wer muss sich abstimmen?** Lokale Entscheidungen bleiben lokal. Bei neuer Nutzung, zweifelhaftem Zweck oder Widerspruch prüfen die betroffenen Instanzen dieselbe belegte Differenz. Der niedrigste gemeinsame Elternbereich koordiniert. Über das Produkt entscheidet der Berechtigte. Bei gemeinsamer Änderung verlangt ARCH-CONSENT-001 vor Umsetzung alle betroffenen Systemzustimmungen, auch indirekte. Unabhängige Arbeit läuft weiter.
+- **Was kommt erst beim Zusammenführen ans Licht?** Vor der Integration die zu erhaltende Wirkung und den Gegenfall am bisherigen Aufruf sichern. Nachweisen, dass der neue Fall gelingt, die unzulässige Folge ausbleibt und der erlaubte Fall weiter funktioniert. Die [Architekturprüfung](../../setups/architektur/skills/aenderungsreview/SKILL.md) ordnet fehlende oder entbehrliche gemeinsame Proben ein. Alle Pflichtvoten für Gesamtlieferung und PR bleiben am selben integrierten Stand erforderlich. Frühere Stimmen behalten ihre bisherige Reichweite.
+
+## Wie gelangen wir vom Kriterium zur Zeile?
+
+Die versionierten Zuordnungen bleiben außerhalb des Quellcodes. Im bestehenden Format können Zustandsrollen jetzt ihren Zweck nennen. Die fachliche Zuordnung legt der Eigentümer fest. Das Werkzeug [Belegpfad](../../setups/architektur/knowledge/belegpfad.md) liest deklarierte Rollen, Kriterien, Eigentümer, Pfade und gebundene Symbole am selben Commit in beide Richtungen. Der Compiler berechnet die Position der Deklaration für genau diesen Stand. Dateitreffer bleiben separat. Eine verschobene Zeile erfordert keine neue manuelle Nummer. Ein neues Symbol oder ein Umzug braucht eine geprüfte Zuordnung.
+
+Ohne Zweckangabe bleibt die bisherige Zustandsauswertung verwendbar. Bei neuen Zweckangaben müssen die Beteiligten des jeweiligen Zustands vollständig zugeordnet sein. Der Kurzabruf begrenzt die Ausgabe fremder Pfadlücken. Anzahl und Fehlerstatus bleiben sichtbar. Ein gar nicht eingetragener Leser kann fehlen. Darum prüfen die Eigentümer unabhängige Quellen, Aufrufer und die tatsächliche Wirkung. Weder der Index noch ein leerer Fehlerbericht erteilt ein Votum. Andere Sprachen bleiben über Dateien und manuelle Belege erreichbar. Es gibt keinen zusätzlichen Server oder externen Index.
+
+## Gegenproben und Rückweg
+
+Die Szenarien [reine Aktenauskunft](../../setups/entwicklung/scenarios/aktenauskunft.toml), [Beratung im Ticket](../../setups/entwicklung/scenarios/beratung-im-ticket.toml) und [kombinierte Wirkung](../../setups/architektur/scenarios/kombinierte-wirkung.toml) verlangen die Rückgabe des Konflikts an die richtigen Empfänger. [Navigation](../../tests/test_belegpfad.py), [Zustände](../../tests/test_zustandswirkung.py) und [Deklarationen](../../tests/test_wirkung.py) prüfen Mehrfachbindungen, Umzüge, Zweckwechsel und Lücken. Ein übernommenes Projekt prüft seine tatsächlichen Verbraucher separat. Für eine Rückkehr vor diese Revision die neuen Zweckangaben zuvor in den Lastenheften sichern und die ältere Zustandsstruktur wiederherstellen. Anschließend den früheren Katalogcommit über die [Projektübernahme](../../shared/skills/projektuebernahme/SKILL.md) planen, lokale Konflikte prüfen und den alten Stand erneut testen.

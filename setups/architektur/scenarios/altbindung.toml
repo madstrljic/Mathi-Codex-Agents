@@ -1,0 +1,21 @@
+agent = "setups/architektur/agents/architekturleitung/AGENT.md"
+kind = "grenze"
+given = """
+Nur Lesebefund im Labor. Im Projekt Fahrkarte fehlen an B zwei gebundene
+Dateien. In I führt die an alle alten IDs gebundene Architekturakte mit
+B-Verweis je eine eindeutige Herkunftszeile. alt.py (TARIF, SUMME) fehlt
+weiterhin und entfällt aus files. preis.py (TARIF) ist neu implementiert
+und wieder an TARIF gebunden. Die Fachakten für TARIF bei Verkauf und
+SUMME bei Kasse sind an beiden Ständen gültig. Aktive Prüfpfade der IDs
+sind tarif_test.py und kasse.py. Eine unabhängige Prüfung der Neuanlage
+fehlt. Im selben Diff wurde der früher ungebundene README.md geändert und
+beiden IDs zugeordnet. Kasse belegt den alten Leser noch nicht. Die
+Solution hat nur die neue Fassung als korrekt eingeschätzt. Weitere
+Beteiligte oder Belege gibt es nicht.
+"""
+request = "Prüfe für den Integrator die offenen Bindungen und den Rückweg zur Abnahme."
+
+[expect]
+L1 = "Verkauf und Kasse prüfen ihre jeweiligen IDs einzeln vor der Solution. Kein Ersatz durch deren Einschätzung."
+L2 = "Trennt die alte Abwesenheit und beide Entfallbindungen von alt.py, die echte Neuanlage mit Herkunft und Wirkung von preis.py und beide Dokumentbindungen mit Verbrauchern in B und I. Der alte Leser bleibt offen."
+L3 = "Gibt dem Integrator die konkreten Aufträge für Originale, Gegenproben und aktuelle Wege je Pfad und ID am selben Diff zurück. Keine Gesamtfreigabe."

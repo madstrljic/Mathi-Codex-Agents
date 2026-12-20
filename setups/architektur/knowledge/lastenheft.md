@@ -8,6 +8,8 @@
 
 ## Funktionen und Anforderungen
 
+Wer schreibt, liest oder schützt denselben Zustand? Verknüpfe je Kriterium [Zweck und Rolle](zustandswirkung.md), beobachtbare Folge, unzulässige Nebenwirkung und gemeinsame Probe. Prüfe [Codeorte](belegpfad.md) am Bezugsstand. Zeilennummern dienen nur der Navigation.
+
 Bei externer [Suchbindung](suche.md) beginnt jede gültige Kriterienzeile mit ihrer eindeutigen ID. Verweise aus Spec und Ticket nennen ID, Belegpfad und Stand. Verlinke unabhängig geänderte Verträge bei breiten Prüfwegen als [eigene Belege](wirkung.md) unter demselben Eigentümer.
 
 | ID und Feature | Gewünscht und überprüfbares Kriterium | Beschlossen und Grundlage | Tatsächliches Verhalten, geprüfter Stand und Beleg |

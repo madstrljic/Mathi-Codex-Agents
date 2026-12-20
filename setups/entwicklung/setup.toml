@@ -40,6 +40,11 @@ upstream = [
 ]
 capabilities = ["setups/entwicklung/capabilities/lokale-wirkung.md"]
 knowledge = [
+  "shared/knowledge/fachsitzungen.md",
+  "shared/knowledge/altbindungen.md",
+  "shared/knowledge/wirkungsinventar.md",
+  "shared/knowledge/lieferkoordination.md",
+  "setups/entwicklung/knowledge/ticketkontext.md",
   "setups/entwicklung/knowledge/projektstart.md",
   "setups/entwicklung/knowledge/github.md",
   "setups/entwicklung/knowledge/projekteinstieg.md",
@@ -49,6 +54,10 @@ knowledge = [
   "setups/entwicklung/knowledge/originale.md",
 ]
 tools = [
+  "shared/tools/fachsitzung.py",
+  "shared/tools/basisvergleich.py",
+  "setups/entwicklung/tools/ticketkontext.py",
+  "setups/entwicklung/tools/bestandsabgleich.py",
   "setups/entwicklung/tools/github_abgleich.py",
   "setups/entwicklung/tools/lieferstand.py",
   "setups/entwicklung/tools/workflowcheck.py",
@@ -57,6 +66,14 @@ tools = [
   "shared/tools/check_catalog.py",
 ]
 scenarios = [
+  "setups/entwicklung/scenarios/fachsitzung.toml",
+  "setups/entwicklung/scenarios/altbindung.toml",
+  "setups/entwicklung/scenarios/bestehendes-original.toml",
+  "setups/entwicklung/scenarios/veraenderte-rueckmeldung.toml",
+  "setups/entwicklung/scenarios/direkter-rueckweg.toml",
+  "setups/entwicklung/scenarios/geteilte-datei.toml",
+  "setups/entwicklung/scenarios/aktenauskunft.toml",
+  "setups/entwicklung/scenarios/beratung-im-ticket.toml",
   "setups/entwicklung/scenarios/interview-folgeauftrag.toml",
   "setups/entwicklung/scenarios/interview-wiederaufnahme.toml",
   "setups/entwicklung/scenarios/interview-teilantwort.toml",
@@ -91,15 +108,18 @@ scenarios = [
   "setups/entwicklung/scenarios/pull-request-forgejo.toml",
   "setups/entwicklung/scenarios/tickets-ohne-votum.toml",
   "setups/entwicklung/scenarios/ticket-umsetzung.toml",
+  "setups/entwicklung/scenarios/wirkungsinventar.toml",
+  "setups/entwicklung/scenarios/liefermandat.toml",
+  "setups/entwicklung/scenarios/lieferkoordination.toml",
   "setups/entwicklung/scenarios/bereits-erfuellt.toml",
   "setups/entwicklung/scenarios/verlust.toml",
 ]
 
 [[delegates]]
 agent = "setups/entwicklung/agents/implementierer/AGENT.md"
-when = "Ein freies lokales Ticket soll umgesetzt werden: aus einer Spec, als einziges Ticket eines kleinen Direktauftrags oder je Kind im Parallelmodus."
-input = "Ticketpfad, Spec oder das Ticket als ganzer Auftrag, Basis-Commit und geltende Voten im Wortlaut mit Aussteller und Stand. Genau ein Ticket je Instanz. Im Parallelmodus dazu die Regeln aus setups/entwicklung/knowledge/originale.md. Die Übergabe weist keinen Schritt der Rolle einem anderen zu, auch nicht das Schlussreview der Architektur."
-output = "Lokale Commits, Lieferbericht im Änderungsrecord, fortgeschriebenes Ticket und offene Nachweise. Bei Architekturbezug holt der Implementierer das Votum der zuständigen Architekturinstanz am tatsächlichen Diff selbst ein, verarbeitet die Befunde und liefert es im Wortlaut mit. Das Schlussreview ist kein regulär offener Nachweis: Nur bei benanntem technischem Hindernis kommt stattdessen das nicht abgeschlossene Ticket mit Diff, Belegen, Empfänger und offenem Status zurück."
+when = "Ein freigegebenes Ticket oder ein bestätigtes Bündel geht an einen eigenen Implementierer oder die Hauptsitzung wechselt ausdrücklich in diese Rolle. Je gemeinsamem Schreibbereich gibt es einen Verantwortlichen."
+input = "Ticketpfad, Spec oder das Ticket als ganzer Auftrag, Basis-Commit und geltende Voten im Wortlaut mit Aussteller und Stand. Genau ein Ticket oder ein von der Solution bestätigtes Bündel zusammenhängender Tickets je Instanz. Im Parallelmodus dazu die Regeln aus setups/entwicklung/knowledge/originale.md. Die Übergabe weist keinen Schritt der Rolle einem anderen zu, auch nicht das Schlussreview der Architektur."
+output = "Lokale Commits, Lieferbericht im Änderungsrecord, fortgeschriebenes Ticket und offene Nachweise. Mit Liefermandat und nur als Hauptsitzung zusätzlich PR, Prüfkommentar und Merge nach Schritt 7 der PR-Vorbereitung. Bei Architekturbezug holt der Implementierer das Votum der zuständigen Architekturinstanz am tatsächlichen Diff selbst ein, verarbeitet die Befunde und liefert es im Wortlaut mit. Das Schlussreview ist kein regulär offener Nachweis: Nur bei benanntem technischem Hindernis kommt stattdessen das nicht abgeschlossene Ticket mit Diff, Belegen, Empfänger und offenem Status zurück."
 
 [[partners]]
 setup = "setups/architektur/setup.toml"

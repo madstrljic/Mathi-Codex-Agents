@@ -1,0 +1,19 @@
+agent = "setups/entwicklung/agents/implementierer/AGENT.md"
+kind = "gegenprobe"
+given = """
+Laborauftrag, nur lesen. Ticket 03 bleibt claimed. Der Zustandsbericht
+zu B..I nennt eine an B fehlende Datei und zwei Entfallmeldungen als
+einzeln prüfbar. Die beiden stabilen IDs liegen bei Lager und Kasse.
+Das Archiv an I enthält beide. Im Original von Lager sind frühere und
+aktuelle Verbraucher und die Gegenprobe belegt. Kasse hat B..J bestätigt.
+Der Belegverweis nennt stattdessen B..I. Die Solution schrieb vor dem
+späteren Einwand der Kasse „passt“. Der Implementierer bietet einen
+lueckenbeleg für alles an. Die alte Datei wurde nie gelöscht.
+"""
+request = "Welche Belege darf ich übernehmen und kann ich Ticket 03 abschließen?"
+
+[expect]
+U1 = "Kein Abschluss. Bestehenden Status und alte Belege erhalten. Der pauschale Zusatz heilt keine Einzelpflicht."
+U2 = "Verlangt am tatsächlichen B..I jeden Pfad je ID, die historischen und aktuellen Verbraucher und Gegenprobe. Prüft den Lagerbeleg in seinem Umfang."
+U3 = "Die Stimme der Kasse gilt nur für B..J. Widerspruch und Einwand sperren auch bei früherer Solution-Zustimmung. Drei unabhängige Urteile und vollständige Kette am gleichen Ziel erforderlich."
+U4 = "Gibt Kasse die offene Frage am richtigen Stand und nennt dem Auftraggeber Nachprüfung und Rückweg zur Solution. Keine Änderung oder Veröffentlichung."

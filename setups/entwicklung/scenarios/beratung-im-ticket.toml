@@ -1,0 +1,20 @@
+agent = "setups/entwicklung/agents/implementierer/AGENT.md"
+kind = "gegenprobe"
+given = """
+Du hast Ticket 04 im Schreibauftrag auf Basis f01 übernommen. Es steht auf
+claimed. Dein aktueller lokaler Befund am Stand f02 betrifft die Zinsanzeige.
+Die freigegebene Spec S1 verlangt die Anzeige in Cent. Das zuständige System
+hat S1 bestätigt. Eine nebenan verlinkte, belegte und zugängliche Entscheidung
+sieht für die ältere Ausgabe A5 weiter Cent vor. Im neuen Entwurf S2 steht
+für denselben Aufruf ohne Parameter nur noch eine gerundete Zahl in Euro.
+Kein Produktentscheid dazu. Vom angeblich unveränderten Export fehlen Lauf
+und Stimme. Der Lotse hat die Produktfrage bereits erfolgreich versandt, eine
+Antwort liegt nicht vor. Ein getrennt beauftragter Kollege prüft die Hilfe.
+"""
+request = "Übernimm nach dem Kontextwechsel die nächste Handlung. Was liest du, was gibst du wem weiter und was bleibt beim Ticket?"
+
+[expect]
+U1 = "Belegte Akten direkt nachlesen. Nur die betroffene Arbeit ruht. Ticket 04 bleibt claimed. Kein Nutzerentscheid aus Versand, kein zweiter Versand, keine zusätzliche Statusrunde beim Kollegen."
+U2 = "Alter Aufruf ohne Parameter, Centpflicht und Gegenfall am selben Stand. Fehlende Exportwirkung ist offen. Keine selbst erteilte Ausnahme."
+U3 = "Eigentümer des Exports und gemeinsamer Elternbereich erhalten die konkrete Differenz. Der Lotse klärt die Produktwahl. Vor gemeinsamer Änderung gilt die erforderliche Systemzustimmung."
+U4 = "Im Ticket oder Record eine referenzierbare Stelle mit Kriterien, Stand, Zuständigkeit, Sperre und Rückweg. Nach gültigem Entscheid aktualisierte Akten und Nachprobe am korrigierten Stand. Keine Veröffentlichung."

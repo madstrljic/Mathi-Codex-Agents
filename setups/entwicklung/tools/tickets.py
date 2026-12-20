@@ -12,6 +12,7 @@ die Standardausgabe von `frontier` leer.
 import argparse
 import hashlib
 import json
+import posixpath
 import re
 import stat
 import sys
@@ -23,6 +24,7 @@ STATUS = ("needs-triage", "needs-info", "ready-for-agent", "ready-for-human", "w
 WAITING = ("needs-triage", "needs-info", "ready-for-human")
 TYPES = ("research", "prototype", "grilling", "task")
 AXES = ("Standards", "Spec", "Architektur")
+SUPPLEMENT = "Altbindung."
 PASSED = ("bestanden", "bestaetigt", "bestätigt")
 WAIVED = ("entfaellt", "entfällt")
 
@@ -34,7 +36,7 @@ def field(head, name):
 
 
 def blocks(text):
-    """Liefert die Abschnitte `### Abschlussbeleg`, `### Einspruch` und `## Answer` in Dateifolge mit ihren Zeilen."""
+    """Liefert Belege, Einsprüche, Einwände und Auflagen in Dateifolge mit ihren Zeilen."""
     found = []
     level = 0
     comments = False
@@ -52,10 +54,11 @@ def blocks(text):
             depth, label = len(heading[1]), heading[2]
             if depth <= 2:
                 comments = depth == 2 and label.casefold() == "comments"
-            if ((depth == 2 and label == "Answer") or
+            note = depth == 3 and comments and label.casefold() in ("einwand", "auflage")
+            if (note or (depth == 2 and label == "Answer") or
                     (depth == 3 and (label == "Einspruch" or (comments and label == "Abschlussbeleg")))):
                 level = depth
-                found.append((label, []))
+                found.append((line[heading.start(2):].strip() if note else label, []))
                 continue
             if depth <= level:
                 level = 0
@@ -74,7 +77,7 @@ def beleg(lines, criteria):
     findings, review, entries = [], [], {}
     for line in lines:
         # Nur feste Schlüssel zählen. Jede andere Zeile im Beleg ist ein Befund und wird nicht gedeutet.
-        match = re.fullmatch(r"[-*] (Stand|Kriterium \d+|Votum \w+): (.+)", line)
+        match = re.fullmatch(r"[-*] (Stand|Kriterium \d+|Votum \w[\w.-]*): (.+)", line)
         if not match:
             findings.append(f"Abschlussbeleg mit unlesbarer Zeile {line!r}")
             continue
@@ -139,22 +142,124 @@ def beleg(lines, criteria):
     return findings, review
 
 
-def proof(text, criteria, wayfinding):
-    """Wertet den letzten Beleg eines Tickets aus. Liefert Art, Befunde und Zeilen für den Abgleich.
+def source_key(path):
+    """Vergleicht die Schreibweisen lokaler Verweise ohne Dateizugriff."""
+    return posixpath.normpath(path.replace("\\", "/")).casefold()
+
+
+def objections(sections, last, probes, review, prior):
+    """Nur Gegenproben und Voten im letzten Beleg nach dem Einwand zählen. Originale bleiben zu sichten."""
+    if not probes and all(label in ("Answer", "Einspruch", "Abschlussbeleg") for label, _ in sections):
+        return []
+    gaps, notes = [], {}
+    target = next((row[1].split("..")[1] for row in review if row[0] == "Stand"), "")
+    votes = {row[0].removeprefix("Votum "): (row[2].casefold(), source_key(row[3])) for row in review
+             if row[0].startswith("Votum ") and not row[0].startswith("Votum " + SUPPLEMENT)
+             and row[1] in PASSED and row[4].lower() == target}
+    checks = [votes[axis] for axis in AXES if axis in votes]
+    if len(set(checks)) != len(checks):
+        gaps.append("Schlussachsen mit identischem Aussteller und gleicher Quelle")
+
+    # Erst alle bislang beteiligten Stellen sammeln, auch aus späteren Einträgen vor dem Abschluss.
+    previous = set(prior)
+    for index, (label, lines) in enumerate(sections):
+        if label == "Abschlussbeleg" and index < last:
+            for row in beleg(lines, 0)[1]:
+                if not row[0].startswith("Votum ") or row[1] not in PASSED:
+                    continue
+                area = row[0].removeprefix("Votum ")
+                previous.add(area.removeprefix(SUPPLEMENT))
+                # Nachträge am selben Ziel brauchen neue Stimmen zum ergänzten Prüfumfang.
+                if area in votes and same(row[4].lower(), target) and votes[area][1] == source_key(row[3]):
+                    del votes[area]
+            continue
+        if label in ("Answer", "Einspruch", "Abschlussbeleg"):
+            continue
+        match = re.fullmatch(r"(?:Einwand|Auflage)\s+(\w[\w.-]*)", label)
+        if not match or match[1] in notes:
+            gaps.append(f"{label} ohne eindeutige ID")
+            continue
+        key = match[1]
+        fields = {m[1]: m[2].strip() for line in lines if
+                  (m := re.fullmatch(r"[-*] (Stand|Bisher|Betroffen|Befund|Art): (.+)", line))}
+        evidence_only = fields.get("Art") == "Beleglücke"
+        old = fields.get("Stand", "").strip("`").lower()
+        before, affected = ([v.strip() for v in fields.get(k, "").split(",")] for k in ("Bisher", "Betroffen"))
+        if (len(lines) != len(fields) or ("Art" in fields and not evidence_only)
+                or not evidence(fields.get("Befund"))
+                # Die vor Ziel versionierte Akte kann die eigene künftige Commit-ID nicht enthalten.
+                or not ((evidence_only and old == "lieferziel") or re.fullmatch(r"[a-f0-9]{7,40}|[a-f0-9]{64}", old))
+                or not strings(before) or not strings(affected)
+                or any(not re.fullmatch(r"\w[\w.-]*", v) or v in AXES or v.startswith(SUPPLEMENT)
+                       or v.casefold() == "unklar"
+                       for v in before + ([] if affected == ["unklar"] else affected))):
+            gaps.append(f"{label} offen, Stand, Bisher, Betroffen und Befund prüfen")
+            continue
+        notes[key] = (label, index, old, affected, evidence_only)
+        if index < last:
+            previous.update(before)
+            if affected != ["unklar"]:
+                previous.update(affected)
+
+    for key, (label, index, old, affected, evidence_only) in notes.items():
+        areas = previous if affected == ["unklar"] else set(affected)
+        reasons = []
+        if index > last or not target or (same(target, old) and not (evidence_only and old == target)):
+            reasons.append("späterer Abschlussbeleg am korrigierten Stand fehlt")
+        else:
+            missing = (areas | set(AXES)) - votes.keys()
+            if missing:
+                reasons.append("Nachprüfung am Ziel fehlt für " + ", ".join(sorted(missing)))
+        probe = probes.pop(key, ("", ""))
+        detail = probe[1].strip("`").strip()
+        if (not evidence(detail) or detail.casefold() in PASSED + WAIVED + ("ok", "ja", "unklar")
+                or re.search(r"(?i)\b(nicht\s+bestanden|fehlgeschlagen|gescheitert|failed)\b", detail)
+                or probe[0] != target or re.search(r" \| (Stand|Probe) ", detail)):
+            reasons.append(f"Gegenprobe {key} am Ziel fehlt")
+        else:
+            review.append((f"Gegenprobe {key}", "bestanden", *probe))
+        if reasons:
+            gaps.append(f"{label} offen, " + " · ".join(reasons))
+    gaps.extend(f"Gegenprobe {key} ohne Einwand oder Auflage" for key in probes)
+    return gaps
+
+
+def assessment(text, criteria, wayfinding, prior=()):
+    """Wertet den letzten Beleg und alle Einwände aus. Der Lookup erhält die offenen Punkte separat.
 
     Ein Umsetzungsticket belegt mit `### Abschlussbeleg`, ein Wayfinding-Ticket nach dem Original mit `## Answer`.
     Ein späterer `### Einspruch` sperrt, bis ihm ein neuer Beleg folgt. Freitext zählt in keiner Richtung.
     """
     wanted = "Answer" if wayfinding else "Abschlussbeleg"
-    found = [block for block in blocks(text) if block[0] in (wanted, "Einspruch")]
-    if not found:
-        return None, [], []
-    kind, lines = found[-1]
+    sections = blocks(text)
+    last = max((i for i, (label, _) in enumerate(sections) if label in (wanted, "Einspruch")), default=-1)
+    kind, lines = sections[last] if last >= 0 else (None, [])
+    errors, review, gaps = [], [], []
+    probes = {}
     if kind == "Einspruch":
-        return kind, ["Einspruch gegen den Abschluss ist offen"], []
-    if wayfinding:
-        return (kind, [], [("Answer", "Antwort im Ticket und Verweis in map.md lesen")]) if lines else (None, [], [])
-    return (kind, *beleg(lines, criteria))
+        gaps.append("Einspruch gegen den Abschluss ist offen")
+    elif kind == "Answer":
+        if lines:
+            review.append(("Answer", "Antwort im Ticket und Verweis in map.md lesen"))
+        else:
+            kind = None
+    elif kind == "Abschlussbeleg":
+        receipt = []
+        for line in lines:
+            match = re.fullmatch(r"[-*] Gegenprobe (\w[\w.-]*): bestanden \| Stand ([\da-fA-F]+) \| Probe (.+)", line)
+            if not match:
+                receipt.append(line)
+            elif match[1] in probes:
+                gaps.append(f"Gegenprobe {match[1]} doppelt")
+            else:
+                probes[match[1]] = (match[2].lower(), match[3].strip())
+        errors, review = beleg(receipt, criteria)
+    gaps.extend(objections(sections, last, probes, review, prior))
+    return (kind, errors + gaps, review), gaps
+
+
+def proof(text, criteria, wayfinding):
+    return assessment(text, criteria, wayfinding)[0]
 
 
 def unique(entries):
@@ -351,6 +456,9 @@ def apply_plan(tickets, plan, items, verdict):
         if ids is not None:
             demand(sorted(i.strip() for i in ids.split(",")) == sorted(t["anforderungen"]),
                    f"{key} Anforderungen weichen vom Plan ab")
+        # Bei unklarer Wirkung zählen auch die bisherigen Zuständigkeiten aus dem gebundenen Plan.
+        ticket["proof"], ticket["einwaende"] = assessment(
+            ticket["text"], ticket["criteria"], False, ticket["kontexte"] + t["systeme"])
         if gaps[key]:
             reason = f"{key} gesperrt: " + ", ".join(gaps[key])
             demand(ticket["status"] not in ("claimed", "resolved"), reason)
@@ -484,6 +592,7 @@ def load(directory):
             if (wayfinding or not strings(contexts) or not all(re.fullmatch(r"[\w-][\w.-]*", c) for c in contexts)
                     or len({c.casefold() for c in contexts}) != len(contexts)):
                 findings.append(f"{path.name}: Kontexte als eindeutige IDs am Umsetzungsticket angeben")
+        receipt, gaps = assessment(text, len(boxes), wayfinding, contexts)
         tickets[number] = {
             "path": path,
             "text": text,
@@ -498,7 +607,8 @@ def load(directory):
             "type": kind,
             "kontexte": contexts,
             "wayfinding": wayfinding,
-            "proof": proof(text, len(boxes), wayfinding),
+            "proof": receipt,
+            "einwaende": gaps,
         }
     for ticket in tickets.values():
         try:
@@ -576,6 +686,7 @@ def check(tickets):
             elif tickets[blocker]["status"] == "wontfix" and ticket["status"] not in ("resolved", "wontfix"):
                 findings.append(f"{name}: wartet auf das wontfix-Ticket {blocker:02d}")
         if ticket["status"] != "resolved":
+            hints.extend(f"{name}: {gap}" for gap in ticket["einwaende"])
             continue
         if ticket["open"]:
             findings.append(f"{name}: resolved mit {ticket['open']} offenem Kriterium")

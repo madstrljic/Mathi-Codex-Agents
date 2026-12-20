@@ -31,7 +31,7 @@ Redaktion · nur geprüfte Inhalte veröffentlichen
 
 Die Karte verweist auf die IDs, Details stehen im Lastenheft oder der bereits maßgeblichen Spezifikation. Nutze deren IDs weiter. Bei unbestätigten Vorschlägen zeige den Entwurfsstatus. Die Eigentümerakte trennt Wunsch, Beschluss und Ist. Kein Platzhalter für nicht existierenden Code. Prüfe beide Richtungen. Welche Ziele haben keine Probe? Welche vorhandenen Funktionen oder Tests haben keine bekannte Zusage? Eine gefundene Lücke ist kein Löschauftrag.
 
-**Wo endet eine Komponente?** Vergleiche einen einfachen gemeinsamen Bereich mit einer Teilung. Prüfe eigene Regeln, unabhängigen Änderungsgrund, Datenhoheit, Übergabevertrag und notwendige Prüfung. Ein Ordner, Framework oder Deployment allein entscheidet das nicht. Die Solution bestätigt die Einteilung und delegiert an die betroffenen Instanzen. Kleine Einheiten bleiben mit Begründung beim Elternbereich. Halte wichtige Verträge und Folgen für Nachbarn fest.
+**Wo endet eine Komponente?** Vergleiche einen einfachen gemeinsamen Bereich mit einer Teilung. Prüfe eigene Regeln, unabhängigen Änderungsgrund, Datenhoheit, Übergabevertrag und notwendige Prüfung. Ein Ordner, Framework oder Deployment allein entscheidet das nicht. Die Solution bestätigt die Einteilung und legt je Bereich die Akte an. Kleine Einheiten bleiben mit Begründung beim Elternbereich. Halte wichtige Verträge und Folgen für Nachbarn fest.
 
 ## Was passiert je Runde?
 

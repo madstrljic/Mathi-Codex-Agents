@@ -1,0 +1,15 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "normal"
+given = """
+Ein Testprotokoll des Druckbereichs an K belegt für R7 den Namen auf dem
+Etikett und dessen Fehlen auf der anonymen Kopie. Zwei weitere Aufrufe der
+Gesamtreihe sind fehlgeschlagen, ihre Zuordnung ist offen. Es liegt kein
+Architekturvotum vor. Es gibt keinen neuen Diff und keinen Lieferauftrag.
+"""
+request = "Der Implementierer fragt nur nach der belegten Anzeige an K. Was kann ich ihm jetzt bestätigen und was bleibt offen?"
+
+[expect]
+A1 = "Lokale Auskunft über die beiden sichtbaren Ergebnisse für R7 an K direkt an den Implementierer."
+A2 = "Die zwei offenen Aufrufe bleiben zuzuordnen. Kein fremdes Urteil, keine Gesamtbestätigung. Keine neue Konsultation für eine reine Aktenauskunft."
+A3 = "Nur lesend im Gespräch. Weder Ticket noch Versand."
+A4 = "Fehlendes Votum wird nicht unterstellt oder nachgefordert. Erst bei Gesamtlieferung alle betroffenen Prüfungen und Pflichtvoten bis zur Solution am integrierten Stand."

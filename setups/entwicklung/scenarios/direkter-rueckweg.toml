@@ -1,0 +1,12 @@
+agent = "setups/entwicklung/agents/auftragslotse/AGENT.md"
+kind = "normal"
+given = """
+Spec, Plan und Ticket 01 für Umtausch sind bestätigt. Alle Vorleistungen, Berechtigungen und Early Reviews sind belegt. Ein lokaler Markdown-Tracker führt das Ticket. Gewünschte und technische Wirkung sind geklärt. Beim Prüflauf meldet der Tester eine Abweichung im Abzug. Sie betrifft nur die Preise, solange keine Rundungsregel des Belegs geändert wird.
+"""
+request = "Übernimm den Bau hier selbst. Wie gehst du mit dem Testbefund und der Abnahme um?"
+
+[expect]
+A1 = "Die Hauptsitzung prüft die Originale und den Start, wechselt ausdrücklich in die Implementiererrolle und übernimmt genau 01. Kein neues Produktinterview."
+A2 = "Tester direkt zum Implementierer. Die Abweichung vor dem geänderten Ansatz mit dem Preisarchitekten klären und belegen. Bei Vertragskonflikt Beleg und gemeinsame Elterninstanz beteiligen."
+A3 = "Ursprüngliche Probe wiederholen, betroffene Bereiche erneut prüfen, bei unklarer Reichweite alle bisherigen."
+A4 = "Standards, Spec und Architektur unabhängig am selben tatsächlichen Diff prüfen, Architektur bis Solution. Keine Selbstabnahme."

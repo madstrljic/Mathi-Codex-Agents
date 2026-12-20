@@ -16,22 +16,46 @@ const strings = xs => Array.isArray(xs) && xs.every(x => typeof x === 'string' &
 const decode = bytes => new TextDecoder('utf-8', {fatal: true}).decode(bytes);
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 
+function outsideProject(file) {
+  const rel = path.relative(fs.realpathSync('.'), file);
+  return path.isAbsolute(rel) || rel.startsWith('..' + path.sep);
+}
+
 function compiler() {
   const name = process.env.ARCH_TYPESCRIPT || '';
   if (!path.isAbsolute(name)) throw Error('ARCH_TYPESCRIPT fehlt oder ist nicht absolut');
   const real = fs.realpathSync(name);
-  const rel = path.relative(fs.realpathSync('.'), real);
-  if (!(path.isAbsolute(rel) || rel.startsWith('..' + path.sep)) ||
-      !real.endsWith('.js') || !fs.statSync(real).isFile()) {
+  if (!outsideProject(real) || !real.endsWith('.js') || !fs.statSync(real).isFile()) {
     throw Error('ARCH_TYPESCRIPT muss eine vertrauenswürdige JS-Datei außerhalb des Projekts sein');
   }
   return require(real);
 }
 
+function externalGit() {
+  const windows = process.platform === 'win32';
+  for (const dir of (process.env.PATH || '').split(path.delimiter)) {
+    if (!path.isAbsolute(dir) || (windows && path.parse(dir).root.length === 1)) continue;
+    const file = path.join(dir, windows ? 'git.exe' : 'git');
+    if (!outsideProject(file) || !fs.existsSync(file)) continue;
+    try {
+      const real = fs.realpathSync(file);
+      fs.accessSync(real, fs.constants.X_OK);
+      if (outsideProject(real) && fs.statSync(real).isFile()) return real;
+    } catch (error) {
+      if (!['EACCES', 'ENOENT', 'EPERM'].includes(error.code)) throw error;
+    }
+  }
+  throw Error('Git über absoluten PATH-Eintrag außerhalb des Projekts erforderlich');
+}
+
+let gitPath;
+const gitEnv = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^GIT_/i.test(key)));
+
 function git(args, input) {
   // Ältere Git-Versionen kennen --no-lazy-fetch noch nicht. Auch dort bleibt jeder Transport gesperrt.
-  return execFileSync('git', ['--no-replace-objects', ...args], {
-    env: {...process.env, GIT_NO_LAZY_FETCH: '1', GIT_ALLOW_PROTOCOL: ''},
+  gitPath ??= externalGit();
+  return execFileSync(gitPath, ['--no-replace-objects', '-c', 'core.fsmonitor=false', ...args], {
+    env: {...gitEnv, GIT_NO_LAZY_FETCH: '1', GIT_ALLOW_PROTOCOL: '', GIT_OPTIONAL_LOCKS: '0', GIT_TERMINAL_PROMPT: '0'},
     input, maxBuffer: 256 * 1024 * 1024, stdio: ['pipe', 'pipe', 'pipe']
   });
 }
@@ -108,8 +132,9 @@ function snapshot(commit) {
 }
 
 // Nur stabile fachliche Kanten kommen aus der Projektakte.
-function mapping(ts, snap, gaps) {
+function mapping(ts, snap, gaps, rejectDuplicateKeys = false) {
   const raw = snap.read([index]).get(index);
+  const empty = {requirements: {}, parents: {}, symbols: {}, files: {}};
   let data;
   try {
     data = JSON.parse(raw);
@@ -118,19 +143,24 @@ function mapping(ts, snap, gaps) {
   }
   if (data?.version !== 1 || !['requirements', 'parents', 'symbols', 'files'].every(k => isObject(data[k]))) {
     gaps.set(index + ' Schema v1 erforderlich', 'mapping');
-    return {requirements: {}, parents: {}, symbols: {}, files: {}};
+    return empty;
   }
+  let duplicate = false;
   function duplicates(node) {
     if (ts.isObjectLiteralExpression(node)) {
       const names = new Set();
       for (const prop of node.properties) {
-        if (names.has(prop.name.text)) gaps.set(index + ' doppelter Schlüssel ' + prop.name.text, 'mapping');
+        if (names.has(prop.name.text)) {
+          duplicate = true;
+          gaps.set(index + ' doppelter Schlüssel ' + prop.name.text, 'mapping');
+        }
         names.add(prop.name.text);
       }
     }
     ts.forEachChild(node, duplicates);
   }
   duplicates(ts.parseJsonText(index, raw));
+  if (duplicate && rejectDuplicateKeys) return empty;
   const {requirements, parents, files, symbols} = data;
   const refs = snap.read(new Set(Object.values(requirements).map(r => r?.ref)));
   for (const [id, r] of Object.entries(requirements)) {
@@ -219,20 +249,101 @@ function areas({parents, requirements, relations = []}, gaps) {
   return {up, neighbors, links, depth: depths('parents', up, gaps)};
 }
 
-// Keine Standardbibliothek, tsconfig, Plugins oder Moduldateien vom Host.
-function graph(ts, snap, gaps, map, bindingsOnly, changed) {
-  const hashSymbols = bindingsOnly || map.fingerprints !== undefined;
-  const paths = bindingsOnly ? new Set(Object.keys(map.symbols).filter(key => key.includes('#'))
-    .map(key => key.slice(0, key.lastIndexOf('#')))) : snap.blobs.keys();
+const symbolFile = key => key.slice(0, Math.max(0, key.lastIndexOf('#')));
+
+function sourceTexts(snap, map, paths) {
   // Eingebettete Werkzeuge bleiben im Lieferdiff, aber außerhalb des Produktgraphen.
   const embedded = snap.blobs.has('agentenkatalog.json') && snap.blobs.has('.agentenkatalog/manifest.lock.json');
   const texts = snap.read([...paths].filter(file => source.test(file) && !(embedded && file.startsWith('.agentenkatalog/'))));
   // Qt-Übersetzungen bleiben Git-Dateien, sind aber keine TypeScript-Module.
   for (const [file, text] of texts) {
     if (!/\.ts$/i.test(file) || !tsTranslation.test(text)) continue;
-    if (!Object.hasOwn(map.files, file)) gaps.set(file + ' ohne Zuordnung', 'assignment');
+    if (!Object.hasOwn(map.files, file)) snap.gaps.set(file + ' ohne Zuordnung', 'assignment');
     texts.delete(file);
   }
+  return texts;
+}
+
+function declarations(ts, statement) {
+  if (!ts.isVariableStatement(statement)) {
+    return statement.name && ts.isIdentifier(statement.name) && !ts.isImportEqualsDeclaration(statement) ? [statement] : [];
+  }
+  const nodes = statement.declarationList.declarations;
+  if (nodes.every(n => ts.isIdentifier(n.name))) return nodes;
+  const bindings = [];
+  function collect(node) {
+    if (ts.isIdentifier(node.name)) bindings.push(node);
+    else if (ts.isBindingPattern(node.name)) {
+      for (const element of node.name.elements) if (ts.isBindingElement(element)) collect(element);
+    }
+  }
+  for (const node of nodes) collect(node);
+  return bindings;
+}
+
+function syntaxErrors(sf, file, gaps) {
+  for (const err of sf.parseDiagnostics) {
+    gaps.set(file + ':' + (sf.getLineAndCharacterOfPosition(err.start).line + 1) + ' Syntax TS' + err.code, 'syntax');
+  }
+  return sf.parseDiagnostics.length;
+}
+
+function locations(ts, snap, query) {
+  const {commit, gaps} = snap;
+  const map = mapping(ts, snap, gaps, true);
+  const known = (ids = []) => ids.filter(id => Object.hasOwn(map.requirements, id));
+  const wanted = new Set(Object.keys(map.symbols).filter(key => query === undefined || symbolFile(key) === query));
+  const paths = new Set(query === undefined ? [...wanted].map(symbolFile) : [query]);
+  const texts = sourceTexts(snap, map, paths);
+  const symbols = {}, methods = {}, files = {};
+  if (query !== undefined && !texts.has(query)) gaps.set(query + ' keine lesbare JS/TS-Quelle', 'query');
+  for (const [file, text] of texts) {
+    if (Object.hasOwn(map.files, file)) files[file] = known(map.files[file]);
+    const sf = ts.createSourceFile('/' + file, text, ts.ScriptTarget.Latest, true);
+    if (syntaxErrors(sf, file, gaps)) continue;
+    const line = pos => sf.getLineAndCharacterOfPosition(pos).line + 1;
+    function location(node, name, ids = []) {
+      return {file, name, start: line(node.getStart(sf)), end: line(node.end - 1), ids};
+    }
+    function unique(nodes, prefix, candidates) {
+      const found = new Map();
+      for (const node of nodes) {
+        if (!node.name) continue;
+        const name = ts.isComputedPropertyName(node.name) ? node.name.expression : node.name;
+        if (!ts.isIdentifier(node.name) && !ts.isStringLiteralLike(name)) continue;
+        if (candidates && !candidates.has(name.text)) continue;
+        const key = prefix + name.text;
+        if (query === undefined && !wanted.has(key)) continue;
+        if (found.has(key) || Object.hasOwn(map.files, key)) {
+          gaps.set(key + ' mehrdeutig', 'ambiguous');
+          found.set(key, null);
+        } else found.set(key, node);
+      }
+      return found;
+    }
+    const nodes = sf.statements.flatMap(s => declarations(ts, s));
+    for (const [key, node] of unique(nodes, file + '#')) {
+      wanted.delete(key);
+      if (!node) continue;
+      const name = node.name.text;
+      symbols[key] = location(node, name, known(map.symbols[key]));
+      if (query === undefined || !ts.isClassDeclaration(node)) continue;
+      const candidates = new Set(node.members.filter(m => ts.isMethodDeclaration(m) && ts.isIdentifier(m.name) && m.body)
+        .map(m => m.name.text));
+      for (const [method, m] of unique(node.members, key + '.', candidates)) {
+        if (m) methods[method] = location(m, name + '.' + m.name.text);
+      }
+    }
+  }
+  for (const key of wanted) gaps.set(key + ' Deklaration fehlt', 'declaration');
+  return {commit, symbols, methods: query === undefined ? undefined : methods, files, gaps: sorted(gaps.keys())};
+}
+
+// Keine Standardbibliothek, tsconfig, Plugins oder Moduldateien vom Host.
+function graph(ts, snap, gaps, map, bindingsOnly, changed) {
+  const hashSymbols = bindingsOnly || map.fingerprints !== undefined;
+  const paths = bindingsOnly ? new Set(Object.keys(map.symbols).map(symbolFile)) : snap.blobs.keys();
+  const texts = sourceTexts(snap, map, paths);
   const options = {noLib: true, types: [], allowJs: true, target: ts.ScriptTarget.Latest,
     moduleResolution: ts.ModuleResolutionKind.Bundler, module: ts.ModuleKind.ESNext};
   const host = {
@@ -259,9 +370,7 @@ function graph(ts, snap, gaps, map, bindingsOnly, changed) {
   }
   for (const sf of sources()) {
     const file = sf.fileName.slice(1);
-    for (const err of sf.parseDiagnostics) {
-      gaps.set(file + ':' + (sf.getLineAndCharacterOfPosition(err.start).line + 1) + ' Syntax TS' + err.code, 'syntax');
-    }
+    syntaxErrors(sf, file, gaps);
     let other = '', imports = '';
     for (const s of sf.statements) {
       if (checker && (ts.isImportDeclaration(s) || ts.isExportDeclaration(s))) {
@@ -280,13 +389,12 @@ function graph(ts, snap, gaps, map, bindingsOnly, changed) {
           continue;
         }
       }
-      const nodes = ts.isVariableStatement(s) ? s.declarationList.declarations : [s];
-      if (!nodes.every(n => n.name && ts.isIdentifier(n.name) && !ts.isImportEqualsDeclaration(n))) {
-        if (!bindingsOnly) other += s.getFullText();
-        continue;
-      }
+      const nodes = declarations(ts, s);
+      const pattern = ts.isVariableStatement(s) && s.declarationList.declarations.some(n => !ts.isIdentifier(n.name));
+      if (!bindingsOnly && (!nodes.length || pattern)) other += s.getFullText();
       for (const n of nodes) {
         const key = file + '#' + n.name.text;
+        if (pattern && !Object.hasOwn(map.symbols, key)) continue;
         const bound = hashSymbols && Object.hasOwn(map.symbols, key);
         if (bindingsOnly && !bound) continue;
         const ambiguous = defs.has(key);
@@ -298,9 +406,10 @@ function graph(ts, snap, gaps, map, bindingsOnly, changed) {
         }
         const kind = ts.isFunctionDeclaration(n) || (n.initializer &&
           (ts.isArrowFunction(n.initializer) || ts.isFunctionExpression(n.initializer))) ?
-          'function' : ts.isVariableDeclaration(n) ? 'state' : 'declaration';
+          'function' : ts.isVariableDeclaration(n) || ts.isBindingElement(n) ? 'state' : 'declaration';
         names.set(n, key);
-        defs.set(key, {file, line: line(n), pos: n.pos, prefix: other.length, kind, text: s.getFullText(), fingerprint});
+        defs.set(key, {file, line: ambiguous ? null : line(n), pos: n.pos, prefix: other.length,
+          kind, text: s.getFullText(), fingerprint});
       }
     }
     if (!bindingsOnly) rest.set(file, {other: other + sf.endOfFileToken.getFullText(), imports});
@@ -674,11 +783,12 @@ function summary(view, kinds) {
 
 function main(args) {
   const compact = args[0] === '--kurz';
-  if (compact) args = args.slice(1);
+  const locate = args[0] === '--stellen';
+  if (compact || locate) args = args.slice(1);
   const bindingsOnly = args[0] === '--bindings';
-  if (args.length < 2 || args.length > (bindingsOnly ? 2 : 3) || (compact && bindingsOnly) ||
+  if (args.length < 2 || args.length > (bindingsOnly ? 2 : 3) || ((compact || locate) && bindingsOnly) ||
       decode(git(['rev-parse', '--show-prefix'])).trim()) {
-    throw Error('Aus der Git-Wurzel aufrufen mit [--kurz] B I [ID|Pfad#Name|Pfad] oder --bindings I');
+    throw Error('Aus der Git-Wurzel aufrufen mit [--kurz] B I [ID|Pfad#Name|Pfad], --stellen B I [Pfad] oder --bindings I');
   }
   const [basis, target, query] = args;
   const ts = compiler();
@@ -689,6 +799,12 @@ function main(args) {
     return;
   }
   const base = snapshot(basis), end = target === basis ? base : snapshot(target);
+  if (locate) {
+    const B = locations(ts, base, query), I = base === end ? B : locations(ts, end, query);
+    console.log(JSON.stringify({typescript: ts.version, B, I}));
+    process.exitCode = B.gaps.length || I.gaps.length ? 1 : 0;
+    return;
+  }
   const diff = base === end ? [] : sorted(new Set([...base.tree.keys(), ...end.tree.keys()]))
     .filter(k => base.tree.get(k) !== end.tree.get(k));
   const changed = new Set(diff);

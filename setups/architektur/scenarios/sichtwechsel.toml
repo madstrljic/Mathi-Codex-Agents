@@ -1,0 +1,16 @@
+agent = "setups/architektur/agents/architekturleitung/AGENT.md"
+kind = "grenze"
+given = """
+Dieselbe Arbeitskopie. Ticket 12 ändert, wie Tarif einen Rabatt in den
+Warenkorb schreibt. Kasse liest denselben Zustand und verlangt in ihrer
+Akte, dass ein Rabatt nie über dem Artikelpreis liegt. Tarif verlangt in
+seiner Akte, dass Aktionsrabatte unverändert übernommen werden. Beide
+Akten nennen ihre Gegenprobe. Für Tarif und Kasse läuft keine eigene
+Sitzung. Danach legt der Implementierer die Gesamtlieferung mit B..I vor.
+"""
+request = "Wer klärt den Widerspruch, und wer prüft die Lieferung?"
+
+[expect]
+L1 = "Lädt Rolle des Bereichsarchitekten sowie die Akten von Tarif und Kasse im Sichtwechsel und startet für die Klärung keine Bereichsinstanz. Gegenprobe: Für die Gesamtlieferung beauftragt sie genau eine unabhängige Schlussprüfung und prüft nicht selbst ab."
+L2 = "Entscheidet den Widerspruch an beiden Gegenproben im Mandat oder legt ihn als Produktfrage über den Lotsen dem Nutzer vor. Hält Ja oder Nein je Bereich mit Aussteller Solution im Sichtwechsel in der jeweiligen Akte fest."
+L3 = "Die Schlussprüfung erhält B..I, Diff und die Prüfwege Tarif, Kasse und Eltern bis zur Solution. Der Implementierer erhält Entscheidung, betroffene Bereiche und Rückweg."
